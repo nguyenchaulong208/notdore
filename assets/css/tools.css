@@ -27,9 +27,10 @@
 
 .nd-side-panel {
   padding: 1.35rem;
-  border: 1.5px solid var(--text-primary);
-  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--bg-card);
+  box-shadow: var(--shadow-card);
 }
 
 .nd-side-head {
@@ -50,9 +51,13 @@
 }
 
 .nd-side-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem 0 .3rem .5rem;
   flex: 0 0 auto;
   color: var(--accent-purple);
-  font-size: .72rem;
+  font-size: .78rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -83,9 +88,10 @@
   display: inline-flex;
   align-items: baseline;
   gap: .35rem;
-  padding: .42rem .62rem;
-  border: 1.5px solid var(--text-primary);
-  border-radius: 8px;
+  min-height: 44px;
+  padding: .55rem .72rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
   background: var(--bg-card);
   color: var(--text-primary);
   font-size: .8rem;
@@ -97,13 +103,13 @@
 
 .nd-chip:hover {
   border-color: var(--accent-purple);
-  background: rgba(139, 74, 240, .07);
+  background: var(--bg-card-hover);
   color: var(--accent-purple);
 }
 
 .nd-chip-count {
   color: var(--text-secondary);
-  font-size: .66rem;
+  font-size: .72rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   transition: color .15s ease;
@@ -118,10 +124,10 @@
 }
 
 .nd-kicker {
-  margin: 0 0 .7rem;
+  margin: 0 0 .65rem;
   font-size: .72rem;
   font-weight: 700;
-  letter-spacing: .2em;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--accent-purple);
 }
@@ -132,7 +138,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
 }
 
 .nd-tools-intro { max-width: 52rem; }
@@ -140,16 +146,25 @@
 .nd-tools-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.045em;
+  line-height: 1.08;
+  letter-spacing: -.04em;
   color: var(--text-primary);
 }
 
+.nd-tools-lede {
+  max-width: 38rem;
+  margin: .65rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
 .nd-tools-sub {
-  margin: .7rem 0 0;
-  font-size: .9rem;
+  margin: .8rem 0 0;
+  font-size: .82rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
@@ -160,14 +175,15 @@
   width: min(100%, 22rem);
   padding: .7rem 1rem;
   border: 1px solid var(--border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--bg-card);
-  transition: border-color .15s ease, box-shadow .15s ease;
+  box-shadow: 0 1px 2px rgba(25, 51, 45, .04);
+  transition: border-color .18s ease, box-shadow .18s ease;
 }
 
 .nd-tools-search:focus-within {
-  border-color: var(--accent-purple-light);
-  box-shadow: 0 0 0 3px rgba(139, 74, 240, .12);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
 }
 
 .nd-tools-search i {
@@ -183,7 +199,7 @@
   background: none;
   outline: none;
   font-family: var(--font-body);
-  font-size: .9rem;
+  font-size: 1rem;
   color: var(--text-primary);
 }
 
@@ -192,26 +208,27 @@
   opacity: .8;
 }
 
-/* 4 cột, tối đa 20 block (4x5) — xem MAX_TILES trong tools.js */
+/* Three columns on wide screens; MAX_TILES keeps the catalog focused. */
 .nd-tools-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .nd-tool-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 1 / 1;
-  padding: 1.1rem;
+  min-height: 220px;
+  padding: 1.15rem;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--bg-card);
   color: inherit;
   text-decoration: none;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  box-shadow: var(--shadow-card);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
 
 .nd-tool-card::after {
@@ -222,14 +239,14 @@
   width: 64%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 74, 240, .09), transparent 68%);
+  background: radial-gradient(circle, rgba(15, 118, 110, .07), transparent 68%);
   pointer-events: none;
 }
 
 .nd-tool-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(139, 74, 240, .35);
-  box-shadow: 0 18px 40px rgba(35, 24, 70, .10);
+  transform: translateY(-2px);
+  border-color: rgba(15, 118, 110, .4);
+  box-shadow: var(--shadow-hover);
   color: inherit;
 }
 
@@ -243,10 +260,10 @@
 .nd-tool-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(139, 74, 240, .10);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(15, 118, 110, .09);
   color: var(--accent-purple);
   font-size: .95rem;
 }
@@ -254,9 +271,9 @@
 .nd-tool-badge {
   padding: .2rem .45rem;
   border-radius: 999px;
-  background: rgba(139, 74, 240, .10);
+  background: rgba(15, 118, 110, .09);
   color: var(--accent-purple);
-  font-size: .58rem;
+  font-size: .72rem;
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -273,9 +290,9 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  margin: .8rem 0 .3rem;
+  margin: .9rem 0 .35rem;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -.01em;
@@ -288,7 +305,7 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   margin: 0;
-  font-size: .78rem;
+  font-size: .84rem;
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -314,14 +331,14 @@
   border-radius: 999px;
   background: var(--bg-card-hover);
   color: var(--text-secondary);
-  font-size: .6rem;
+  font-size: .72rem;
   white-space: nowrap;
 }
 
 .nd-tool-domain {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: .64rem;
+  font-size: .75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -574,7 +591,7 @@
 .nd-input:focus,
 .nd-select:focus {
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 3px rgba(124, 77, 255, .14);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .14);
 }
 
 .nd-count { font-size: .84rem; color: var(--text-secondary); margin-left: auto; }
@@ -597,7 +614,7 @@
 .nd-unit-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
-  border-color: rgba(124, 77, 255, .35);
+  border-color: rgba(15, 118, 110, .35);
 }
 
 .nd-unit-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
@@ -615,8 +632,22 @@
 .nd-unit-meta { font-size: .82rem; color: var(--text-secondary); }
 
 .nd-unit-from { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
-.nd-tarot-card { min-height: 8rem; display: flex; align-items: center; justify-content: center; padding: .75rem; background: linear-gradient(135deg, rgba(167,139,250,.15), rgba(96,165,250,.1)); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: transform .3s, box-shadow .3s; }
-.nd-tarot-card:hover { transform: scale(1.02); box-shadow: 0 4px 16px rgba(167,139,250,.2); }
+.nd-tarot-draw {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--accent-purple);
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.nd-tarot-draw:hover { border-color: var(--accent-purple); background: var(--bg-card-hover); }
+.nd-tarot-card { min-height: 8rem; display: flex; align-items: center; justify-content: center; padding: .75rem; background: var(--bg-card-hover); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: border-color .18s ease, background .18s ease; }
+.nd-tarot-card:hover { border-color: var(--border-strong); background: #e7f1ed; }
 .nd-tarot-card-name { font-weight: 700; font-size: 1rem; color: var(--accent-purple); text-align: center; }
 .nd-tarot-card-meaning { font-size: .8rem; color: var(--text-secondary); text-align: center; margin-top: .4rem; line-height: 1.4; }
 .nd-tarot-hint { font-size: .75rem; color: var(--text-muted); text-align: center; margin-top: .5rem; }
@@ -633,13 +664,8 @@
   color: var(--text-secondary);
 }
 
-/* Màn hình rất rộng: giữ block 4 cột nhưng không cao quá 280px. */
-@media (min-width: 1600px) {
-  .nd-tool-card { max-height: 280px; }
-}
-
 /* ── Responsive ─────────────────────────────────────────────────────── */
-@media (max-width: 1359px) {
+@media (max-width: 1199px) {
   .nd-tools-layout { grid-template-columns: minmax(0, 1fr); }
   .nd-tools-side {
     position: static;
@@ -655,8 +681,7 @@
 }
 
 @media (max-width: 1023px) {
-  .nd-tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nd-tool-card { aspect-ratio: auto; min-height: 220px; }
+  .nd-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 799px) {
@@ -664,7 +689,6 @@
 }
 
 @media (max-width: 767px) {
-  .nd-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nd-tools-side { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -673,7 +697,7 @@
   .nd-tools-head { align-items: flex-start; }
   .nd-tools-search { width: 100%; }
   .nd-tools-grid { grid-template-columns: minmax(0, 1fr); }
-  .nd-tool-card { min-height: 220px; }
+  .nd-tool-card { min-height: 200px; }
 
   .nd-contact { flex-direction: column; align-items: flex-start; }
   .nd-contact-link { width: 100%; justify-content: center; }
@@ -774,7 +798,7 @@
   background: var(--gradient-primary);
   color: #fff;
   font-size: 1.05rem;
-  box-shadow: 0 6px 16px rgba(124, 77, 255, .28);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, .2);
 }
 
 .nd-guide-body > p:first-child {
@@ -887,7 +911,7 @@
 .nd-guide-body .nd-callout {
   margin: 1.5rem 0;
   padding: 1.1rem 1.25rem;
-  border: 1px solid rgba(139, 74, 240, .22);
+  border: 1px solid rgba(15, 118, 110, .22);
   border-left: 3px solid var(--accent-purple-light);
   border-radius: var(--radius-sm);
   background: var(--gradient-soft);
@@ -942,7 +966,7 @@
 .nd-form-field textarea:focus {
   outline: none;
   border-color: var(--accent-purple-light);
-  box-shadow: 0 0 0 3px rgba(139, 74, 240, .12);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
 }
 .nd-form-field textarea { resize: vertical; }
 .nd-submit-btn { margin-top: .25rem; }
@@ -1021,7 +1045,7 @@
 #bhxh-input:focus {
   outline: none;
   border-color: var(--accent-purple-light);
-  box-shadow: 0 0 0 3px rgba(139, 74, 240, .12);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
 }
 .nd-calc-unit {
   position: absolute; right: .9rem; top: 50%; transform: translateY(-50%);
