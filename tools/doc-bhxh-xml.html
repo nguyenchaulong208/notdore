@@ -23,19 +23,15 @@
       <nav class="anime-nav" aria-label="Điều hướng chính"><a href="../index.html" class="anime-nav-link">Công cụ</a><a href="../thu-vien.html" class="anime-nav-link">Thư viện</a><a href="../contact.html" class="anime-nav-link">Liên hệ</a></nav>
     </header>
     <main class="bhx-wrap">
-      <header class="bhx-head"><h1>Đọc XML BHXH</h1><p>Tải lên file <strong>D02-TS</strong> và/hoặc <strong>TK1-TS</strong> để xem thông tin theo dạng bản thể hiện dễ đọc, có thể tìm kiếm, in hoặc lưu PDF.</p></header>
+      <header class="bhx-head"><h1>Đọc XML BHXH</h1><p>Tải lên <strong>nhiều file XML BHXH</strong> (D02-TS, TK1-TS, hoặc các loại khác) để xem thông tin gộp trong <strong>1 bản trình bày</strong>, có thể tìm kiếm, in hoặc lưu <strong>1 PDF</strong>.</p></header>
       <div class="bhx-privacy"><strong>Riêng tư:</strong> XML được đọc và xử lý ngay trong trình duyệt của bạn; công cụ không gửi hoặc lưu file lên máy chủ.</div>
       <div id="notice" class="bhx-notice" role="alert"></div>
-      <section class="bhx-upload-grid" aria-label="Chọn file XML">
-        <article class="bhx-upload" data-kind="D02-TS">
-          <div class="bhx-upload-head"><h2>D02-TS — Báo tăng/giảm lao động</h2><label class="bhx-btn" for="file-d02">Chọn file XML</label></div>
-          <p>Kéo thả file D02-TS vào đây hoặc chọn từ thiết bị.</p><div id="name-d02" class="bhx-file-name">Chưa chọn file</div>
-          <input class="bhx-input" id="file-d02" type="file" accept=".xml,text/xml,application/xml" aria-label="Chọn file D02-TS XML">
-        </article>
-        <article class="bhx-upload" data-kind="TK1-TS">
-          <div class="bhx-upload-head"><h2>TK1-TS — Tờ khai tham gia, điều chỉnh</h2><label class="bhx-btn" for="file-tk1">Chọn file XML</label></div>
-          <p>Kéo thả file TK1-TS vào đây hoặc chọn từ thiết bị.</p><div id="name-tk1" class="bhx-file-name">Chưa chọn file</div>
-          <input class="bhx-input" id="file-tk1" type="file" accept=".xml,text/xml,application/xml" aria-label="Chọn file TK1-TS XML">
+            <section class="bhx-upload-grid" aria-label="Chọn file XML">
+        <article class="bhx-upload" data-kind="multi">
+          <div class="bhx-upload-head"><h2>Chọn nhiều file XML</h2><label class="bhx-btn" for="file-multi">Chọn file</label></div>
+          <p>Kéo thả <strong>nhiều file</strong> XML (hoặc cả thư mục) vào đây. Mọi file sẽ được gộp vào <strong>1 bản trình bày</strong> và <strong>1 PDF</strong>.</p>
+          <div id="name-multi" class="bhx-file-name">Chưa chọn file</div>
+          <input class="bhx-input" id="file-multi" type="file" accept=".xml,text/xml,application/xml" multiple aria-label="Chọn nhiều file XML">
         </article>
       </section>
       <section id="summary" class="bhx-summary" aria-label="Tổng quan"></section>
@@ -51,9 +47,11 @@
   <script>
   (() => {
     'use strict';
-    const docs = new Map();
-    let activeKind = '';
+    // Mỗi file tải lên = 1 bảng; tất cả gộp chung thành 1 bản trình bày + 1 PDF
+    const docs = [];
     let query = '';
+    let seq = 0;
+    let searchTimer = null;
     const $ = (id) => document.getElementById(id);
     const labels = {
       STT:'Số thứ tự',HoTen:'Họ và tên',MasoBHXH:'Mã số BHXH',ChucVu:'Chức vụ',NoiLamViec:'Nơi làm việc',TienLuong:'Tiền lương',
@@ -63,22 +61,28 @@
     };
     const textOf = (el) => (el?.textContent || '').trim();
     const childText = (el, name) => textOf([...el.children].find((child) => child.localName === name));
-    const escapeText = (value) => String(value ?? '');
-    function showNotice(message, error = false) { const box = $('notice'); box.textContent = message; box.classList.toggle('error', error); box.style.display = 'block'; }
-    function parseFile(file, expected) {
-      if (!file || file.size > 10 * 1024 * 1024) throw new Error('File không hợp lệ hoặc lớn hơn giới hạn 10 MB.');
-      return file.text().then((source) => {
-        const xml = new DOMParser().parseFromString(source, 'application/xml');
-        if (xml.querySelector('parsererror')) throw new Error('Không đọc được XML. Hãy kiểm tra file có đúng định dạng và không bị lỗi.');
-        const root = xml.documentElement;
-        if (!root || root.localName !== expected) throw new Error(`Sai loại file: cần XML ${expected}, nhưng file này có cấu trúc ${root?.localName || 'không xác định'}.`);
-        const records = [...xml.getElementsByTagNameNS('*', 'LaoDong')];
-        if (!records.length) throw new Error(`Không tìm thấy danh sách LaoDong trong file ${expected}.`);
-        return { kind: expected, fileName: file.name, records, root };
-      });
+    function showNotice(message, error = true) { const box = $('notice'); box.textContent = message; box.classList.toggle('error', error); box.style.display = 'block'; }
+    function clearNotice() { $('notice').style.display = 'none'; }
+
+    // Hỗ trợ XML thường và tiền tố [ENCODE] (base64) ở tầng này
+    function decodeSource(text) {
+      let s = String(text ?? '').trim();
+      if (s.startsWith('[ENCODE]')) {
+        s = s.slice(8).trim();
+        try {
+          const bin = atob(s);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          s = new TextDecoder('utf-8').decode(bytes);
+        } catch (e) {
+          throw new Error('file [ENCODE] không hợp lệ (base64 hỏng)');
+        }
+      }
+      return s;
     }
+
     function money(value) {
-      const n = Number(String(value || '').replace(/[.,\s]/g, ''));
+      const n = Number(String(value || '').replace(/[.,\\s]/g, ''));
       return value && Number.isFinite(n) ? new Intl.NumberFormat('vi-VN').format(n) + ' ₫' : (value || '—');
     }
     function displayField(name, value) {
@@ -96,79 +100,137 @@
       const content = document.createElement('strong'); content.textContent = displayField(name, value);
       box.append(label, content); grid.append(box);
     }
-    function findRecords(kind) {
-      const doc = docs.get(kind); if (!doc) return [];
-      const q = query.trim().toLocaleLowerCase('vi');
-      return doc.records.filter((record) => !q || [...record.children].some((el) => textOf(el).toLocaleLowerCase('vi').includes(q)));
+    function recordMatches(record, q) {
+      if (!q) return true;
+      return [...record.children].some((el) => textOf(el).toLocaleLowerCase('vi').includes(q));
     }
+
+    // Cột bảng: lấy từ thuộc tính trực tiếp của LaoDong đầu tiên (hỗ trợ mọi loại hồ sơ)
+    function columnsFor(records) {
+      if (!records.length) return [];
+      const first = records[0];
+      const seen = new Set(); const cols = [];
+      for (const el of first.children) {
+        const n = el.localName;
+        if (seen.has(n)) continue;
+        if (!textOf(el)) continue;
+        seen.add(n); cols.push([n, labels[n] || n]);
+      }
+      return cols.slice(0, 30);
+    }
+
     function renderSummary() {
       const summary = $('summary'); summary.replaceChildren();
-      const all = [...docs.values()];
-      if (!all.length) { summary.style.display = 'none'; return; }
+      if (!docs.length) { summary.style.display = 'none'; return; }
       summary.style.display = 'grid';
-      const uniquePeople = new Set(all.flatMap((doc) => doc.records.map((r) => childText(r, 'MasoBHXH') || childText(r, 'ID') || childText(r, 'HoTen')).filter(Boolean)));
+      const uniquePeople = new Set();
+      let total = 0;
+      docs.forEach((d) => { total += d.records.length; d.records.forEach((r) => { const p = childText(r, 'MasoBHXH') || childText(r, 'ID') || childText(r, 'HoTen'); if (p) uniquePeople.add(p); }); });
       const stats = [
-        ['Loại hồ sơ', all.map((doc) => doc.kind).join(' · ')],
-        ['Số dòng hồ sơ', String(all.reduce((sum, doc) => sum + doc.records.length, 0))],
+        ['Số file', String(docs.length)],
+        ['Số dòng hồ sơ', String(total)],
         ['Người tham gia', String(uniquePeople.size)]
       ];
-      stats.forEach(([label, value]) => { const card = document.createElement('div'); card.className = 'bhx-stat'; const l = document.createElement('span'); l.textContent = label; const v = document.createElement('strong'); v.textContent = value; card.append(l, v); summary.append(card); });
-    }
-    function render() {
-      const kinds = [...docs.keys()];
-      $('toolbar').style.display = kinds.length ? 'flex' : 'none';
-      const tabs = $('tabs'); tabs.replaceChildren();
-      const panels = $('panels'); panels.replaceChildren();
-      if (!kinds.includes(activeKind)) activeKind = kinds[0] || '';
-      kinds.forEach((kind) => {
-        const tab = document.createElement('button'); tab.type = 'button'; tab.className = 'bhx-tab'; tab.role = 'tab'; tab.setAttribute('aria-selected', String(kind === activeKind)); tab.textContent = kind; tab.addEventListener('click', () => { activeKind = kind; render(); }); tabs.append(tab);
-        const doc = docs.get(kind); const panel = document.createElement('article'); panel.className = `bhx-panel${kind === activeKind ? ' active' : ''}`;
-        const top = document.createElement('header'); top.className = 'bhx-panel-top'; const title = document.createElement('h2'); title.textContent = kind === 'D02-TS' ? 'Bảng kê thay đổi lao động' : 'Tờ khai tham gia, điều chỉnh thông tin'; const meta = document.createElement('p'); meta.textContent = `${doc.fileName} · ${doc.records.length} dòng trong XML`; top.append(title, meta);
-        const wrap = document.createElement('div'); wrap.className = 'bhx-table-wrap'; const table = document.createElement('table'); table.className = 'bhx-table';
-        const head = document.createElement('thead'); const trh = document.createElement('tr');
-        const cols = kind === 'D02-TS'
-          ? [['STT','STT'],['HoTen','Người lao động'],['MasoBHXH','Mã số BHXH'],['PA','Nội dung'],['TuThang','Thời gian'],['TienLuong','Tiền lương'],['MaPhongBan','Phòng ban'],['Ghichu','Ghi chú']]
-          : [['STT','STT'],['HoTen','Người lao động'],['NgaySinh','Ngày sinh'],['MasoBHXH','Mã số BHXH'],['CMND','CCCD/CMND'],['Diachi_NN','Địa chỉ'],['MaBenhVien','Mã bệnh viện']];
-        cols.forEach(([, label]) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; trh.append(th); }); head.append(trh); table.append(head);
-        const body = document.createElement('tbody'); const filtered = findRecords(kind);
-        filtered.forEach((record, index) => {
-          const tr = document.createElement('tr'); tr.tabIndex = 0;
-          cols.forEach(([key]) => {
-            let val = childText(record, key);
-            if (key === 'PA') val = displayField(key, val);
-            if (key === 'TienLuong') val = displayField(key, val);
-            if (key === 'MaBenhVien' && val) val = `${val} · ${childText(record, 'MaTinhBenhVien') || ''}`;
-            const td = safeCell(val, ['STT','TienLuong'].includes(key) ? (key === 'TienLuong' ? 'money' : 'num') : '');
-            if (key === 'PA' && val !== '—') { const badge = document.createElement('span'); badge.className = 'bhx-badge'; badge.textContent = val; td.replaceChildren(badge); }
-            tr.append(td);
-          });
-          const detail = document.createElement('div'); detail.className = 'bhx-detail'; const detailTitle = document.createElement('h3'); detailTitle.textContent = `Chi tiết: ${childText(record, 'HoTen') || 'Người lao động'}`; const grid = document.createElement('div'); grid.className = 'bhx-detail-grid';
-          [...record.children].forEach((el) => { if (!textOf(el)) return; appendField(grid, el.localName, textOf(el)); }); detail.append(detailTitle, grid);
-          const select = () => { body.querySelectorAll('tr').forEach((row) => row.classList.remove('selected')); panels.querySelectorAll('.bhx-detail').forEach((d) => d.classList.remove('show')); tr.classList.add('selected'); detail.classList.add('show'); };
-          tr.addEventListener('click', select); tr.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); } });
-          body.append(tr); body.append(detail);
-        });
-        if (!filtered.length) { const empty = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length; td.className = 'bhx-empty'; td.textContent = 'Không tìm thấy dòng dữ liệu phù hợp.'; empty.append(td); body.append(empty); }
-        table.append(body); wrap.append(table); panel.append(top, wrap); panels.append(panel);
+      stats.forEach(([label, value]) => {
+        const card = document.createElement('div'); card.className = 'bhx-stat';
+        const l = document.createElement('span'); l.textContent = label;
+        const v = document.createElement('strong'); v.textContent = value;
+        card.append(l, v); summary.append(card);
       });
+    }
+
+    function buildPanel(doc) {
+      const panel = document.createElement('article'); panel.className = 'bhx-panel active';
+      const top = document.createElement('header'); top.className = 'bhx-panel-top';
+      const title = document.createElement('h2');
+      title.textContent = doc.kind === 'D02-TS' ? 'Bảng kê thay đổi lao động' : doc.kind === 'TK1-TS' ? 'Tờ khai tham gia, điều chỉnh' : (doc.kind || 'Hồ sơ');
+      const meta = document.createElement('p'); meta.textContent = `${doc.fileName} · ${doc.records.length} dòng trong XML`;
+      top.append(title, meta);
+
+      const wrap = document.createElement('div'); wrap.className = 'bhx-table-wrap';
+      const table = document.createElement('table'); table.className = 'bhx-table';
+      const cols = columnsFor(doc.records);
+
+      const head = document.createElement('thead'); const trh = document.createElement('tr');
+      cols.forEach(([, label]) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; trh.append(th); });
+      head.append(trh); table.append(head);
+
+      const body = document.createElement('tbody');
+      const q = query.trim().toLocaleLowerCase('vi');
+      const filtered = doc.records.filter((r) => recordMatches(r, q));
+      filtered.forEach((record) => {
+        const tr = document.createElement('tr'); tr.tabIndex = 0;
+        cols.forEach(([key]) => {
+          let val = childText(record, key);
+          if (key === 'PA') val = displayField(key, val);
+          if (key === 'TienLuong') val = displayField(key, val);
+          if (key === 'MaBenhVien' && val) val = `${val} · ${childText(record, 'MaTinhBenhVien') || ''}`;
+          const td = safeCell(val, ['STT','TienLuong'].includes(key) ? (key === 'TienLuong' ? 'money' : 'num') : '');
+          if (key === 'PA' && val !== '—') { const badge = document.createElement('span'); badge.className = 'bhx-badge'; badge.textContent = val; td.replaceChildren(badge); }
+          tr.append(td);
+        });
+        const detail = document.createElement('div'); detail.className = 'bhx-detail';
+        const detailTitle = document.createElement('h3'); detailTitle.textContent = `Chi tiết: ${childText(record, 'HoTen') || 'Người lao động'}`;
+        const grid = document.createElement('div'); grid.className = 'bhx-detail-grid';
+        [...record.children].forEach((el) => { if (!textOf(el)) return; appendField(grid, el.localName, textOf(el)); });
+        detail.append(detailTitle, grid);
+        const select = () => { body.querySelectorAll('tr').forEach((row) => row.classList.remove('selected')); panel.querySelectorAll('.bhx-detail').forEach((d) => d.classList.remove('show')); tr.classList.add('selected'); detail.classList.add('show'); };
+        tr.addEventListener('click', select); tr.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); } });
+        body.append(tr); body.append(detail);
+      });
+      if (!filtered.length) {
+        const empty = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = Math.max(cols.length, 1); td.className = 'bhx-empty'; td.textContent = 'Không có dòng dữ liệu phù hợp.'; empty.append(td); body.append(empty);
+      }
+      table.append(body); wrap.append(table); panel.append(top, wrap);
+      return panel;
+    }
+
+    function render() {
+      $('toolbar').style.display = docs.length ? 'flex' : 'none';
+      const tabs = $('tabs'); if (tabs) tabs.replaceChildren();
+      const panels = $('panels'); panels.replaceChildren();
+      docs.forEach((doc) => panels.append(buildPanel(doc)));
       renderSummary();
     }
-    async function loadFile(file, kind) {
-      if (!file) return;
-      try {
-        const doc = await parseFile(file, kind); docs.set(kind, doc); activeKind = kind;
-        $(kind === 'D02-TS' ? 'name-d02' : 'name-tk1').textContent = `Đã đọc: ${file.name}`;
-        $('notice').style.display = 'none'; render();
-      } catch (error) { showNotice(error.message || 'Không thể đọc file XML.', true); }
+
+    async function loadFiles(fileList) {
+      const files = [...fileList].filter((f) => /\.xml$/i.test(f.name));
+      if (!files.length) { showNotice('Không có file XML nào được chọn.'); return; }
+      clearNotice();
+      let ok = 0;
+      const errors = [];
+      for (const file of files) {
+        try {
+          const source = await file.text();
+          const xmlText = decodeSource(source);
+          const xml = new DOMParser().parseFromString(xmlText, 'application/xml');
+          if (xml.querySelector('parsererror')) throw new Error('nội dung không phải XML hợp lệ (có thể file đã bị mã hóa/đóng dấu)');
+          const root = xml.documentElement;
+          const records = [...xml.getElementsByTagNameNS('*', 'LaoDong')];
+          if (!records.length) throw new Error('không tìm thấy danh sách LaoDong');
+          docs.push({ id: ++seq, fileName: file.name, kind: root.localName, records, root });
+          ok++;
+        } catch (e) {
+          errors.push(`${file.name}: ${e.message}`);
+        }
+      }
+      if (ok) render();
+      $('name-multi').textContent = `Đã tải: ${files.length} file (thành công ${ok})`;
+      const parts = [];
+      if (ok) parts.push(`Đã đọc ${ok} file.`);
+      if (errors.length) parts.push(`${errors.length} file lỗi: ${errors.slice(0, 3).join(' | ')}${errors.length > 3 ? '…' : ''}`);
+      if (parts.length) showNotice(parts.join(' '), errors.length > 0 && ok === 0);
     }
-    [['file-d02','D02-TS'],['file-tk1','TK1-TS']].forEach(([id, kind]) => $(id).addEventListener('change', (event) => loadFile(event.target.files[0], kind)));
-    document.querySelectorAll('.bhx-upload').forEach((zone) => {
-      const kind = zone.dataset.kind;
+
+    const input = $('file-multi');
+    input.addEventListener('change', (event) => { loadFiles(event.target.files); input.value = ''; });
+    const zone = document.querySelector('.bhx-upload[data-kind="multi"]');
+    if (zone) {
       zone.addEventListener('dragover', (event) => { event.preventDefault(); zone.classList.add('drag'); });
       zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
-      zone.addEventListener('drop', (event) => { event.preventDefault(); zone.classList.remove('drag'); loadFile(event.dataTransfer.files[0], kind); });
-    });
-    $('search').addEventListener('input', (event) => { query = event.target.value; render(); });
+      zone.addEventListener('drop', (event) => { event.preventDefault(); zone.classList.remove('drag'); if (event.dataTransfer.files.length) loadFiles(event.dataTransfer.files); });
+    }
+    $('search').addEventListener('input', (event) => { query = event.target.value; clearTimeout(searchTimer); searchTimer = setTimeout(render, 120); });
     $('print').addEventListener('click', () => window.print());
   })();
   </script>
