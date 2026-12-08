@@ -172,14 +172,7 @@
         icon: c.icon, sortOrder: c.sort_order,
       })),
       tools: tools.data.map(mapTool),
-      external: [
-        { name: 'Google Sheets', url: 'https://sheets.google.com', group: 'Bảng tính', note: 'Bảng tính cộng tác, có QUERY/IMPORTDATA mạnh.', icon: 'fa-table' },
-        { name: 'Excel Online', url: 'https://www.office.com/launch/excel', group: 'Bảng tính', note: 'Bản web của Excel, mở file lớn nhanh.', icon: 'fa-file-excel' },
-        { name: 'Power BI', url: 'https://app.powerbi.com', group: 'Bi & Báo cáo', note: 'Dashboard tương tác, xuất bản web.', icon: 'fa-chart-bar' },
-        { name: 'Supabase', url: 'https://supabase.com', group: 'Cơ sở dữ liệu', note: 'Backend-as-a-service, PostgreSQL + API.', icon: 'fa-database' },
-        { name: 'Vercel', url: 'https://vercel.com', group: 'Triển khai', note: 'Deploy static site nhanh.', icon: 'fa-cloud-upload-alt' },
-        { name: 'GitHub', url: 'https://github.com', group: 'Mã nguồn', note: 'Quản lý code, CI/CD.', icon: 'fa-code-branch' },
-      ],
+      external: [],
       source: 'supabase',
     };
   }),
