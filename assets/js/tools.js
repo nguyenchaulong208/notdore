@@ -105,6 +105,7 @@
     const tools = catalog.tools || [];
     const categories = catalog.categories || [];
     const external = catalog.external || [];
+    const toolUrl = (t) => t.id === 'dia-gioi-hanh-chinh' ? 'tools/admin-divisions.html' : t.url;
 
     const setCount = (id, text) => {
       const el = $(id);
@@ -126,7 +127,7 @@
           return {
             name: c.name,
             count: list.length,
-            href: list[0] ? list[0].url : '#cong-cu',
+            href: list[0] ? toolUrl(list[0]) : '#cong-cu',
           };
         })
         .filter((c) => c.count > 0);
@@ -143,7 +144,7 @@
 
     const internalLink = $('side-internal-link');
     if (internalLink) {
-      internalLink.href = tools[0] ? tools[0].url : '#cong-cu';
+      internalLink.href = tools[0] ? toolUrl(tools[0]) : '#cong-cu';
     }
 
     const extHost = $('side-external');
