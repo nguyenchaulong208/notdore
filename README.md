@@ -1,6 +1,6 @@
 # NotDore
 
-Bộ công cụ chạy trực tiếp trên trình duyệt, phục vụ công việc kế toán – thuế – nhân sự hằng ngày.
+Bộ công cụ chạy trực tiếp trên trình duyệt, phục vụ 1 số công việc hàng ngày.
 
 Site: <https://www.notdore.io.vn>
 
