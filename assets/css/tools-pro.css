@@ -366,6 +366,7 @@
   padding: var(--space-lg);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+  min-height: 172px;
 }
 
 .nd-side-head {
