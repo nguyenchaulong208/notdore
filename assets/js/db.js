@@ -1,22 +1,22 @@
 /**
  * db.js — lớp truy cập dữ liệu duy nhất cho frontend.
  *
- * Thứ tự ưu tiên:
- *   1. Supabase (nếu config.js có supabaseUrl + supabaseAnonKey và đã nạp supabase-js)
- *   2. Supabase REST API (nguồn dữ liệu chính).
- *   - public.communes: 3,321 đơn vị (xã/phường/đặc khu)
- *   - public.admin_unit_history: 317 bản ghi beforeNames
- *   - public.admin_units: 34 đơn vị cấp tỉnh
+ * Nguồn dữ liệu: Supabase (config.js cung cấp supabaseUrl + supabaseAnonKey,
+ * supabase-js nạp qua CDN). Không có JSON fallback — thiếu Supabase thì
+ * getCatalog/getCommunes sẽ throw và trang hiển thị thông báo lỗi.
  *
- * Mọi hàm trả về CÙNG một cấu trúc dù dữ liệu đến từ đâu, nên phần render
- * không cần biết nguồn. Kết quả được cache trong bộ nhớ cho mỗi lần tải trang.
+ * Bảng đang dùng:
+ *   - public.communes        : 3.321 xã/phường/đặc khu + tên trước sáp nhập
+ *   - public.tools           : danh mục công cụ nội bộ
+ *   - public.tool_categories : danh mục công cụ ngoài
+ *   - public.agency_management: cơ quan BHXH/thuế/hải quan theo đơn vị
+ *
+ * Kết quả được memoize trong bộ nhớ cho từng lần tải trang.
  */
 (function (global) {
   'use strict';
 
   const cfg = global.NOTDORE_CONFIG || {};
-  const SCRIPT = document.currentScript;
-  const ROOT = new URL('../../', SCRIPT ? SCRIPT.src : location.href);
 
   const cache = new Map();
   let client = null;
@@ -44,7 +44,7 @@
       try {
         await global.NOTDORE_CONFIG_READY;
       } catch {
-        // config.js đã ghi log; tiếp tục với JSON tĩnh.
+        // config.js đã ghi log; tiếp tục với cấu hình hiện có.
       }
     }
 
@@ -58,12 +58,6 @@
   const getClient = () => {
     if (!client) client = global.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
     return client;
-  };
-
-  const fetchJSON = async (path) => {
-    const res = await fetch(new URL(path, ROOT), { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`Không tải được ${path} (HTTP ${res.status})`);
-    return res.json();
   };
 
   /** Chuẩn hoá row Supabase -> shape dùng chung với JSON */
@@ -154,22 +148,6 @@
     dac_ku: rows.filter((row) => row.level_code === 'dac_ku').length,
   });
 
-  const mapProvince = (row, changedCodes) => ({
-    code: row.code,
-    name: row.name,
-    type: row.type,
-    region: row.region,
-    centrallyRun: Boolean(row.centrally_run),
-    capital: row.capital,
-    population: row.population,
-    areaKm2: row.area_km2 === null ? null : Number(row.area_km2),
-    mergedFrom: row.merged_from ? String(row.merged_from).split(',').map((s) => s.trim()).filter(Boolean) : [],
-    changed: changedCodes ? changedCodes.has(row.code) : null,
-    renamedFrom: null,
-    note: row.note,
-    predecessorsRaw: null,
-  });
-
   /* ── Catalog: danh mục + công cụ + link ngoài ─────────────────────── */
   const getCatalog = () => memo('catalog', async () => {
     await ensureConfig();
@@ -194,49 +172,7 @@
         icon: c.icon, sortOrder: c.sort_order,
       })),
       tools: tools.data.map(mapTool),
-      external: [
-        { name: 'Google Sheets', url: 'https://sheets.google.com', group: 'Bảng tính', note: 'Bảng tính cộng tác, có QUERY/IMPORTDATA mạnh.', icon: 'fa-table' },
-        { name: 'Excel Online', url: 'https://www.office.com/launch/excel', group: 'Bảng tính', note: 'Bản web của Excel, mở file lớn nhanh.', icon: 'fa-file-excel' },
-        { name: 'Power BI', url: 'https://app.powerbi.com', group: 'Bi & Báo cáo', note: 'Dashboard tương tác, xuất bản web.', icon: 'fa-chart-bar' },
-        { name: 'Supabase', url: 'https://supabase.com', group: 'Cơ sở dữ liệu', note: 'Backend-as-a-service, PostgreSQL + API.', icon: 'fa-database' },
-        { name: 'Vercel', url: 'https://vercel.com', group: 'Triển khai', note: 'Deploy static site nhanh.', icon: 'fa-cloud-upload-alt' },
-        { name: 'GitHub', url: 'https://github.com', group: 'Mã nguồn', note: 'Quản lý code, CI/CD.', icon: 'fa-code-branch' },
-      ],
-      source: 'supabase',
-    };
-  }),
-
-getAdminDivisions = () => memo('admin', async () => {
-    await ensureConfig();
-
-    if (!isSupabaseReady()) {
-      throw new Error('Supabase chưa được cấu hình');
-    }
-
-    const sb = getClient();
-    const { data: units, error: unitsError } = await sb.from('admin_units').select('*');
-    if (unitsError) throw unitsError;
-
-    const provinces = (units || []).map((u) => ({
-      code: u.code,
-      name: u.name,
-      type: u.type,
-      region: u.region || '',
-      centrallyRun: Boolean(u.centrally_run),
-      capital: u.capital || null,
-      population: u.population || null,
-      areaKm2: u.area_km2 || null,
-      changed: false,
-      merged: false,
-      mergedFrom: u.merged_from ? [u.merged_from] : [],
-      renamedFrom: null,
-      note: u.note || null,
-    }));
-
-    return {
-      meta: { stats: { before: provinces.length, after: provinces.length, merged: 0, unchanged: provinces.length } },
-      provinces: provinces,
-      history: [],
+      external: [],
       source: 'supabase',
     };
   }),
@@ -244,8 +180,7 @@ getAdminDivisions = () => memo('admin', async () => {
 getCommunes = () => memo('communes', async () => {
     await ensureConfig();
 
-    // Supabase là nguồn chính. Chỉ tải JSON khi chưa cấu hình Supabase
-    // hoặc khi truy vấn Supabase thất bại.
+    // Supabase là nguồn dữ liệu duy nhất; thiếu cấu hình hoặc lỗi truy vấn thì throw.
     if (isSupabaseReady()) {
       try {
         const sb = getClient();
@@ -301,19 +236,9 @@ getCommunes = () => memo('communes', async () => {
     return data || [];
   });
 
-  const computeStats = (provinces, history) => ({
-    before: history.length,
-    after: provinces.length,
-    unchanged: history.filter((h) => !h.changed).length,
-    merged: history.filter((h) => h.changed).length,
-    mergedUnits: provinces.filter((p) => p.changed).length,
-  });
-
   global.NotDoreDB = {
-    ROOT,
     isSupabaseReady,
     getCatalog,
-    getAdminDivisions,
     getCommunes,
     getAgencyData,
     /** Tiện ích dùng chung cho các trang */

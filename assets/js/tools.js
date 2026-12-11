@@ -16,23 +16,6 @@
 
   const MAX_TILES = 20;
 
-  /* Câu nói hay: dữ liệu tĩnh, không phụ thuộc catalog. */
-  const QUOTES = [
-    { text: 'Có công mài sắt, có ngày nên kim.', author: 'Tục ngữ Việt Nam' },
-    { text: 'Đi một ngày đàng, học một sàng khôn.', author: 'Tục ngữ Việt Nam' },
-    { text: 'Cái khó ló cái khôn.', author: 'Tục ngữ Việt Nam' },
-    { text: 'Lửa thử vàng, gian nan thử sức.', author: 'Tục ngữ Việt Nam' },
-    { text: 'Thì giờ là vàng bạc.', author: 'Tục ngữ Việt Nam' },
-    { text: 'Muốn đi nhanh thì đi một mình, muốn đi xa thì đi cùng nhau.', author: 'Tục ngữ châu Phi' },
-    { text: 'Học, học nữa, học mãi.', author: 'V. I. Lê-nin' },
-    { text: 'Không có việc gì khó, chỉ sợ lòng không bền.', author: 'Hồ Chí Minh' },
-    { text: 'Mỗi ngày một chút, rồi sẽ đến đích.', author: 'Khuyết danh' },
-    { text: 'Công cụ tốt không làm thay bạn, nhưng giúp bạn làm tốt hơn.', author: 'NotDore' },
-    { text: 'Việc nhỏ làm gọn, ngày dài nhẹ tênh.', author: 'NotDore' },
-    { text: 'Một công cụ nhỏ, một ngày nhẹ hơn.', author: 'NotDore' },
-  ];
-
-  let quoteIndex = 0;
 
   const state = {
     all: [],
@@ -161,46 +144,6 @@
     }
   };
 
-  /* Hiển thị câu nói hiện tại và chạy lại hiệu ứng mờ dần. */
-  const renderQuote = () => {
-    const box = $('quote-box');
-    const text = $('quote-text');
-    const author = $('quote-author');
-    if (!box || !text || !author) return;
-
-    const quote = QUOTES[quoteIndex];
-    if (!quote) return;
-
-    text.textContent = quote.text;
-    author.textContent = `— ${quote.author}`;
-
-    box.classList.remove('nd-quote--in');
-    void box.offsetWidth;
-    box.classList.add('nd-quote--in');
-  };
-
-  const initQuote = () => {
-    if (!QUOTES.length || !$('quote-box')) return;
-
-    /* Mỗi ngày mở trang sẽ thấy cùng một câu; nút ↻ đổi ngẫu nhiên. */
-    const day = Math.floor(Date.now() / 86400000);
-    quoteIndex = day % QUOTES.length;
-    renderQuote();
-
-    const btn = $('quote-refresh');
-    if (!btn) return;
-
-    btn.addEventListener('click', () => {
-      if (QUOTES.length < 2) return;
-
-      let next = quoteIndex;
-      while (next === quoteIndex) {
-        next = Math.floor(Math.random() * QUOTES.length);
-      }
-      quoteIndex = next;
-      renderQuote();
-    });
-  };
 
   const bind = () => {
     const input = $('tool-search');
@@ -217,7 +160,7 @@
   };
 
   const init = async () => {
-    initQuote();
+
 
     try {
       const catalog = await DB.getCatalog();
@@ -233,11 +176,14 @@
 
       // Thêm công cụ nội bộ mới (chưa có trong Supabase)
       const localTools = [
-        { name: 'Công thức Excel', description: 'Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa', icon: 'fa-file-excel', url: 'tools/excel-cong-thuc.html', tags: ['excel', 'công thức', 'hàm'], external: false },
+              { name: 'Đọc XML BHXH', description: 'Đọc và trình bày file XML BHXH D02-TS, TK1-TS trực tiếp trên trình duyệt — xem thông tin dễ đọc, tìm kiếm, in hoặc lưu PDF', icon: 'fa-file-code', url: 'tools/doc-bhxh-xml.html', tags: ['bhxh', 'xml', 'đọc file', 'tờ khai'], external: false },
+              { name: 'Công thức Excel', description: 'Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa', icon: 'fa-file-excel', url: 'tools/excel-cong-thuc.html', tags: ['excel', 'công thức', 'hàm'], external: false },
         { name: 'Sửa tên file hàng loạt', description: 'Đổi tên nhiều file cùng lúc — theo mẫu hoặc sửa từng file, tải về ZIP', icon: 'fa-file-signature', url: 'tools/sua-ten-file.html', tags: ['rename', 'file', 'hàng loạt'], external: false },
         { name: 'Di chuyển file hàng loạt', description: 'Load folder, chọn file cần di chuyển, di chuyển hàng loạt cùng lúc', icon: 'fa-folder-tree', url: 'tools/di-chuyen-file.html', tags: ['move', 'file', 'folder', 'hàng loạt'], external: false },
         { name: 'Sinh mật khẩu PDF', description: 'Tạo mật khẩu ngẫu nhiên cho file PDF — chọn độ dài, copy hoặc xuất file txt', icon: 'fa-key', url: 'tools/sinh-mat-khau-pdf.html', tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'], external: false },
         { name: 'Tra cứu hóa đơn', description: 'Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại', icon: 'fa-file-invoice', url: 'tools/tra-cuu-hoa-don.html', tags: ['hóa đơn', 'invoice', 'link', 'tra cứu'], external: false },
+        { name: 'Tính phân bổ tiền bảo hiểm', description: 'Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)', icon: 'fa-calculator', url: 'tools/tinh-phan-bo-bhxh.html', tags: ['bhxh', 'bhyt', 'bhtn', 'bảo hiểm', 'phân bổ'], external: false },
+        { name: 'Đọc mã QR & Barcode', description: 'Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung text, copy hoặc xuất TXT', icon: 'fa-qrcode', url: 'tools/qr-barcode.html', tags: ['qr', 'barcode', 'quét mã', 'camera'], external: false },
       ];
 
       const external = (catalog.external || []).map((e) => ({

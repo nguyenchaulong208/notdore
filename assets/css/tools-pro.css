@@ -1,0 +1,886 @@
+/**
+ * tools-pro.css — UI/UX ProMax style cho trang công cụ NotDore
+ *
+ * Style: Professional tool dashboard + Minimalism & Swiss Style + Flat Design
+ * Colors: Navy (#1E3A5F) + Paid green (#059669) + Neutral grey
+ * Grid: Bento Box Grid với rounded-xl (16px), subtle shadows
+ *
+ * Áp dụng cho các class .nd-* hiện có trong index.html và tool pages
+ */
+
+:root {
+  /* Primary Colors */
+  --primary: #1E3A5F;
+  --primary-rgb: 30, 58, 95;
+  --on-primary: #FFFFFF;
+
+  /* Secondary Colors */
+  --secondary: #2563EB;
+  --secondary-rgb: 37, 99, 235;
+  --on-secondary: #FFFFFF;
+
+  /* Accent Colors */
+  --accent: #059669;
+  --accent-rgb: 5, 150, 105;
+  --on-accent: #000000;
+
+  /* Background */
+  --background: #F8FAFC;
+  --background-muted: #F1F3F5;
+
+  /* Foreground */
+  --foreground: #0F172A;
+  --foreground-muted: #475569;
+
+  /* Card */
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+
+  /* Border */
+  --border: #E4E7EB;
+
+  /* Destructive */
+  --destructive: #DC2626;
+  --on-destructive: #FFFFFF;
+
+  /* Ring Focus */
+  --ring: #1E3A5F;
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+
+  /* Layout */
+  --grid-gap: 16px;
+  --card-radius: 16px;
+  --page-bg: #F8FAFC;
+}
+
+/* Reset cơ bản */
+.nd-tools *,
+.nd-tools-side *,
+.nd-side-panel *,
+.nd-contact * {
+  box-sizing: border-box;
+}
+
+/* ── Tools Layout (Bento Box Grid) ────────────────────────────── */
+.nd-tools {
+  --page-bg: #F8FAFC;
+}
+
+.nd-tools-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-xl);
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--page-bg);
+}
+
+.nd-tools-main {
+  min-width: 0;
+}
+
+/* ── Header / Intro ────────────────────────────────────────────── */
+.nd-tools-head {
+  margin-bottom: var(--space-xl);
+}
+
+.nd-tools-intro {
+  margin-bottom: var(--space-lg);
+}
+
+.nd-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm) 0;
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(30, 58, 95, 0.06);
+  border-radius: var(--radius-md);
+}
+
+.nd-tools-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm) 0;
+  letter-spacing: -0.5px;
+}
+
+.nd-tools-lede {
+  font-size: 1.125rem;
+  color: var(--foreground-muted);
+  line-height: 1.6;
+  margin: 0 0 var(--space-sm) 0;
+  max-width: 640px;
+}
+
+.nd-tools-sub {
+  font-size: 0.9375rem;
+  color: var(--foreground-muted);
+  margin: 0;
+}
+
+/* ── Search Box ────────────────────────────────────────────────── */
+.nd-tools-search {
+  position: relative;
+  max-width: 480px;
+  margin-bottom: var(--space-xl);
+}
+
+.nd-tools-search i {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--foreground-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.nd-tools-search input {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg) var(--space-md) 2.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  background: var(--card);
+  color: var(--foreground);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nd-tools-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.nd-tools-search input::placeholder {
+  color: var(--foreground-muted);
+}
+
+/* ── Tools Grid (Bento Box) ────────────────────────────────────── */
+.nd-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* Tool card — dùng trong JS (render động) */
+.nd-tool-card {
+  background: var(--card);
+  border-radius: var(--card-radius);
+  padding: var(--space-lg);
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nd-tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.nd-tool-card:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.nd-tool-card--int {
+  border-left: 4px solid var(--primary);
+}
+
+.nd-tool-card--ext {
+  border-left: 4px solid var(--secondary);
+}
+
+.nd-tool-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.nd-tool-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.nd-tool-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.nd-tool-icon {
+  font-size: 1.5rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.nd-tool-badge {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  background: var(--background-muted);
+  color: var(--foreground-muted);
+}
+
+.nd-tool-badge--int {
+  background: var(--background-muted);
+  color: var(--foreground-muted);
+}
+
+.nd-tool-badge--ext {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.nd-tool-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 var(--space-sm) 0;
+  line-height: 1.3;
+}
+
+.nd-tool-desc {
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+  margin: 0 0 var(--space-md) 0;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nd-tool-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.nd-tool-tag,
+.nd-tool-domain {
+  font-size: 0.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--background-muted);
+  color: var(--foreground-muted);
+  font-weight: 500;
+}
+
+.nd-tool-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  width: 32px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  transition: background-color 0.2s, transform 0.2s;
+  margin-top: auto;
+}
+
+.nd-tool-go:hover {
+  background: #152a4b;
+  transform: translateX(4px);
+}
+
+/* Empty state */
+.nd-empty {
+  text-align: center;
+  padding: var(--space-2xl);
+  color: var(--foreground-muted);
+  grid-column: 1 / -1;
+}
+
+.nd-tools-note {
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  margin: var(--space-lg) 0 0 0;
+  text-align: center;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────── */
+.nd-tools-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: sticky;
+  top: var(--space-lg);
+}
+
+.nd-side-panel {
+  background: var(--card);
+  border-radius: var(--card-radius);
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.nd-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.nd-side-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nd-side-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nd-side-link:hover {
+  color: #152a4b;
+  text-decoration: underline;
+}
+
+.nd-side-sub {
+  font-size: 0.8125rem;
+  color: var(--foreground-muted);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.nd-side-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.nd-chip {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  background: var(--background-muted);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.nd-chip:hover {
+  background: var(--border);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nd-chip--muted {
+  color: var(--foreground-muted);
+}
+
+/* Tarot panel */
+.nd-tarot-panel {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.nd-tarot-draw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.nd-tarot-draw:hover {
+  background: #152a4b;
+  transform: rotate(-15deg);
+}
+
+.nd-tarot-card {
+  perspective: 1000px;
+  margin-bottom: var(--space-sm);
+}
+
+.nd-tarot-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  background: var(--background-muted);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.nd-tarot-card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  text-align: center;
+  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+}
+
+.nd-tarot-card-front .nd-tarot-card-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.nd-tarot-card-front .nd-tarot-card-meaning {
+  font-size: 0.8125rem;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.nd-tarot-hint {
+  font-size: 0.8125rem;
+  color: var(--foreground-muted);
+  margin: 0;
+  text-align: center;
+}
+
+/* ── Contact Section ───────────────────────────────────────────── */
+.nd-contact-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--page-bg);
+}
+
+.nd-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  background: var(--card);
+  border-radius: var(--card-radius);
+  padding: var(--space-lg) var(--space-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.nd-contact-copy {
+  flex: 1;
+  min-width: 240px;
+}
+
+.nd-contact-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.nd-contact-copy p {
+  font-size: 0.9375rem;
+  color: var(--foreground-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.nd-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background-color 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.nd-contact-link:hover {
+  background: #152a4b;
+  color: #FFFFFF;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .nd-tools-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nd-tools-side {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .nd-tools-layout {
+    padding: var(--space-lg) var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  .nd-tools-title {
+    font-size: 1.75rem;
+  }
+
+  .nd-tools-lede {
+    font-size: 1rem;
+  }
+
+  .nd-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nd-tools-search input {
+    padding: var(--space-md) var(--space-lg) var(--space-md) 2.5rem;
+  }
+
+  .nd-contact {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .nd-contact-link {
+    justify-content: center;
+  }
+}
+
+/* ── Pages phụ (catalog / container / form / badge) ─────────────── */
+.nd-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.nd-container--narrow {
+  max-width: 720px;
+}
+
+.nd-container--form {
+  max-width: 640px;
+}
+
+.nd-container--mid {
+  max-width: 900px;
+}
+
+.nd-fragment,
+.nd-fragment--main {
+  width: 100%;
+}
+
+.nd-text {
+  color: var(--foreground-muted);
+  line-height: 1.6;
+}
+
+.nd-text-muted {
+  color: var(--foreground-muted);
+}
+
+.nd-mt-1 {
+  margin-top: var(--space-sm);
+}
+
+.nd-online-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8125rem;
+  color: var(--foreground-muted);
+}
+
+.nd-online-num {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Thư viện: catalog grid */
+.nd-catalog {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg);
+  background: var(--page-bg);
+}
+
+.nd-catalog-head {
+  margin-bottom: var(--space-2xl);
+}
+
+.nd-catalog-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm) 0;
+  letter-spacing: -0.5px;
+}
+
+.nd-catalog-sub {
+  font-size: 1.0625rem;
+  color: var(--foreground-muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 680px;
+}
+
+.nd-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-lg);
+}
+
+.nd-cat-block {
+  background: var(--card);
+  border-radius: var(--card-radius);
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.nd-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.nd-cat-head h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nd-cat-head > span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  background: var(--background-muted);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.nd-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nd-cat-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--foreground);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.nd-cat-list li a:hover {
+  background: var(--background-muted);
+  border-color: var(--border);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nd-cat-list li a span {
+  min-width: 0;
+}
+
+.nd-cat-list li a strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.nd-cat-list li a small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--foreground-muted);
+  margin-top: 2px;
+}
+
+.nd-cat-list li a > i {
+  flex-shrink: 0;
+  color: var(--foreground-muted);
+}
+
+/* Form */
+.nd-contact-form {
+  width: 100%;
+}
+
+.nd-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.nd-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.nd-form-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.nd-form-field input,
+.nd-form-field textarea,
+.nd-form-field select {
+  width: 100%;
+  padding: var(--space-md);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  background: var(--card);
+  color: var(--foreground);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nd-form-field input:focus,
+.nd-form-field textarea:focus,
+.nd-form-field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.nd-form-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.nd-form-status {
+  font-size: 0.875rem;
+  color: var(--foreground-muted);
+  min-height: 1.4em;
+  margin: 0 0 var(--space-md) 0;
+}
+
+.nd-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.nd-submit-btn:hover {
+  background: #152a4b;
+  transform: translateY(-2px);
+}
+
+.nd-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Accessibility ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .nd-tool-card,
+  .nd-tool-go,
+  .nd-tarot-draw,
+  .nd-tarot-card-inner {
+    transition: none;
+    animation: none;
+  }
+}
