@@ -152,12 +152,12 @@
       const chips = groups.map((group, i) => ({
         name: group,
         count: external.filter((e) => e.group === group).length,
-        href: `thu-vien.html#lib-cat-${i}`,
+        href: `library.html#lib-cat-${i}`,
       }));
 
       extHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'thu-vien.html', 'Mở thư viện');
+        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'library.html', 'Mở thư viện');
 
       setCount('side-external-count', external.length ? `${external.length} link` : '0 link');
     }
@@ -196,13 +196,13 @@
 
       // Thêm công cụ nội bộ mới (chưa có trong Supabase)
       const localTools = [
-              { name: 'Đọc XML BHXH', description: 'Đọc và trình bày file XML BHXH D02-TS, TK1-TS trực tiếp trên trình duyệt — xem thông tin dễ đọc, tìm kiếm, in hoặc lưu PDF', icon: 'fa-file-code', url: 'tools/doc-bhxh-xml.html', tags: ['bhxh', 'xml', 'đọc file', 'tờ khai'], external: false },
-              { name: 'Công thức Excel', description: 'Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa', icon: 'fa-file-excel', url: 'tools/excel-cong-thuc.html', tags: ['excel', 'công thức', 'hàm'], external: false },
-        { name: 'Sửa tên file hàng loạt', description: 'Đổi tên nhiều file cùng lúc — theo mẫu hoặc sửa từng file, tải về ZIP', icon: 'fa-file-signature', url: 'tools/sua-ten-file.html', tags: ['rename', 'file', 'hàng loạt'], external: false },
-        { name: 'Di chuyển file hàng loạt', description: 'Load folder, chọn file cần di chuyển, di chuyển hàng loạt cùng lúc', icon: 'fa-folder-tree', url: 'tools/di-chuyen-file.html', tags: ['move', 'file', 'folder', 'hàng loạt'], external: false },
-        { name: 'Sinh mật khẩu PDF', description: 'Tạo mật khẩu ngẫu nhiên cho file PDF — chọn độ dài, copy hoặc xuất file txt', icon: 'fa-key', url: 'tools/sinh-mat-khau-pdf.html', tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'], external: false },
-        { name: 'Tra cứu hóa đơn', description: 'Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại', icon: 'fa-file-invoice', url: 'tools/tra-cuu-hoa-don.html', tags: ['hóa đơn', 'invoice', 'link', 'tra cứu'], external: false },
-        { name: 'Tính phân bổ tiền bảo hiểm', description: 'Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)', icon: 'fa-calculator', url: 'tools/tinh-phan-bo-bhxh.html', tags: ['bhxh', 'bhyt', 'bhtn', 'bảo hiểm', 'phân bổ'], external: false },
+        { name: 'Đọc XML BHXH', description: 'Đọc và trình bày file XML BHXH D02-TS, TK1-TS trực tiếp trên trình duyệt — xem thông tin dễ đọc, tìm kiếm, in hoặc lưu PDF', icon: 'fa-file-code', url: 'tools/read-bhxh-xml.html', tags: ['bhxh', 'xml', 'đọc file', 'tờ khai'], external: false },
+        { name: 'Công thức Excel', description: 'Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa', icon: 'fa-file-excel', url: 'tools/excel-formulas.html', tags: ['excel', 'công thức', 'hàm'], external: false },
+        { name: 'Sửa tên file hàng loạt', description: 'Đổi tên nhiều file cùng lúc — theo mẫu hoặc sửa từng file, tải về ZIP', icon: 'fa-file-signature', url: 'tools/rename-files.html', tags: ['rename', 'file', 'hàng loạt'], external: false },
+        { name: 'Di chuyển file hàng loạt', description: 'Load folder, chọn file cần di chuyển, di chuyển hàng loạt cùng lúc', icon: 'fa-folder-tree', url: 'tools/move-files.html', tags: ['move', 'file', 'folder', 'hàng loạt'], external: false },
+        { name: 'Sinh mật khẩu PDF', description: 'Tạo mật khẩu ngẫu nhiên cho file PDF — chọn độ dài, copy hoặc xuất file txt', icon: 'fa-key', url: 'tools/pdf-password.html', tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'], external: false },
+        { name: 'Tra cứu hóa đơn', description: 'Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại', icon: 'fa-file-invoice', url: 'tools/invoice-lookup.html', tags: ['hóa đơn', 'invoice', 'link', 'tra cứu'], external: false },
+        { name: 'Tính phân bổ tiền bảo hiểm', description: 'Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)', icon: 'fa-calculator', url: 'tools/calculate-bhxh-allocation.html', tags: ['bhxh', 'bhyt', 'bhtn', 'bảo hiểm', 'phân bổ'], external: false },
         { name: 'Đọc mã QR & Barcode', description: 'Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung text, copy hoặc xuất TXT', icon: 'fa-qrcode', url: 'tools/qr-barcode.html', tags: ['qr', 'barcode', 'quét mã', 'camera'], external: false },
       ];
 
