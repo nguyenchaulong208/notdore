@@ -111,8 +111,8 @@
       if (el) el.textContent = text;
     };
 
-    const emptyPanel = (icon, title, href, cta) => `
-      <div class="nd-side-empty">
+    const emptyPanel = (icon, title, href, cta, testid) => `
+      <div class="nd-side-empty" data-testid="${testid}" data-empty="true">
         <i class="fas ${icon}" aria-hidden="true"></i>
         <p>${title}</p>
         <a class="nd-side-link" href="${href}">${cta}</a>
@@ -133,7 +133,7 @@
 
       intHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : emptyPanel('fa-toolbox', 'Chưa có công cụ', '#cong-cu', 'Xem công cụ');
+        : emptyPanel('fa-toolbox', 'Chưa có công cụ', '#cong-cu', 'Xem công cụ', 'side-internal-empty');
 
       const activeCategories = categories.filter((c) =>
         tools.some((t) => t.categoryId === c.id),
@@ -157,7 +157,7 @@
 
       extHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'library.html', 'Mở thư viện');
+        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'library.html', 'Mở thư viện', 'side-external-empty');
 
       setCount('side-external-count', external.length ? `${external.length} link` : '0 link');
     }

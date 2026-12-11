@@ -159,28 +159,28 @@
                     </div>
 
                     <aside class="nd-tools-side" aria-label="Danh mục">
-                        <section class="nd-side-panel">
+                        <section class="nd-side-panel" data-testid="side-internal-panel" aria-labelledby="side-internal-title">
                             <header class="nd-side-head">
-                                <h2 class="nd-side-title"><i class="fas fa-toolbox" aria-hidden="true"></i>Công cụ</h2>
+                                <h2 class="nd-side-title" id="side-internal-title"><i class="fas fa-toolbox" aria-hidden="true"></i>Công cụ</h2>
                                 <a class="nd-side-link" id="side-internal-link" href="tools/admin-divisions.html">
                                     Mở công cụ <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                 </a>
                             </header>
-                            <p class="nd-side-sub">Công cụ chạy trực tiếp trên NotDore. <span class="nd-side-count" id="side-internal-count">Đang tải…</span></p>
-                            <div class="nd-side-chips" id="side-internal">
+                            <p class="nd-side-sub">Công cụ chạy trực tiếp trên NotDore. <span class="nd-side-count" id="side-internal-count" data-testid="side-internal-count" aria-live="polite">Đang tải…</span></p>
+                            <div class="nd-side-chips" id="side-internal" aria-label="Danh mục công cụ" data-testid="side-internal-chips">
                                 <span class="nd-chip nd-chip--muted">Đang tải…</span>
                             </div>
                         </section>
 
-                        <section class="nd-side-panel">
+                        <section class="nd-side-panel" data-testid="side-external-panel" aria-labelledby="side-external-title">
                             <header class="nd-side-head">
-                                <h2 class="nd-side-title"><i class="fas fa-book" aria-hidden="true"></i>Thư viện</h2>
+                                <h2 class="nd-side-title" id="side-external-title"><i class="fas fa-book" aria-hidden="true"></i>Thư viện</h2>
                                 <a class="nd-side-link" href="library.html">
                                     Tất cả <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                 </a>
                             </header>
-                            <p class="nd-side-sub">Link ngoài, xếp theo nhóm. <span class="nd-side-count" id="side-external-count">Đang tải…</span></p>
-                            <div class="nd-side-chips" id="side-external">
+                            <p class="nd-side-sub">Link ngoài, xếp theo nhóm. <span class="nd-side-count" id="side-external-count" data-testid="side-external-count" aria-live="polite">Đang tải…</span></p>
+                            <div class="nd-side-chips" id="side-external" aria-label="Các nhóm thư viện" data-testid="side-external-chips">
                                 <span class="nd-chip nd-chip--muted">Đang tải…</span>
                             </div>
                         </section>

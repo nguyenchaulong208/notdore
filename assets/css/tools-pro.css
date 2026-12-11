@@ -400,6 +400,7 @@
 .nd-side-empty {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 8px 0 2px;
 }
@@ -418,8 +419,24 @@
 }
 
 .nd-side-empty .nd-side-link {
-  margin-left: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0 auto;
+  padding: 6px 10px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.nd-side-empty .nd-side-link:hover {
+  background: #152a4b;
+  color: #FFFFFF;
+  text-decoration: none;
 }
 
 .nd-side-link {
