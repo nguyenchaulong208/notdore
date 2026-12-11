@@ -385,6 +385,42 @@
   letter-spacing: 0.5px;
 }
 
+.nd-side-title i {
+  margin-right: 6px;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+.nd-side-count {
+  color: var(--foreground-muted);
+  font-weight: 500;
+}
+
+.nd-side-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0 2px;
+}
+
+.nd-side-empty > i {
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--foreground-muted);
+}
+
+.nd-side-empty p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--foreground-muted);
+}
+
+.nd-side-empty .nd-side-link {
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
 .nd-side-link {
   display: inline-flex;
   align-items: center;

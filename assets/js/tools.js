@@ -106,6 +106,18 @@
     const categories = catalog.categories || [];
     const external = catalog.external || [];
 
+    const setCount = (id, text) => {
+      const el = $(id);
+      if (el) el.textContent = text;
+    };
+
+    const emptyPanel = (icon, title, href, cta) => `
+      <div class="nd-side-empty">
+        <i class="fas ${icon}" aria-hidden="true"></i>
+        <p>${title}</p>
+        <a class="nd-side-link" href="${href}">${cta}</a>
+      </div>`;
+
     const intHost = $('side-internal');
     if (intHost) {
       const chips = categories
@@ -121,7 +133,12 @@
 
       intHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : '<span class="nd-chip nd-chip--muted">Chưa có danh mục</span>';
+        : emptyPanel('fa-toolbox', 'Chưa có công cụ', '#cong-cu', 'Xem công cụ');
+
+      const activeCategories = categories.filter((c) =>
+        tools.some((t) => t.categoryId === c.id),
+      ).length;
+      setCount('side-internal-count', `${tools.length} công cụ · ${activeCategories} danh mục`);
     }
 
     const internalLink = $('side-internal-link');
@@ -140,7 +157,9 @@
 
       extHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : '<span class="nd-chip nd-chip--muted">Thư viện đang trống</span>';
+        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'thu-vien.html', 'Mở thư viện');
+
+      setCount('side-external-count', external.length ? `${external.length} link` : '0 link');
     }
   };
 
