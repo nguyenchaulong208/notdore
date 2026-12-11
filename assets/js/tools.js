@@ -188,7 +188,8 @@
         name: t.name,
         description: t.description,
         icon: t.icon || 'fa-toolbox',
-        url: t.url,
+        // DB có thể còn URL cũ; ưu tiên đường dẫn mới.
+        url: t.id === 'dia-gioi-hanh-chinh' ? 'tools/admin-divisions.html' : t.url,
         tags: t.tags || [],
         external: false,
       }));

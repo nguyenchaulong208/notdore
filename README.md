@@ -10,13 +10,13 @@ Site: <https://www.notdore.io.vn>
 
 | Công cụ | Trang |
 |---|---|
-| Tra cứu địa giới hành chính (63 → 34) | `tools/dia-gioi-hanh-chinh.html` |
-| Công thức Excel | `tools/excel-cong-thuc.html` |
-| Sửa tên file hàng loạt | `tools/sua-ten-file.html` |
-| Di chuyển file hàng loạt | `tools/di-chuyen-file.html` |
-| Sinh mật khẩu PDF | `tools/sinh-mat-khau-pdf.html` |
-| Tính phân bổ tiền bảo hiểm | `tools/tinh-phan-bo-bhxh.html` |
-| Tra cứu hóa đơn điện tử | `tools/tra-cuu-hoa-don.html` |
+| Tra cứu địa giới hành chính (63 → 34) | `tools/admin-divisions.html` |
+| Công thức Excel | `tools/excel-formulas.html` |
+| Sửa tên file hàng loạt | `tools/rename-files.html` |
+| Di chuyển file hàng loạt | `tools/move-files.html` |
+| Sinh mật khẩu PDF | `tools/pdf-password.html` |
+| Tính phân bổ tiền bảo hiểm | `tools/calculate-bhxh-allocation.html` |
+| Tra cứu hóa đơn điện tử | `tools/invoice-lookup.html` |
 
 Danh mục công cụ nội bộ lưu ở bảng `tools` trên Supabase; danh mục link ngoài lưu ở `tool_categories`.
 Công cụ mới được thêm trực tiếp vào `assets/js/tools.js` (mảng `localTools`) khi chưa có trong Supabase.
@@ -27,7 +27,7 @@ Công cụ mới được thêm trực tiếp vào `assets/js/tools.js` (mảng 
 
 ```
 index.html                     Trang chủ: lưới công cụ + panel danh mục + Tarot
-thu-vien.html                  Thư viện link ngoài theo nhóm
+library.html                  Thư viện link ngoài theo nhóm
 about.html / privacy.html      Trang tĩnh
 contact.html                   Form liên hệ (gửi qua Resend)
 tools/<slug>.html              Mỗi công cụ một trang riêng
