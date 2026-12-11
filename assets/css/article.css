@@ -1,0 +1,187 @@
+/**
+ * article.css — kiểu cho trang bài viết
+ * Nạp sau notdore.css để dùng lại CSS variables.
+ */
+
+.article-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--text-secondary);
+  font-size: .92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.article-back:hover {
+  color: var(--accent-purple);
+  text-decoration: underline;
+}
+
+.article-header {
+  margin: 1.5rem 0 2rem;
+}
+
+.article-kicker {
+  margin: 0 0 .5rem;
+  color: var(--accent-purple);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.article-title {
+  margin: 0 0 .7rem;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.article-meta {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+
+.article-summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.article-body {
+  font-size: 1.02rem;
+}
+
+.article-body h2 {
+  margin: 2.2rem 0 .8rem;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.article-body h3 {
+  margin: 1.8rem 0 .6rem;
+  font-size: 1.25rem;
+}
+
+.article-body p {
+  margin: 0 0 1.1rem;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.2rem;
+  padding-left: 1.35rem;
+}
+
+.article-body li {
+  margin: 0 0 .4rem;
+}
+
+.article-body strong {
+  color: #10251f;
+}
+
+.article-body code {
+  padding: .1rem .35rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #eef3f0;
+  font-size: .92em;
+}
+
+.article-body pre {
+  margin: 1.2rem 0;
+  padding: 1rem 1.15rem;
+  overflow: auto;
+  border-radius: 12px;
+  background: #10251f;
+  color: #e8f1ec;
+  font-size: .9rem;
+}
+
+.article-body pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.article-body table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: .95rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: .65rem .75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: #eaf1ed;
+}
+
+.article-body tbody tr:nth-child(even) td {
+  background: #f8faf9;
+}
+
+.article-callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--accent-purple);
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.article-cta {
+  margin: 2.5rem 0 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.article-cta h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.3rem;
+}
+
+.article-cta p {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+.article-sources {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 700px) {
+  .article-page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .article-body {
+    font-size: 1rem;
+  }
+
+  .article-body table {
+    font-size: .88rem;
+  }
+}
