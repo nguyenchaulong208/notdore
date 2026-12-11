@@ -2,7 +2,8 @@
  * Vercel Serverless Function: /api/report
  *
  * Gửi báo cáo sai thông tin qua Resend.
- * Yêu cầu biến môi trường: RESEND_API_KEY, REPORT_TO_EMAIL (optional, default: nguyenchaulong.data208@gmail.com)
+ * Yêu cầu biến môi trường: RESEND_API_KEY, REPORT_TO_EMAIL
+ * Tùy chọn: RESEND_FROM_EMAIL
  */
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -23,8 +24,12 @@ export default async function handler(req, res) {
     return;
   }
 
-  const toEmail = process.env.REPORT_TO_EMAIL || 'nguyenchaulong.data208@gmail.com';
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'NotDore <onboarding@resend.dev>';
+  const toEmail = process.env.REPORT_TO_EMAIL;
+    if (!toEmail) {
+      res.status(500).json({ error: 'Chưa cấu hình REPORT_TO_EMAIL' });
+      return;
+    }
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'NotDore <onboarding@resend.dev>';
 
   const subject = `Báo sai thông tin: ${name} (${code})`;
   const html = `
