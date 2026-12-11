@@ -44,7 +44,7 @@
       })
       .then(function (res) {
         if (res.ok && res.d.success) {
-          show('Cảm ơn bạn! Tin nhắn đã được gửi. Chúng tôi sẽ phản hồi trong vòng 48 giờ làm việc.', true);
+          show('Cảm ơn bạn! Tin nhắn đã được gửi. NotDore thường trả lời trong 2 ngày làm việc.', true);
           form.reset();
         } else {
           show(res.d.error || 'Gửi thất bại, vui lòng thử lại.', false);
