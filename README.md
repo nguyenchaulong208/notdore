@@ -36,7 +36,7 @@ Công cụ mới được thêm trực tiếp vào `assets/js/tools.js` (mảng 
 ## Kiến trúc
 
 ```
-index.html                     Trang chủ: lưới công cụ + panel danh mục + Tarot
+index.html                     Trang chủ blog: hero bài + grid bài, công cụ phía sau
 library.html                  Thư viện link ngoài theo nhóm
 about.html / privacy.html      Trang tĩnh
 contact.html                   Form liên hệ (gửi qua Resend)

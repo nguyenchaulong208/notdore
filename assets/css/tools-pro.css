@@ -515,79 +515,6 @@
   color: var(--foreground-muted);
 }
 
-/* Tarot panel */
-.nd-tarot-panel {
-  background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
-}
-
-.nd-tarot-draw {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--primary);
-  color: var(--on-primary);
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
-}
-
-.nd-tarot-draw:hover {
-  background: #152a4b;
-  transform: rotate(-15deg);
-}
-
-.nd-tarot-card {
-  perspective: 1000px;
-  margin-bottom: var(--space-sm);
-}
-
-.nd-tarot-card-inner {
-  position: relative;
-  width: 100%;
-  min-height: 180px;
-  transform-style: preserve-3d;
-  transition: transform 0.6s;
-  background: var(--background-muted);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-}
-
-.nd-tarot-card-front {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-lg);
-  text-align: center;
-  background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
-  color: #FFFFFF;
-  border-radius: var(--radius-lg);
-}
-
-.nd-tarot-card-front .nd-tarot-card-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: var(--space-sm);
-}
-
-.nd-tarot-card-front .nd-tarot-card-meaning {
-  font-size: 0.8125rem;
-  opacity: 0.9;
-  line-height: 1.5;
-}
-
-.nd-tarot-hint {
-  font-size: 0.8125rem;
-  color: var(--foreground-muted);
-  margin: 0;
-  text-align: center;
-}
-
 /* ── Contact Section ───────────────────────────────────────────── */
 .nd-contact-section {
   max-width: 1400px;
@@ -1472,9 +1399,7 @@
 /* ── Accessibility ──────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .nd-tool-card,
-  .nd-tool-go,
-  .nd-tarot-draw,
-  .nd-tarot-card-inner {
+  .nd-tool-go {
     transition: none;
     animation: none;
   }
