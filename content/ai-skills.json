@@ -1,0 +1,59 @@
+{
+  "fetchedAt": "2026-12-12",
+  "source": "GitHub repository metadata and READMEs",
+  "note": "Các skill/thư viện bên ngoài. NotDore không sở hữu hay vận hành chúng.",
+  "skills": [
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "repo": "obra/superpowers",
+      "repoUrl": "https://github.com/obra/superpowers",
+      "stars": 336472,
+      "license": "MIT",
+      "summaryEn": "A repeatable methodology for coding agents: clarify the goal, write a small spec, plan, implement with red/green tests, and review the result.",
+      "summaryVi": "Một quy trình lặp lại cho coding agent: làm rõ mục tiêu, viết spec nhỏ, lập kế hoạch, triển khai với test đỏ/xanh và rà soát kết quả.",
+      "articleEn": "superpowers.html",
+      "articleVi": "superpowers-vi.html",
+      "topic": "Engineering workflow"
+    },
+    {
+      "id": "mattpocock-skills",
+      "name": "Matt Pocock Skills",
+      "repo": "mattpocock/skills",
+      "repoUrl": "https://github.com/mattpocock/skills",
+      "stars": 345090,
+      "license": "MIT",
+      "summaryEn": "Small, composable agent skills for everyday engineering work, meant to be adapted rather than followed blindly.",
+      "summaryVi": "Bộ skill nhỏ, ghép được cho công việc kỹ thuật hằng ngày, được thiết kế để người dùng tự điều chỉnh thay vì tuân theo máy móc.",
+      "articleEn": "mattpocock-skills.html",
+      "articleVi": "mattpocock-skills-vi.html",
+      "topic": "Agent skills"
+    },
+    {
+      "id": "addyosmani-agent-skills",
+      "name": "Agent Skills by Addy Osmani",
+      "repo": "addyosmani/agent-skills",
+      "repoUrl": "https://github.com/addyosmani/agent-skills",
+      "stars": 124233,
+      "license": "MIT",
+      "summaryEn": "Production-grade engineering skills for the full lifecycle: spec, plan, build, test, review, web performance, accessibility and shipping.",
+      "summaryVi": "Skill kỹ thuật cấp production cho toàn vòng đời: spec, plan, build, test, review, hiệu năng web, accessibility và ship.",
+      "articleEn": "",
+      "articleVi": "addyosmani-agent-skills.html",
+      "topic": "Engineering workflow"
+    },
+    {
+      "id": "gstack",
+      "name": "gstack",
+      "repo": "garrytan/gstack",
+      "repoUrl": "https://github.com/garrytan/gstack",
+      "stars": 143641,
+      "license": "MIT",
+      "summaryEn": "Slash-command roles for reviewing agent-written code, testing in a real browser, guarding destructive commands and opening PRs with evidence.",
+      "summaryVi": "Các role/command cho review code do agent viết, thử trên trình duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng.",
+      "articleEn": "",
+      "articleVi": "gstack.html",
+      "topic": "Review and shipping"
+    }
+  ]
+}

@@ -9,11 +9,60 @@
   </url>
 
   <url>
-    <loc>https://www.notdore.io.vn/blog/dont-rush-build-tools</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+      <loc>https://www.notdore.io.vn/blog/dont-rush-build-tools</loc>
+      <lastmod>2026-12-11</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog/superpowers</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog/superpowers-vi</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog/mattpocock-skills</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog/mattpocock-skills-vi</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog/addyosmani-agent-skills</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+
+    <url>
+      <loc>https://www.notdore.io.vn/blog/gstack</loc>
+      <lastmod>2026-12-12</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
 
   <url>
     <loc>https://www.notdore.io.vn/tools/admin-divisions</loc>

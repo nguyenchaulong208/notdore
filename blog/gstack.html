@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gstack: review, QA và ship cho code do agent viết | NotDore</title>
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="canonical" href="https://www.notdore.io.vn/blog/gstack" />
+    <meta
+      name="description"
+      content="Các role/command cho review code do agent viết, thử trên trình duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="NotDore" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta
+      property="og:title"
+      content="gstack: review, QA và ship cho code do agent viết | NotDore"
+    />
+    <meta
+      property="og:description"
+      content="Review, QA trên trình duyệt thật và mở PR kèm bằng chứng cho code do agent viết."
+    />
+    <meta property="og:url" content="https://www.notdore.io.vn/blog/gstack" />
+    <meta
+      property="og:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="gstack: review, QA và ship cho code do agent viết | NotDore"
+    />
+    <meta
+      name="twitter:description"
+      content="Review, QA trên trình duyệt thật và mở PR kèm bằng chứng cho code do agent viết."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/notdore.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "gstack: review, QA và ship cho code do agent viết",
+        "description": "Các role/command cho review code do agent viết, thử trên trình duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng.",
+        "inLanguage": "vi",
+        "author": { "@type": "Organization", "name": "NotDore" },
+        "publisher": { "@type": "Organization", "name": "NotDore" },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "mainEntityOfPage": "https://www.notdore.io.vn/blog/gstack",
+        "sameAs": "https://github.com/garrytan/gstack"
+      }
+    </script>
+  </head>
+  <body>
+    <div class="anime-container">
+      <header class="anime-header">
+        <a class="anime-brand" href="../index.html">
+          <div class="anime-brand-text">
+            <span class="brand-fragment">Not</span>
+            <span class="brand-fragment brand-fragment--main">Dore</span>
+          </div>
+        </a>
+        <nav class="anime-nav" aria-label="Điều hướng chính">
+          <a href="../index.html" class="anime-nav-link">Công cụ</a>
+          <a href="../library.html" class="anime-nav-link">Thư viện</a>
+          <a href="./" class="anime-nav-link">Bài viết</a>
+          <a href="../about.html" class="anime-nav-link">Giới thiệu</a>
+          <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main class="site-section">
+        <div class="container">
+          <article class="article-page">
+            <a class="article-back" href="./"
+              ><i class="fas fa-arrow-left" aria-hidden="true"></i> Danh sách
+              bài viết</a
+            >
+
+            <div class="article-tools">
+              <a
+                class="repo-link"
+                href="https://github.com/garrytan/gstack"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-github" aria-hidden="true"></i> Repo gốc</a
+              >
+            </div>
+
+            <header class="article-header">
+              <p class="article-kicker">Kỹ năng AI · 12/12/2026</p>
+              <h1 class="article-title">
+                gstack: review, QA và ship cho code do agent viết
+              </h1>
+              <p class="article-meta">Tiếng Việt · 6 phút đọc · NotDore</p>
+              <p class="article-summary">
+                gstack thêm các role/command để review diff, thử trên trình
+                duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng. Nó
+                hướng tới việc tin cậy code do AI tạo.
+              </p>
+            </header>
+
+            <div class="article-body">
+              <p>
+                Đây là dự án dùng giấy phép MIT, có khoảng 143 nghìn sao tính
+                đến ngày 12/12/2026. gstack cung cấp các slash-command cho
+                Claude Code, Codex CLI và một số agent khác:
+                <code>/office-hours</code>, <code>/review</code>,
+                <code>/qa</code> và <code>/gstack-ship</code>. Điểm khác biệt là
+                mỗi lệnh có vai trò rõ ràng, thay vì một prompt chung.
+              </p>
+
+              <h2>Những gì nó làm</h2>
+              <ul>
+                <li>
+                  <code>/office-hours</code> — phản biện ý tưởng trước khi làm,
+                  chứ không chỉ nhận yêu cầu.
+                </li>
+                <li>
+                  <code>/review</code> — rà diff, tìm lỗi có thể gây lỗi
+                  production.
+                </li>
+                <li>
+                  <code>/qa</code> — thử trên trình duyệt thật, không chỉ đọc
+                  code.
+                </li>
+                <li>
+                  <code>/gstack-ship</code> — chạy review panel, test và mở PR
+                  kèm bằng chứng.
+                </li>
+              </ul>
+              <p>
+                gstack cũng có guard chặn command phá huỷ và hướng dẫn PR tự
+                mang bằng chứng. Với code do agent viết, phần này quan trọng:
+                bạn cần biết agent đã chạy gì, thấy gì và vì sao kết luận đó
+                đúng.
+              </p>
+
+              <h2>Kết quả đo được, nhưng có điều kiện</h2>
+              <p>
+                README nêu kết quả thử nghiệm: với 30 PR thật của gstack, mỗi PR
+                có 3 lần chạy, nhóm review panel bắt được 71/90 bug được gieo
+                sẵn (78,9%) trên Claude Opus 5.5, so với 38/90 (42,2%) khi chỉ
+                đọc một lần. Chi phí khoảng 1,60 USD/lần so với 0,66 USD. Tuy
+                nhiên, README cũng nêu caveat: test chính trước đăng ký so sánh
+                panel với hai lần đọc thường cộng thêm reviewer model thứ hai;
+                cả nhóm chưa đạt ngưỡng “không tệ hơn” và panel chưa được chứng
+                minh tốt hơn phương án thay thế. Kết quả phụ thuộc model, nhiệm
+                vụ và cách gieo bug. Hãy xem kết quả trong repo trước khi tin
+                như một cam kết.
+              </p>
+
+              <h2>Nó hữu ích khi nào</h2>
+              <ul>
+                <li>
+                  Code do agent viết, đặc biệt khi bạn cần review nhanh trước
+                  khi merge.
+                </li>
+                <li>
+                  PR cần kiểm thử trên trình duyệt thật, đặc biệt giao diện và
+                  luồng người dùng.
+                </li>
+                <li>
+                  Nhóm muốn một quy trình review/QA nhất quán thay vì mỗi người
+                  một kiểu.
+                </li>
+                <li>
+                  Công việc có nhiều bước và cần bằng chứng để quyết định ship.
+                </li>
+              </ul>
+
+              <h2>Nơi nó có thể cản trở</h2>
+              <ul>
+                <li>
+                  Sửa một dòng hoặc bug khẩn cấp; chạy toàn bộ pipeline có thể
+                  quá chậm.
+                </li>
+                <li>
+                  Sản phẩm có nghiệp vụ riêng mà agent không nắm. Review code
+                  không thay thế quyết định sản phẩm.
+                </li>
+                <li>
+                  Môi trường test không giống production; kết quả browser QA có
+                  thể lệch.
+                </li>
+                <li>
+                  Chi phí và độ trễ của review panel lớn hơn giá trị cho việc
+                  nhỏ.
+                </li>
+              </ul>
+
+              <h2>Cách thử</h2>
+              <ol>
+                <li>Cài theo hướng dẫn trong repo cho agent bạn dùng.</li>
+                <li>
+                  Bắt đầu với <code>/review</code> trên một diff local, chưa mở
+                  PR.
+                </li>
+                <li>
+                  Xem các phát hiện, phân loại lỗi thật so với nhiễu. Hỏi agent
+                  giải thích căn cứ.
+                </li>
+                <li>
+                  Thử <code>/qa</code> trên một luồng nhỏ ở trình duyệt thật.
+                  Ghi lại môi trường và kết quả.
+                </li>
+                <li>
+                  Khi đã quen, thử <code>/gstack-ship</code> trên một PR nhỏ. So
+                  sánh với cách review thường của bạn.
+                </li>
+                <li>
+                  Giữ lại kết quả tốt, bỏ các bước không mang lại giá trị.
+                </li>
+              </ol>
+
+              <div class="article-callout">
+                <strong>Repo gốc:</strong>
+                <a
+                  href="https://github.com/garrytan/gstack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/garrytan/gstack</a
+                >
+                — giấy phép MIT, khoảng 143.641 sao lúc viết. Hãy kiểm tra
+                repository để xem hướng dẫn cài đặt, benchmark và chi tiết mới
+                nhất.
+              </div>
+
+              <h2>Một nguyên tắc thực tế</h2>
+              <p>
+                Dùng gstack khi code do agent viết cần nhiều mắt review và kiểm
+                thử thật. Bỏ qua khi việc nhỏ, khẩn cấp hoặc không cần browser
+                QA. Công cụ review giúp bạn không bỏ sót; nó không thay thế sự
+                hiểu biết của người chịu trách nhiệm.
+              </p>
+            </div>
+
+            <footer class="article-footer">
+              <span>Viết cho NotDore · 12/12/2026</span>
+              <a
+                href="https://github.com/garrytan/gstack"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Mở repo gốc</a
+              >
+            </footer>
+          </article>
+        </div>
+      </main>
+
+      <footer class="anime-footer">
+        <p>NotDore — công cụ nhỏ, giải quyết việc thật.</p>
+        <p class="anime-footer-links">
+          <a href="../about.html">Giới thiệu</a> ·
+          <a href="../privacy.html">Chính sách bảo mật</a> ·
+          <a href="../contact.html">Liên hệ</a>
+        </p>
+        <p class="anime-footer-copy">NotDore</p>
+      </footer>
+    </div>
+  </body>
+</html>
