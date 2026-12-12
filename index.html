@@ -2,19 +2,19 @@
 <html lang="vi">
 <head>
     <meta charset="utf-8">
-    <title>NotDore — công cụ và tài liệu cho công việc</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta name="description" content="NotDore tập hợp công cụ nhỏ cho công việc: đổi tên file, xử lý Excel, tra cứu hóa đơn, đọc XML BHXH. Có bài viết và thư viện pháp luật.">
+    <title>NotDore — bài viết và công cụ cho công việc</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <meta name="description" content="Bài viết về công cụ, skill AI và quy trình làm việc, kèm các công cụ nhỏ chạy trực tiếp trên trình duyệt.">
             <meta property="og:type" content="website">
             <meta property="og:site_name" content="NotDore">
             <meta property="og:locale" content="vi_VN">
-            <meta property="og:title" content="NotDore — công cụ và tài liệu cho công việc">
-            <meta property="og:description" content="Công cụ nhỏ cho việc thường ngày, kèm bài viết và thư viện để hiểu trước khi dùng.">
+            <meta property="og:title" content="NotDore — bài viết và công cụ cho công việc">
+            <meta property="og:description" content="Đọc bài viết để hiểu cách làm, rồi dùng các công cụ nhỏ khi cần.">
             <meta property="og:url" content="https://www.notdore.io.vn/">
             <meta property="og:image" content="https://www.notdore.io.vn/assets/images/og-image.png">
             <meta name="twitter:card" content="summary_large_image">
-            <meta name="twitter:title" content="NotDore — công cụ và tài liệu cho công việc">
-            <meta name="twitter:description" content="Công cụ nhỏ cho việc thường ngày, kèm bài viết và thư viện để hiểu trước khi dùng.">
+            <meta name="twitter:title" content="NotDore — bài viết và công cụ cho công việc">
+            <meta name="twitter:description" content="Đọc bài viết để hiểu cách làm, rồi dùng các công cụ nhỏ khi cần.">
     <meta name="twitter:image" content="https://www.notdore.io.vn/assets/images/og-image.png">
 <!-- Google Search Console verification -->
     <meta name="google-site-verification" content="7eYWuScqnr8gb0mN5uTckSdfeXV7mG-g6xGRSR_CH2k" />
@@ -37,8 +37,9 @@
     <link rel="stylesheet" href="assets/plugins/bootstrap/css/bootstrap.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="assets/css/notdore.css">
     <link rel="stylesheet" href="assets/css/tools-pro.css">
+    <link rel="stylesheet" href="assets/css/blog-home.css">
 </head>
-<body class="anime-page">
+<body class="anime-page blog-home">
 
     <div class="sakura-container" aria-hidden="true">
         <div class="sakura"></div><div class="sakura"></div><div class="sakura"></div>
@@ -57,178 +58,158 @@
                 </div>
             </a>
             <nav class="anime-nav" aria-label="Điều hướng chính">
-                <a href="#cong-cu" class="anime-nav-link" aria-current="page">Công cụ</a>
+                <a href="#noi-dung" class="anime-nav-link" aria-current="page">Bài viết</a>
+                <a href="#cong-cu" class="anime-nav-link">Công cụ</a>
                 <a href="library.html" class="anime-nav-link">Thư viện</a>
-                                <a href="blog/index.html" class="anime-nav-link">Bài viết</a>
-                                <a href="#contact" class="anime-nav-link">Liên hệ</a>
+                <a href="#contact" class="anime-nav-link">Liên hệ</a>
             </nav>
         </header>
 
         <main>
-                    <section class="nd-landing" aria-labelledby="nd-hero-title">
-                        <div class="nd-landing-inner">
-                            <div class="nd-landing-grid">
-                                <div class="nd-landing-copy">
-                                    <h1 id="nd-hero-title" class="nd-landing-title">Công cụ nhỏ cho việc thường ngày, tài liệu để bạn hiểu trước khi dùng.</h1>
-                                    <p class="nd-landing-lede">Đổi tên file, xử lý Excel, đọc hóa đơn, tra cứu BHXH... NotDore đưa các việc đó về một nơi. Công cụ mở trong trình duyệt, không cần cài đặt; bài viết và thư viện giúp bạn chọn đúng cách làm.</p>
-                                    <div class="nd-landing-actions">
-                                        <a class="nd-btn nd-btn--primary" href="blog/index.html">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                                        <a class="nd-btn nd-btn--ghost" href="#cong-cu">Xem công cụ</a>
-                                    </div>
-                                </div>
-
-                                <aside class="nd-landing-card" aria-label="Ví dụ công cụ">
-                                    <div class="nd-landing-card-head">
-                                        <span class="nd-landing-card-label">Ví dụ nhanh</span>
-                                        <span class="nd-landing-card-dot" aria-hidden="true"></span>
-                                    </div>
-                                    <a class="nd-landing-item" href="tools/rename-files.html">
-                                        <span class="nd-landing-item-icon"><i class="fas fa-file-signature" aria-hidden="true"></i></span>
-                                        <span class="nd-landing-item-copy"><strong>Đổi tên file</strong><small>Hàng loạt, theo mẫu</small></span>
-                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                    </a>
-                                    <a class="nd-landing-item" href="tools/excel-formulas.html">
-                                        <span class="nd-landing-item-icon"><i class="fas fa-file-excel" aria-hidden="true"></i></span>
-                                        <span class="nd-landing-item-copy"><strong>Tra công thức Excel</strong><small>Theo tình huống thực tế</small></span>
-                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                    </a>
-                                    <a class="nd-landing-item" href="tools/invoice-lookup.html">
-                                        <span class="nd-landing-item-icon"><i class="fas fa-file-invoice" aria-hidden="true"></i></span>
-                                        <span class="nd-landing-item-copy"><strong>Tra cứu hóa đơn</strong><small>Link tra cứu, biên lai</small></span>
-                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                    </a>
-                                    <a class="nd-landing-card-cta" href="#cong-cu">Xem tất cả công cụ <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                                </aside>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="nd-content" aria-labelledby="nd-content-title">
-                        <div class="nd-content-inner">
-                            <div class="nd-content-head">
-                                <p class="nd-kicker">Nội dung</p>
-                                <h2 id="nd-content-title" class="nd-content-title">Không chỉ công cụ.</h2>
-                                <p class="nd-content-lede">Đọc bài viết để hiểu cách làm, hoặc mở thư viện pháp luật khi cần tra cứu.</p>
-                                <div class="nd-content-links">
-                                    <a class="nd-content-link" href="blog/index.html">Xem tất cả bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                                    <a class="nd-content-link nd-content-link--ghost" href="library.html">Mở thư viện <i class="fas fa-book" aria-hidden="true"></i></a>
-                                </div>
-                            </div>
-                            <article class="nd-content-feature">
-                                <span class="nd-content-label">Bài viết mới</span>
-                                <h3>Superpowers: quy trình lặp lại cho coding agent</h3>
-                                <p>Một quy trình cho agent: làm rõ mục tiêu, viết spec nhỏ, lập kế hoạch, rồi test và rà soát từng bước.</p>
-                                <a class="nd-content-link" href="blog/superpowers-vi.html">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <section class="blog-hero" aria-labelledby="blog-hero-title">
+                        <div class="blog-hero-inner">
+                            <article class="blog-feature">
+                                <a href="blog/superpowers-vi.html">
+                                    <p class="blog-kicker">Bài viết mới · Kỹ năng AI</p>
+                                    <h1 id="blog-hero-title" class="blog-feature-title">Superpowers: quy trình lặp lại cho coding agent</h1>
+                                    <p class="blog-feature-excerpt">Một quy trình cho agent: làm rõ mục tiêu, viết spec nhỏ, lập kế hoạch, rồi test và rà soát từng bước. Bài viết giải thích khi nào nên dùng và khi nào nên bỏ qua.</p>
+                                    <p class="blog-meta">12/12/2026 · 6 phút đọc · NotDore</p>
+                                    <span class="blog-cta">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </a>
                             </article>
+
+                            <aside class="blog-latest" aria-labelledby="blog-latest-title">
+                                <div class="blog-latest-head">
+                                    <h2 id="blog-latest-title">Bài viết mới</h2>
+                                    <a href="blog/index.html">Tất cả <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <ul class="blog-latest-list">
+                                    <li>
+                                        <a href="blog/mattpocock-skills-vi.html">
+                                            <span class="blog-latest-cat">Kỹ năng AI</span>
+                                            <span class="blog-latest-title">Skill của Matt Pocock: hướng dẫn nhỏ, ghép được</span>
+                                            <span class="blog-latest-meta">12/12/2026 · 5 phút</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="blog/addyosmani-agent-skills.html">
+                                            <span class="blog-latest-cat">Quy trình</span>
+                                            <span class="blog-latest-title">Agent Skills của Addy Osmani: spec đến ship</span>
+                                            <span class="blog-latest-meta">12/12/2026 · 6 phút</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="blog/gstack.html">
+                                            <span class="blog-latest-cat">Review &amp; ship</span>
+                                            <span class="blog-latest-title">gstack: review, QA và ship cho code do agent viết</span>
+                                            <span class="blog-latest-meta">12/12/2026 · 6 phút</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </aside>
                         </div>
                     </section>
 
-                    <section class="nd-need" aria-labelledby="nd-need-title">
-                        <div class="nd-need-inner">
-                            <div class="nd-need-head">
-                                <p class="nd-kicker">Bắt đầu từ việc cần làm</p>
-                                <h2 id="nd-need-title" class="nd-need-title">Bạn đang cần gì?</h2>
+                    <section class="blog-posts" id="noi-dung" aria-labelledby="blog-posts-title">
+                        <div class="blog-section-head">
+                            <div>
+                                <p class="blog-kicker">Đọc thêm</p>
+                                <h2 id="blog-posts-title">Bài viết mới</h2>
                             </div>
-                            <div class="nd-need-grid">
-                                <a class="nd-need-card" href="#cong-cu">
-                                    <span class="nd-need-card-icon"><i class="fas fa-folder-tree" aria-hidden="true"></i></span>
-                                    <h3>Xử lý file</h3>
-                                    <p>Đổi tên, di chuyển, đọc mã QR, tạo mật khẩu PDF.</p>
-                                    <span>Mở công cụ <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                                </a>
-                                <a class="nd-need-card" href="#cong-cu">
-                                    <span class="nd-need-card-icon"><i class="fas fa-table" aria-hidden="true"></i></span>
-                                    <h3>Làm bảng tính</h3>
-                                    <p>Tra công thức Excel, tính phân bổ bảo hiểm theo NSDLD.</p>
-                                    <span>Mở công cụ <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                                </a>
-                                <a class="nd-need-card" href="#cong-cu">
-                                    <span class="nd-need-card-icon"><i class="fas fa-file-invoice" aria-hidden="true"></i></span>
-                                    <h3>Tra cứu hóa đơn</h3>
-                                    <p>Danh sách link tra cứu hóa đơn điện tử và biên lai.</p>
-                                    <span>Mở công cụ <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                                </a>
-                                <a class="nd-need-card" href="library.html">
-                                    <span class="nd-need-card-icon"><i class="fas fa-landmark" aria-hidden="true"></i></span>
-                                    <h3>Hiểu quy định</h3>
-                                    <p>Đọc bài viết và thư viện pháp luật để chọn đúng cách làm.</p>
-                                    <span>Mở thư viện <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                                </a>
-                            </div>
+                            <a class="blog-all" href="blog/index.html">Xem tất cả bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+
+                        <div class="blog-grid">
+                            <a class="blog-post-card" href="blog/superpowers-vi.html">
+                                <div class="blog-post-card__body">
+                                    <p class="blog-post-card__meta">Kỹ năng AI · 12/12/2026 · 6 phút</p>
+                                    <h3>Superpowers: quy trình lặp lại cho coding agent</h3>
+                                    <p>Quy trình cho agent: làm rõ mục tiêu, viết spec nhỏ, lập kế hoạch, chạy test đỏ/xanh và rà soát diff.</p>
+                                    <span class="blog-post-card__link">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+
+                            <a class="blog-post-card" href="blog/mattpocock-skills-vi.html">
+                                <div class="blog-post-card__body">
+                                    <p class="blog-post-card__meta">Kỹ năng AI · 12/12/2026 · 5 phút</p>
+                                    <h3>Skill của Matt Pocock: hướng dẫn nhỏ, ghép được</h3>
+                                    <p>Bộ skill nhỏ cho công việc kỹ thuật hằng ngày, thiết kế để người dùng tự điều chỉnh thay vì tuân theo máy móc.</p>
+                                    <span class="blog-post-card__link">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+
+                            <a class="blog-post-card" href="blog/addyosmani-agent-skills.html">
+                                <div class="blog-post-card__body">
+                                    <p class="blog-post-card__meta">Quy trình · 12/12/2026 · 6 phút</p>
+                                    <h3>Agent Skills của Addy Osmani: quy trình theo vòng đời sản phẩm</h3>
+                                    <p>Từ spec, plan, build, test đến review, hiệu năng web, accessibility và ship — với các cổng chất lượng rõ ràng.</p>
+                                    <span class="blog-post-card__link">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
+
+                            <a class="blog-post-card" href="blog/gstack.html">
+                                <div class="blog-post-card__body">
+                                    <p class="blog-post-card__meta">Review &amp; ship · 12/12/2026 · 6 phút</p>
+                                    <h3>gstack: review, QA và ship cho code do agent viết</h3>
+                                    <p>Các role/command cho review diff, thử trên trình duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng.</p>
+                                    <span class="blog-post-card__link">Đọc bài viết <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                                </div>
+                            </a>
                         </div>
                     </section>
 
                     <section id="cong-cu" class="nd-tools">
-                <div class="nd-tools-layout">
-                    <div class="nd-tools-main">
-                        <header class="nd-tools-head">
-                            <div class="nd-tools-intro">
-                                <p class="nd-kicker">Tiện ích dùng mỗi ngày</p>
-                                <h2 class="nd-tools-title">Công cụ</h2>
-                            </div>
-                            <div class="nd-tools-search">
-                                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                                <input id="tool-search" type="search" placeholder="Tìm công cụ…" aria-label="Tìm công cụ" autocomplete="off">
-                            </div>
-                        </header>
-
-                        <div class="nd-tools-grid" id="tools-grid">
-                            <p class="nd-empty"><i class="fas fa-spinner fa-spin me-2" aria-hidden="true"></i>Đang tải công cụ…</p>
-                        </div>
-                        <div class="nd-tools-foot">
-                            <button id="tools-toggle" class="nd-tools-toggle" type="button" aria-controls="tools-grid" aria-expanded="false" hidden>Xem tất cả công cụ</button>
-                        </div>
-                        <p class="nd-tools-note" id="tools-note" hidden></p>
-                    </div>
-
-                    <aside class="nd-tools-side" aria-label="Danh mục">
-                        <section class="nd-side-panel" data-testid="side-internal-panel" aria-labelledby="side-internal-title">
-                            <header class="nd-side-head">
-                                <h2 class="nd-side-title" id="side-internal-title"><i class="fas fa-toolbox" aria-hidden="true"></i>Công cụ</h2>
-                                <a class="nd-side-link" id="side-internal-link" href="tools/admin-divisions.html">
-                                    Mở công cụ <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                                </a>
-                            </header>
-                            <p class="nd-side-sub">Công cụ chạy trực tiếp trên NotDore. <span class="nd-side-count" id="side-internal-count" data-testid="side-internal-count" aria-live="polite">Đang tải…</span></p>
-                            <div class="nd-side-chips" id="side-internal" aria-label="Danh mục công cụ" data-testid="side-internal-chips">
-                                <span class="nd-chip nd-chip--muted">Đang tải…</span>
-                            </div>
-                        </section>
-
-                        <section class="nd-side-panel" data-testid="side-external-panel" aria-labelledby="side-external-title">
-                            <header class="nd-side-head">
-                                <h2 class="nd-side-title" id="side-external-title"><i class="fas fa-book" aria-hidden="true"></i>Thư viện</h2>
-                                <a class="nd-side-link" href="library.html">
-                                    Tất cả <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                                </a>
-                            </header>
-                            <p class="nd-side-sub">Link ngoài, xếp theo nhóm. <span class="nd-side-count" id="side-external-count" data-testid="side-external-count" aria-live="polite">Đang tải…</span></p>
-                            <div class="nd-side-chips" id="side-external" aria-label="Các nhóm thư viện" data-testid="side-external-chips">
-                                <span class="nd-chip nd-chip--muted">Đang tải…</span>
-                            </div>
-                        </section>
-
-                        <section class="nd-side-panel nd-tarot-panel" aria-labelledby="tarot-title">
-                            <header class="nd-side-head">
-                                <h2 class="nd-side-title" id="tarot-title">Tarot</h2>
-                                <button class="nd-tarot-draw" type="button" id="tarot-draw"
-                                        aria-label="Rút bài Tarot" title="Rút bài Tarot">
-                                    <i class="fas fa-dice" aria-hidden="true"></i>
-                                </button>
-                            </header>
-                            <div class="nd-tarot-card" id="tarot-card" aria-live="polite">
-                                <div class="nd-tarot-card-inner">
-                                    <div class="nd-tarot-card-front">
-                                        <div class="nd-tarot-card-name" id="tarot-name">Nhấn để rút bài</div>
-                                        <div class="nd-tarot-card-meaning" id="tarot-meaning"></div>
+                        <div class="nd-tools-layout">
+                            <div class="nd-tools-main">
+                                <header class="nd-tools-head">
+                                    <div class="nd-tools-intro">
+                                        <p class="nd-kicker">Tiện ích dùng mỗi ngày</p>
+                                        <h2 class="nd-tools-title">Công cụ</h2>
                                     </div>
+                                    <div class="nd-tools-search">
+                                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                                        <input id="tool-search" type="search" placeholder="Tìm công cụ…" aria-label="Tìm công cụ" autocomplete="off">
+                                    </div>
+                                </header>
+
+                                <div class="nd-tools-grid" id="tools-grid">
+                                    <p class="nd-empty"><i class="fas fa-spinner fa-spin me-2" aria-hidden="true"></i>Đang tải công cụ…</p>
                                 </div>
+                                <div class="nd-tools-foot">
+                                    <button id="tools-toggle" class="nd-tools-toggle" type="button" aria-controls="tools-grid" aria-expanded="false" hidden>Xem tất cả công cụ</button>
+                                </div>
+                                <p class="nd-tools-note" id="tools-note" hidden></p>
                             </div>
-                            <p class="nd-tarot-hint" id="tarot-hint">Mỗi ngày một lá bài</p>
-                        </section>
-                    </aside>
-                </div>
-            </section>
+
+                            <aside class="nd-tools-side" aria-label="Danh mục">
+                                <section class="nd-side-panel" data-testid="side-internal-panel" aria-labelledby="side-internal-title">
+                                    <header class="nd-side-head">
+                                        <h2 class="nd-side-title" id="side-internal-title"><i class="fas fa-toolbox" aria-hidden="true"></i>Công cụ</h2>
+                                        <a class="nd-side-link" id="side-internal-link" href="tools/admin-divisions.html">
+                                            Mở công cụ <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                        </a>
+                                    </header>
+                                    <p class="nd-side-sub">Công cụ chạy trực tiếp trên NotDore. <span class="nd-side-count" id="side-internal-count" data-testid="side-internal-count" aria-live="polite">Đang tải…</span></p>
+                                    <div class="nd-side-chips" id="side-internal" aria-label="Danh mục công cụ" data-testid="side-internal-chips">
+                                        <span class="nd-chip nd-chip--muted">Đang tải…</span>
+                                    </div>
+                                </section>
+
+                                <section class="nd-side-panel" data-testid="side-external-panel" aria-labelledby="side-external-title">
+                                    <header class="nd-side-head">
+                                        <h2 class="nd-side-title" id="side-external-title"><i class="fas fa-book" aria-hidden="true"></i>Thư viện</h2>
+                                        <a class="nd-side-link" href="library.html">
+                                            Tất cả <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                        </a>
+                                    </header>
+                                    <p class="nd-side-sub">Link ngoài, xếp theo nhóm. <span class="nd-side-count" id="side-external-count" data-testid="side-external-count" aria-live="polite">Đang tải…</span></p>
+                                    <div class="nd-side-chips" id="side-external" aria-label="Các nhóm thư viện" data-testid="side-external-chips">
+                                        <span class="nd-chip nd-chip--muted">Đang tải…</span>
+                                    </div>
+                                </section>
+                            </aside>
+                        </div>
+                    </section>
 
             <section id="contact" class="nd-contact-section">
                 <div class="nd-contact">
@@ -261,8 +242,7 @@
     <script src="assets/js/online-counter.js"></script>
     <script src="assets/js/db.js"></script>
     <script src="assets/js/tools.js"></script>
-    <script src="assets/js/tarot.js"></script>
-    <script src="assets/js/oneko.js" data-cat="assets/images/oneko.gif"></script>
+        <script src="assets/js/oneko.js" data-cat="assets/images/oneko.gif"></script>
     <script>
         // Font Awesome chỉ tự thay <i> một lần khi tải trang. Bật watch() để icon
         // được render động (thẻ công cụ, thư viện) cũng được chuyển thành <svg>.

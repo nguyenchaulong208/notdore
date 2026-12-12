@@ -44,6 +44,7 @@ blog/index.html                Danh sách bài viết
 blog/<slug>.html               Bài viết; có bản -vi.html khi cần
 content/ai-skills.json         Metadata skill AI và repo gốc
 assets/css/article.css         Kiểu bài viết, chuyển ngôn ngữ, link repo
+assets/css/blog-home.css       Giao diện trang chủ theo dạng blog
 tools/<slug>.html              Mỗi công cụ một trang riêng
 assets/css/notdore.css         Token màu, layout khung trang, nút bấm
 assets/css/tools.css           Thành phần trang chủ + trang công cụ (.nd-)
