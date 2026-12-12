@@ -320,3 +320,50 @@
     padding: 1.25rem;
   }
 }
+
+.nd-side-posts {
+  display: flex;
+  flex-direction: column;
+}
+
+.nd-side-post {
+  display: block;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.nd-side-post:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.nd-side-post:hover .nd-side-post-title {
+  color: var(--accent-purple);
+}
+
+.nd-side-post-cat {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--accent-purple);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nd-side-post-title {
+  display: block;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.nd-side-post-meta {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
