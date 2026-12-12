@@ -6,6 +6,16 @@ Site: <https://www.notdore.io.vn>
 
 ---
 
+## Bài viết
+
+- `blog/index.html` — danh sách bài viết.
+- `blog/<slug>.html` và `blog/<slug>-vi.html` — bản tiếng Anh và tiếng Việt khi bài có hai ngôn ngữ.
+- `content/ai-skills.md` / `content/ai-skills.json` — danh sách skill AI đã lưu, kèm repo gốc, sao, giấy phép và bài viết.
+
+Mỗi bài giới thiệu repo bên ngoài đều có đường dẫn trực tiếp tới repo gốc. NotDore không sở hữu hay vận hành các repo đó.
+
+---
+
 ## Công cụ
 
 | Công cụ | Trang |
@@ -30,6 +40,10 @@ index.html                     Trang chủ: lưới công cụ + panel danh mụ
 library.html                  Thư viện link ngoài theo nhóm
 about.html / privacy.html      Trang tĩnh
 contact.html                   Form liên hệ (gửi qua Resend)
+blog/index.html                Danh sách bài viết
+blog/<slug>.html               Bài viết; có bản -vi.html khi cần
+content/ai-skills.json         Metadata skill AI và repo gốc
+assets/css/article.css         Kiểu bài viết, chuyển ngôn ngữ, link repo
 tools/<slug>.html              Mỗi công cụ một trang riêng
 assets/css/notdore.css         Token màu, layout khung trang, nút bấm
 assets/css/tools.css           Thành phần trang chủ + trang công cụ (.nd-)

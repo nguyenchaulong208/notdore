@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Superpowers: a repeatable process for coding agents | NotDore</title>
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="canonical" href="https://www.notdore.io.vn/blog/superpowers" />
+    <meta
+      name="description"
+      content="Superpowers is a MIT-licensed methodology for coding agents: clarify the goal, write a small spec, plan, implement with red/green tests, and review the result."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="NotDore" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Superpowers: a repeatable process for coding agents | NotDore"
+    />
+    <meta
+      property="og:description"
+      content="A repeatable methodology for coding agents: clarify, spec, plan, test, implement and review."
+    />
+    <meta
+      property="og:url"
+      content="https://www.notdore.io.vn/blog/superpowers"
+    />
+    <meta
+      property="og:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Superpowers: a repeatable process for coding agents | NotDore"
+    />
+    <meta
+      name="twitter:description"
+      content="A repeatable methodology for coding agents: clarify, spec, plan, test, implement and review."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/notdore.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Superpowers: a repeatable process for coding agents",
+        "description": "A MIT-licensed methodology for coding agents: clarify the goal, write a small spec, plan, implement with red/green tests, and review the result.",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "NotDore" },
+        "publisher": { "@type": "Organization", "name": "NotDore" },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "mainEntityOfPage": "https://www.notdore.io.vn/blog/superpowers",
+        "sameAs": "https://github.com/obra/superpowers"
+      }
+    </script>
+  </head>
+  <body>
+    <div class="anime-container">
+      <header class="anime-header">
+        <a class="anime-brand" href="../index.html">
+          <div class="anime-brand-text">
+            <span class="brand-fragment">Not</span>
+            <span class="brand-fragment brand-fragment--main">Dore</span>
+          </div>
+        </a>
+        <nav class="anime-nav" aria-label="Điều hướng chính">
+          <a href="../index.html" class="anime-nav-link">Công cụ</a>
+          <a href="../library.html" class="anime-nav-link">Thư viện</a>
+          <a href="./" class="anime-nav-link">Bài viết</a>
+          <a href="../about.html" class="anime-nav-link">Giới thiệu</a>
+          <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main class="site-section">
+        <div class="container">
+          <article class="article-page">
+            <a class="article-back" href="./"
+              ><i class="fas fa-arrow-left" aria-hidden="true"></i> All
+              articles</a
+            >
+
+            <div class="article-tools">
+              <a class="lang-switch" href="superpowers-vi.html"
+                ><i class="fas fa-language" aria-hidden="true"></i> Read in
+                Vietnamese</a
+              >
+              <a
+                class="repo-link"
+                href="https://github.com/obra/superpowers"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-github" aria-hidden="true"></i> Original
+                repo</a
+              >
+            </div>
+
+            <header class="article-header">
+              <p class="article-kicker">AI skill · 12 Dec 2026</p>
+              <h1 class="article-title">
+                Superpowers: a repeatable process for coding agents
+              </h1>
+              <p class="article-meta">English · 6 min read · NotDore</p>
+              <p class="article-summary">
+                Superpowers is a methodology for coding agents, not a single
+                trick. It pushes the important decisions earlier: clarify the
+                goal, write a small spec, make a plan, then build and test in
+                small steps.
+              </p>
+            </header>
+
+            <div class="article-body">
+              <p>
+                Superpowers is a MIT-licensed project with roughly 336,000 stars
+                as of 12 December 2026. It is a set of skills and instructions
+                for coding agents such as Claude Code, Codex, Cursor, OpenCode
+                and others. The idea is simple: make the agent slow down before
+                it writes code, then make it show its work.
+              </p>
+
+              <h2>What it does</h2>
+              <p>
+                The workflow starts with a request. The agent is meant to pull
+                out the actual goal, clarify what is missing, and propose a
+                design in small enough chunks to read. Once you approve the
+                design, it writes an implementation plan that a capable
+                developer could follow without guessing. Then it can work
+                through the plan with subagents, run tests, review the diff, and
+                iterate.
+              </p>
+              <p>
+                The skills are supposed to trigger automatically when the
+                situation fits. You do not have to remember a command for every
+                step. That is the appeal: the process is built into how the
+                agent behaves, rather than becoming a separate checklist you
+                have to maintain.
+              </p>
+
+              <h2>Where it helps</h2>
+              <ul>
+                <li>Multi-step features where the order of work matters.</li>
+                <li>
+                  Codebases you do not know well, especially where tests are
+                  part of the definition of done.
+                </li>
+                <li>
+                  Changes that touch several files or modules and would be easy
+                  to half-finish.
+                </li>
+                <li>
+                  Work you want to review carefully, with a plan and a test
+                  trail rather than a single large diff.
+                </li>
+              </ul>
+
+              <h2>Where it can get in the way</h2>
+              <ul>
+                <li>
+                  A one-line config change or a typo. The process is too heavy
+                  for that.
+                </li>
+                <li>
+                  Urgent fixes where you already know exactly what to change.
+                </li>
+                <li>
+                  Teams that treat the plan as a contract. The plan is a tool,
+                  not a promise that every detail will be right.
+                </li>
+                <li>
+                  Agents that produce a long plan but no working result. Review
+                  the diff and the tests, not just the summary.
+                </li>
+              </ul>
+
+              <h2>Try it in one afternoon</h2>
+              <ol>
+                <li>
+                  Install it for the agent you already use, following the repo's
+                  current instructions. Do not install two versions of the same
+                  skill set at once.
+                </li>
+                <li>
+                  Pick a small, non-critical change: a bug fix with a failing
+                  test, or a small UI change.
+                </li>
+                <li>
+                  Ask for the spec before any code. Read it. If it is wrong,
+                  stop and correct it.
+                </li>
+                <li>
+                  Keep the plan short. If it grows beyond what you can review in
+                  a few minutes, split the task.
+                </li>
+                <li>
+                  Run the tests and review the diff. Ask the agent to explain
+                  any change you do not understand.
+                </li>
+                <li>
+                  Decide whether the overhead is worth it for the next task. For
+                  small tasks, it probably is not.
+                </li>
+              </ol>
+
+              <div class="article-callout">
+                <strong>Original repo:</strong>
+                <a
+                  href="https://github.com/obra/superpowers"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/obra/superpowers</a
+                >
+                — MIT license, about 336,472 stars at the time of writing. Check
+                the repository for the latest install instructions,
+                compatibility and license details.
+              </div>
+
+              <h2>A practical rule</h2>
+              <p>
+                Use Superpowers when the work has several steps and a wrong step
+                is expensive. Skip it for a typo, a one-line config change, or a
+                task you can finish in ten minutes. The process should reduce
+                risk, not turn every request into a ceremony.
+              </p>
+            </div>
+
+            <footer class="article-footer">
+              <span>Written for NotDore · 12 Dec 2026</span>
+              <a href="superpowers-vi.html">Đọc bản Việt</a>
+            </footer>
+          </article>
+        </div>
+      </main>
+
+      <footer class="anime-footer">
+        <p>NotDore — công cụ nhỏ, giải quyết việc thật.</p>
+        <p class="anime-footer-links">
+          <a href="../about.html">Giới thiệu</a> ·
+          <a href="../privacy.html">Chính sách bảo mật</a> ·
+          <a href="../contact.html">Liên hệ</a>
+        </p>
+        <p class="anime-footer-copy">NotDore</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Superpowers: quy trình lặp lại cho coding agent | NotDore</title>
+    <link rel="icon" href="../favicon.ico" />
+    <link
+      rel="canonical"
+      href="https://www.notdore.io.vn/blog/superpowers-vi"
+    />
+    <meta
+      name="description"
+      content="Superpowers là quy trình MIT cho coding agent: làm rõ mục tiêu, viết spec nhỏ, lập kế hoạch, chạy test đỏ/xanh và rà soát kết quả."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="NotDore" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta
+      property="og:title"
+      content="Superpowers: quy trình lặp lại cho coding agent | NotDore"
+    />
+    <meta
+      property="og:description"
+      content="Một quy trình lặp lại cho coding agent: làm rõ mục tiêu, viết spec, lập kế hoạch, test, triển khai và rà soát."
+    />
+    <meta
+      property="og:url"
+      content="https://www.notdore.io.vn/blog/superpowers-vi"
+    />
+    <meta
+      property="og:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Superpowers: quy trình lặp lại cho coding agent | NotDore"
+    />
+    <meta
+      name="twitter:description"
+      content="Một quy trình lặp lại cho coding agent: làm rõ mục tiêu, viết spec, lập kế hoạch, test, triển khai và rà soát."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/notdore.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Superpowers: quy trình lặp lại cho coding agent",
+        "description": "Superpowers là quy trình MIT cho coding agent: làm rõ mục tiêu, viết spec nhỏ, lập kế hoạch, chạy test đỏ/xanh và rà soát kết quả.",
+        "inLanguage": "vi",
+        "author": { "@type": "Organization", "name": "NotDore" },
+        "publisher": { "@type": "Organization", "name": "NotDore" },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "mainEntityOfPage": "https://www.notdore.io.vn/blog/superpowers-vi",
+        "sameAs": "https://github.com/obra/superpowers"
+      }
+    </script>
+  </head>
+  <body>
+    <div class="anime-container">
+      <header class="anime-header">
+        <a class="anime-brand" href="../index.html">
+          <div class="anime-brand-text">
+            <span class="brand-fragment">Not</span>
+            <span class="brand-fragment brand-fragment--main">Dore</span>
+          </div>
+        </a>
+        <nav class="anime-nav" aria-label="Điều hướng chính">
+          <a href="../index.html" class="anime-nav-link">Công cụ</a>
+          <a href="../library.html" class="anime-nav-link">Thư viện</a>
+          <a href="./" class="anime-nav-link">Bài viết</a>
+          <a href="../about.html" class="anime-nav-link">Giới thiệu</a>
+          <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main class="site-section">
+        <div class="container">
+          <article class="article-page">
+            <a class="article-back" href="./"
+              ><i class="fas fa-arrow-left" aria-hidden="true"></i> Danh sách
+              bài viết</a
+            >
+
+            <div class="article-tools">
+              <a class="lang-switch" href="superpowers.html"
+                ><i class="fas fa-language" aria-hidden="true"></i> Read in
+                English</a
+              >
+              <a
+                class="repo-link"
+                href="https://github.com/obra/superpowers"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-github" aria-hidden="true"></i> Repo gốc</a
+              >
+            </div>
+
+            <header class="article-header">
+              <p class="article-kicker">Kỹ năng AI · 12/12/2026</p>
+              <h1 class="article-title">
+                Superpowers: quy trình lặp lại cho coding agent
+              </h1>
+              <p class="article-meta">Tiếng Việt · 6 phút đọc · NotDore</p>
+              <p class="article-summary">
+                Superpowers là một phương pháp cho coding agent, không phải mẹo
+                đơn lẻ. Nó đưa những quyết định quan trọng ra trước: làm rõ mục
+                tiêu, viết spec nhỏ, lập kế hoạch, rồi mới xây và test từng
+                bước.
+              </p>
+            </header>
+
+            <div class="article-body">
+              <p>
+                Superpowers là dự án dùng giấy phép MIT, có khoảng 336 nghìn sao
+                tính đến ngày 12/12/2026. Đây là bộ kỹ năng và hướng dẫn cho các
+                coding agent như Claude Code, Codex, Cursor, OpenCode và một số
+                agent khác. Ý tưởng cốt lõi là khiến agent chậm lại trước khi
+                viết code, rồi cho nó thấy rõ mình đang làm gì.
+              </p>
+
+              <h2>Nó làm gì</h2>
+              <p>
+                Quy trình bắt đầu từ một yêu cầu. Agent được khuyến nghị rút ra
+                mục tiêu thật, hỏi những gì còn thiếu và đề xuất thiết kế theo
+                từng đoạn nhỏ vừa đủ để đọc. Khi bạn duyệt thiết kế, agent lập
+                kế hoạch triển khai mà một lập trình viên giỏi có thể làm mà
+                không phải đoán. Sau đó, agent có thể xử lý từng việc bằng
+                subagent, chạy test, rà soát diff và chỉnh lại.
+              </p>
+              <p>
+                Các kỹ năng được thiết kế để tự kích hoạt khi tình huống phù
+                hợp. Bạn không phải nhớ một lệnh cho mỗi bước. Điều đó hấp dẫn
+                vì quy trình nằm trong cách agent hành xử, thay vì thành một
+                checklist riêng bạn phải tự duy trì.
+              </p>
+
+              <h2>Nơi nó hữu ích</h2>
+              <ul>
+                <li>Tính năng nhiều bước, thứ tự công việc có ý nghĩa.</li>
+                <li>
+                  Codebase bạn chưa quen, nhất là khi test là một phần của điều
+                  kiện hoàn thành.
+                </li>
+                <li>
+                  Thay đổi chạm nhiều file hoặc nhiều module, dễ dàng làm dở
+                  dang.
+                </li>
+                <li>
+                  Công việc bạn muốn rà soát kỹ, có kế hoạch và dấu vết test
+                  thay vì một diff lớn.
+                </li>
+              </ul>
+
+              <h2>Nơi nó có thể cản trở</h2>
+              <ul>
+                <li>
+                  Sửa một dòng cấu hình hoặc sửa typo. Quy trình quá nặng cho
+                  việc đó.
+                </li>
+                <li>Sửa khẩn cấp khi bạn đã biết rõ cần thay gì.</li>
+                <li>
+                  Nhóm coi kế hoạch là hợp đồng. Kế hoạch là công cụ, không phải
+                  cam kết rằng mọi chi tiết đều đúng.
+                </li>
+                <li>
+                  Agent viết kế hoạch dài nhưng không có kết quả chạy được. Hãy
+                  rà diff và test, không chỉ đọc tóm tắt.
+                </li>
+              </ul>
+
+              <h2>Thử trong một buổi chiều</h2>
+              <ol>
+                <li>
+                  Cài cho agent bạn đang dùng, theo hướng dẫn mới nhất trong
+                  repo. Đừng cài hai bản của cùng một bộ kỹ năng cùng lúc.
+                </li>
+                <li>
+                  Chọn một thay đổi nhỏ, không quan trọng: sửa bug có test đang
+                  đỏ, hoặc một thay đổi UI nhỏ.
+                </li>
+                <li>
+                  Yêu cầu spec trước khi code. Đọc spec. Nếu sai, dừng lại và
+                  sửa.
+                </li>
+                <li>
+                  Giữ kế hoạch ngắn. Nếu nó dài hơn sức review của bạn vài phút,
+                  hãy tách công việc.
+                </li>
+                <li>
+                  Chạy test và rà diff. Hãy yêu cầu agent giải thích mọi thay
+                  đổi bạn không hiểu.
+                </li>
+                <li>
+                  Quyết định xem chi phí đặt ra có đáng cho nhiệm vụ tiếp theo
+                  hay không. Với việc nhỏ, thường là không.
+                </li>
+              </ol>
+
+              <div class="article-callout">
+                <strong>Repo gốc:</strong>
+                <a
+                  href="https://github.com/obra/superpowers"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github.com/obra/superpowers</a
+                >
+                — giấy phép MIT, khoảng 336.472 sao lúc viết. Hãy kiểm tra
+                repository để xem hướng dẫn cài đặt, tương thích và chi tiết
+                giấy phép mới nhất.
+              </div>
+
+              <h2>Một nguyên tắc thực tế</h2>
+              <p>
+                Dùng Superpowers khi công việc có nhiều bước và một bước sai sẽ
+                tốn kém. Bỏ qua khi sửa typo, một dòng cấu hình, hoặc nhiệm vụ
+                bạn có thể xong trong mười phút. Quy trình nên giảm rủi ro,
+                không biến mỗi yêu cầu thành nghi lễ.
+              </p>
+            </div>
+
+            <footer class="article-footer">
+              <span>Viết cho NotDore · 12/12/2026</span>
+              <a href="superpowers.html">Read in English</a>
+            </footer>
+          </article>
+        </div>
+      </main>
+
+      <footer class="anime-footer">
+        <p>NotDore — công cụ nhỏ, giải quyết việc thật.</p>
+        <p class="anime-footer-links">
+          <a href="../about.html">Giới thiệu</a> ·
+          <a href="../privacy.html">Chính sách bảo mật</a> ·
+          <a href="../contact.html">Liên hệ</a>
+        </p>
+        <p class="anime-footer-copy">NotDore</p>
+      </footer>
+    </div>
+  </body>
+</html>
