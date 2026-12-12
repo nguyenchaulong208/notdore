@@ -191,7 +191,7 @@
         icon: t.icon || 'fa-toolbox',
         // DB có thể còn URL cũ; ưu tiên đường dẫn mới.
         url: t.id === 'dia-gioi-hanh-chinh' ? 'tools/admin-divisions.html' : t.url,
-        categoryId: t.category_id || null,
+        categoryId: t.categoryId || null,
         tags: t.tags || [],
         external: false,
       }));
