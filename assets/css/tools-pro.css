@@ -965,6 +965,108 @@
   color: var(--primary);
 }
 
+/* ── Nội dung (bài viết / thư viện) ───────────────────────────── */
+.nd-content {
+  background: var(--background);
+  border-top: 1px solid var(--border);
+}
+
+.nd-content-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.nd-content-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+  color: var(--primary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.nd-content-lede {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--foreground-muted);
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 520px;
+}
+
+.nd-content-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.nd-content-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nd-content-link:hover {
+  background: #152a4b;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.nd-content-link--ghost {
+  background: var(--card);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.nd-content-link--ghost:hover {
+  background: var(--background-muted);
+  color: var(--primary);
+}
+
+.nd-content-feature {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.nd-content-label {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--foreground-muted);
+}
+
+.nd-content-feature h3 {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.25;
+  color: var(--foreground);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.nd-content-feature p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--foreground-muted);
+  margin: 0 0 var(--space-lg) 0;
+}
+
 /* ── Responsive ────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .nd-tools-layout {
@@ -1074,6 +1176,12 @@
     white-space: normal;
     justify-content: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .nd-content-inner {
+    grid-template-columns: 1fr;
   }
 }
 
