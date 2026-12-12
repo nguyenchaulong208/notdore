@@ -20,6 +20,7 @@
   const state = {
     all: [],
     q: '',
+    collapsed: true,
   };
 
   const hostOf = (url) => {
@@ -75,7 +76,8 @@
         ))
       : state.all;
 
-    const shown = filtered.slice(0, MAX_TILES);
+    const showAll = Boolean(q) || !state.collapsed;
+    const shown = filtered.slice(0, showAll ? filtered.length : 4).slice(0, MAX_TILES);
 
     grid.innerHTML = shown.length
       ? shown.map(cardHtml).join('')
@@ -98,6 +100,16 @@
       note.textContent = hiddenCount
         ? `Đang hiển thị ${MAX_TILES} / ${filtered.length} công cụ. Dùng ô tìm kiếm để thu hẹp.`
         : '';
+    }
+
+    const toggle = $('tools-toggle');
+    if (toggle) {
+      const hasMore = filtered.length > 4 && !q;
+      toggle.hidden = !hasMore;
+      toggle.textContent = state.collapsed
+        ? `Xem tất cả ${filtered.length} công cụ`
+        : 'Thu gọn';
+      toggle.setAttribute('aria-expanded', String(!state.collapsed));
     }
   };
 
@@ -166,6 +178,14 @@
 
 
   const bind = () => {
+    const toggle = $('tools-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        state.collapsed = !state.collapsed;
+        render();
+      });
+    }
+
     const input = $('tool-search');
     if (!input) return;
 

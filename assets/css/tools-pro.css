@@ -194,6 +194,31 @@
   gap: var(--grid-gap);
 }
 
+.nd-tools-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.nd-tools-toggle {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.nd-tools-toggle:hover {
+  background: var(--background-muted);
+  border-color: var(--primary);
+}
+
 /* Tool card — dùng trong JS (render động) */
 .nd-tool-card {
   background: var(--card);
