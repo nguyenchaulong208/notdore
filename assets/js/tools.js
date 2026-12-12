@@ -1,10 +1,8 @@
 /**
- * tools.js — trang chủ: lưới công cụ + danh mục bên phải + câu nói hay.
- *
+ * tools.js — trang chủ: lưới công cụ + danh mục bên phải.
  * Dữ liệu: NotDoreDB.getCatalog() — Supabase.
- * Giới hạn hiển thị: 4 cột, tối đa 20 block (4x5) — MAX_TILES.
+ * Giới hạn hiển thị: 4 tile mặc định, xem tất cả hoặc tìm kiếm để mở rộng; MAX_TILES giới hạn 20 block (4x5).
  * Danh mục bên phải: nhóm công cụ nội bộ + nhóm link ngoài (trỏ về thư viện).
- * Câu nói hay: mảng tĩnh, đổi theo ngày hoặc bằng nút ↻; không phụ thuộc catalog.
  */
 (function () {
   'use strict';
