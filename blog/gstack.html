@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>gstack: review, QA và ship cho code do agent viết | NotDore</title>
+    <title>gstack: trước khi merge code do agent viết, hãy thử lại một việc người dùng làm mỗi ngày | NotDore</title>
     <link rel="icon" href="../favicon.ico" />
     <link rel="canonical" href="https://www.notdore.io.vn/blog/gstack" />
     <meta
       name="description"
-      content="Các role/command cho review code do agent viết, thử trên trình duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng."
+      content="Agent báo test pass nhưng hóa đơn tháng 1 vẫn hiện ở trang 2. gstack dùng /review, /qa và bằng chứng để bắt lỗi phân trang trước khi merge."
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="NotDore" />
     <meta property="og:locale" content="vi_VN" />
     <meta
       property="og:title"
-      content="gstack: review, QA và ship cho code do agent viết | NotDore"
+      content="gstack: trước khi merge code do agent viết, hãy thử lại một việc người dùng làm mỗi ngày"
     />
     <meta
       property="og:description"
-      content="Review, QA trên trình duyệt thật và mở PR kèm bằng chứng cho code do agent viết."
+      content="Agent báo test pass nhưng hóa đơn tháng 1 vẫn hiện ở trang 2. gstack dùng /review, /qa và bằng chứng để bắt lỗi phân trang trước khi merge."
     />
     <meta property="og:url" content="https://www.notdore.io.vn/blog/gstack" />
     <meta
@@ -29,11 +29,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="gstack: review, QA và ship cho code do agent viết | NotDore"
+      content="gstack: trước khi merge code do agent viết, hãy thử lại một việc người dùng làm mỗi ngày"
     />
     <meta
       name="twitter:description"
-      content="Review, QA trên trình duyệt thật và mở PR kèm bằng chứng cho code do agent viết."
+      content="Agent báo test pass nhưng hóa đơn tháng 1 vẫn hiện ở trang 2. gstack dùng /review, /qa và bằng chứng để bắt lỗi phân trang trước khi merge."
     />
     <meta
       name="twitter:image"
@@ -53,8 +53,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "gstack: review, QA và ship cho code do agent viết",
-        "description": "Các role/command cho review code do agent viết, thử trên trình duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng.",
+        "headline": "gstack: trước khi merge code do agent viết, hãy thử lại một việc người dùng làm mỗi ngày",
+        "description": "Agent báo test pass nhưng hóa đơn tháng 1 vẫn hiện ở trang 2. gstack dùng /review, /qa và bằng chứng để bắt lỗi phân trang trước khi merge.",
         "inLanguage": "vi",
         "author": { "@type": "Organization", "name": "NotDore" },
         "publisher": { "@type": "Organization", "name": "NotDore" },
@@ -103,151 +103,70 @@
 
             <header class="article-header">
               <p class="article-kicker">Kỹ năng AI · 12/12/2026</p>
-              <h1 class="article-title">
-                gstack: review, QA và ship cho code do agent viết
-              </h1>
+              <h1 class="article-title">gstack: trước khi merge code do agent viết, hãy thử lại một việc người dùng làm mỗi ngày</h1>
               <p class="article-meta">Tiếng Việt · 6 phút đọc · NotDore</p>
-              <p class="article-summary">
-                gstack thêm các role/command để review diff, thử trên trình
-                duyệt thật, chặn command phá huỷ và mở PR kèm bằng chứng. Nó
-                hướng tới việc tin cậy code do AI tạo.
-              </p>
+              <p class="article-summary">Agent báo test pass nhưng hóa đơn tháng 1 vẫn hiện ở trang 2. gstack dùng /review, /qa và bằng chứng để bắt lỗi phân trang trước khi merge.</p>
             </header>
 
-            <div class="article-body">
-              <p>
-                Đây là dự án dùng giấy phép MIT, có khoảng 143 nghìn sao tính
-                đến ngày 12/12/2026. gstack cung cấp các slash-command cho
-                Claude Code, Codex CLI và một số agent khác:
-                <code>/office-hours</code>, <code>/review</code>,
-                <code>/qa</code> và <code>/gstack-ship</code>. Điểm khác biệt là
-                mỗi lệnh có vai trò rõ ràng, thay vì một prompt chung.
-              </p>
+            <div class="article-body"><p>Agent vừa sửa xong bộ lọc tháng trong bảng hóa đơn. Báo cáo cuối phiên ghi rõ: “Đã chạy test, tất cả đều pass”. Bạn mở bản thử nghiệm, chọn tháng 2 rồi bấm sang trang 2, nhưng hóa đơn tháng 1 lại hiện ra. Lỗi nằm ở bước phân trang, ngay tại điểm mà người kiểm tra thường dừng lại khi thấy dữ liệu ở trang đầu tiên có vẻ ổn.</p>
 
-              <h2>Những gì nó làm</h2>
-              <ul>
-                <li>
-                  <code>/office-hours</code> — phản biện ý tưởng trước khi làm,
-                  chứ không chỉ nhận yêu cầu.
-                </li>
-                <li>
-                  <code>/review</code> — rà diff, tìm lỗi có thể gây lỗi
-                  production.
-                </li>
-                <li>
-                  <code>/qa</code> — thử trên trình duyệt thật, không chỉ đọc
-                  code.
-                </li>
-                <li>
-                  <code>/gstack-ship</code> — chạy review panel, test và mở PR
-                  kèm bằng chứng.
-                </li>
-              </ul>
-              <p>
-                gstack cũng có guard chặn command phá huỷ và hướng dẫn PR tự
-                mang bằng chứng. Với code do agent viết, phần này quan trọng:
-                bạn cần biết agent đã chạy gì, thấy gì và vì sao kết luận đó
-                đúng.
-              </p>
+<p>Đây là tình huống điển hình khi làm việc với AI coding agent: nó thực hiện đúng yêu cầu bề nổi nhưng bỏ lỡ các kịch bản biên hoặc logic phức tạp phía sau.</p>
 
-              <h2>Kết quả đo được, nhưng có điều kiện</h2>
-              <p>
-                README nêu kết quả thử nghiệm: với 30 PR thật của gstack, mỗi PR
-                có 3 lần chạy, nhóm review panel bắt được 71/90 bug được gieo
-                sẵn (78,9%) trên Claude Opus 5.5, so với 38/90 (42,2%) khi chỉ
-                đọc một lần. Chi phí khoảng 1,60 USD/lần so với 0,66 USD. Tuy
-                nhiên, README cũng nêu caveat: test chính trước đăng ký so sánh
-                panel với hai lần đọc thường cộng thêm reviewer model thứ hai;
-                cả nhóm chưa đạt ngưỡng “không tệ hơn” và panel chưa được chứng
-                minh tốt hơn phương án thay thế. Kết quả phụ thuộc model, nhiệm
-                vụ và cách gieo bug. Hãy xem kết quả trong repo trước khi tin
-                như một cam kết.
-              </p>
+<h2>gstack là gì?</h2>
 
-              <h2>Nó hữu ích khi nào</h2>
-              <ul>
-                <li>
-                  Code do agent viết, đặc biệt khi bạn cần review nhanh trước
-                  khi merge.
-                </li>
-                <li>
-                  PR cần kiểm thử trên trình duyệt thật, đặc biệt giao diện và
-                  luồng người dùng.
-                </li>
-                <li>
-                  Nhóm muốn một quy trình review/QA nhất quán thay vì mỗi người
-                  một kiểu.
-                </li>
-                <li>
-                  Công việc có nhiều bước và cần bằng chứng để quyết định ship.
-                </li>
-              </ul>
+<p>gstack là một dự án mã nguồn mở (MIT license, khoảng 143 nghìn sao tính đến 12/12/2026) cung cấp hệ thống slash-command cho các công cụ như Claude Code hoặc Codex CLI. Thay vì chỉ yêu cầu agent viết code, gstack cung cấp các lệnh chuyên biệt như <code>/office-hours</code>, <code>/review</code>, <code>/qa</code>, và <code>/gstack-ship</code> để chuẩn hóa quy trình kiểm tra. Nó đóng vai trò như một lớp bảo vệ, ngăn chặn các lệnh phá hủy và yêu cầu agent phải cung cấp bằng chứng thực tế trước khi hoàn tất một Pull Request (PR).</p>
 
-              <h2>Nơi nó có thể cản trở</h2>
-              <ul>
-                <li>
-                  Sửa một dòng hoặc bug khẩn cấp; chạy toàn bộ pipeline có thể
-                  quá chậm.
-                </li>
-                <li>
-                  Sản phẩm có nghiệp vụ riêng mà agent không nắm. Review code
-                  không thay thế quyết định sản phẩm.
-                </li>
-                <li>
-                  Môi trường test không giống production; kết quả browser QA có
-                  thể lệch.
-                </li>
-                <li>
-                  Chi phí và độ trễ của review panel lớn hơn giá trị cho việc
-                  nhỏ.
-                </li>
-              </ul>
+<h2>Tại sao bạn cần quan tâm đến quy trình này?</h2>
 
-              <h2>Cách thử</h2>
-              <ol>
-                <li>Cài theo hướng dẫn trong repo cho agent bạn dùng.</li>
-                <li>
-                  Bắt đầu với <code>/review</code> trên một diff local, chưa mở
-                  PR.
-                </li>
-                <li>
-                  Xem các phát hiện, phân loại lỗi thật so với nhiễu. Hỏi agent
-                  giải thích căn cứ.
-                </li>
-                <li>
-                  Thử <code>/qa</code> trên một luồng nhỏ ở trình duyệt thật.
-                  Ghi lại môi trường và kết quả.
-                </li>
-                <li>
-                  Khi đã quen, thử <code>/gstack-ship</code> trên một PR nhỏ. So
-                  sánh với cách review thường của bạn.
-                </li>
-                <li>
-                  Giữ lại kết quả tốt, bỏ các bước không mang lại giá trị.
-                </li>
-              </ol>
+<p>Khi làm việc với agent, rủi ro lớn nhất không phải là việc nó viết sai cú pháp, mà là việc nó "tự tin" báo cáo kết quả kiểm tra sai lệch. Nếu bạn chỉ tin vào dòng chữ "test pass" trong log mà không có bằng chứng cụ thể, bạn sẽ mất thời gian debug những lỗi mà lẽ ra agent phải tự phát hiện được.</p>
 
-              <div class="article-callout">
-                <strong>Repo gốc:</strong>
-                <a
-                  href="https://github.com/garrytan/gstack"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >github.com/garrytan/gstack</a
-                >
-                — giấy phép MIT, khoảng 143.641 sao lúc viết. Hãy kiểm tra
-                repository để xem hướng dẫn cài đặt, benchmark và chi tiết mới
-                nhất.
-              </div>
+<p>gstack giải quyết vấn đề này bằng cách hướng dẫn agent thực hiện các bước kiểm tra có cấu trúc thay vì chỉ mô tả bằng lời.</p>
 
-              <h2>Một nguyên tắc thực tế</h2>
-              <p>
-                Dùng gstack khi code do agent viết cần nhiều mắt review và kiểm
-                thử thật. Bỏ qua khi việc nhỏ, khẩn cấp hoặc không cần browser
-                QA. Công cụ review giúp bạn không bỏ sót; nó không thay thế sự
-                hiểu biết của người chịu trách nhiệm.
-              </p>
-            </div>
+<h2>gstack giúp gì cho quy trình của bạn?</h2>
+
+<p>Thay vì chỉ nhận về một khối code, gstack giúp bạn kiểm soát chất lượng qua các điểm cụ thể:</p>
+
+<ul><li><strong>Bằng chứng kiểm tra thực tế:</strong> Agent phải cung cấp các bước thực hiện cụ thể (ví dụ: "Chọn tháng 2, sang trang 2, bảng vẫn chỉ hiện hóa đơn tháng 2") thay vì khẳng định chung chung.</li><li><strong>Hệ thống lệnh rà soát:</strong> Cung cấp các lệnh <code>/review</code> và <code>/qa</code> để agent tự kiểm tra lại logic trước khi gửi cho con người.</li><li><strong>Giảm tải cho người review:</strong> Người review có thể kiểm tra lại các bước mà agent đã thực hiện chỉ trong vài giây để xác nhận tính đúng đắn của bằng chứng.</li><li><strong>Bảo vệ an toàn:</strong> Có cơ chế chặn (guard) các lệnh có khả năng phá hủy hệ thống hoặc cấu trúc dự án.</li><li><strong>Đồng nhất quy trình:</strong> Đảm bảo mọi thay đổi do agent thực hiện đều đi qua một bộ tiêu chuẩn kiểm tra giống nhau.</li></ul>
+
+<h2>Khi nào nên và không nên sử dụng?</h2>
+
+<p><strong>Nên dùng khi:</strong></p>
+
+<ul><li>Bạn đang sử dụng coding agent để thực hiện các thay đổi logic phức tạp.</li><li>Bạn cần một quy trình rà soát nhất quán trước khi merge code.</li><li>Bạn muốn thực hiện kiểm tra giao diện (browser QA) một cách tự động hơn.</li><li>Bạn cần bằng chứng cụ thể (evidence) để duyệt các PR nhanh chóng.</li></ul>
+
+<p><strong>Không nên dùng khi:</strong></p>
+
+<ul><li>Bạn chỉ cần sửa một dòng code đơn giản hoặc xử lý các lỗi cực kỳ nhỏ.</li><li>Bạn đang trong tình huống khẩn cấp cần sửa lỗi ngay lập tức (do gstack làm tăng độ trễ và chi phí xử lý).</li><li>Nghiệp vụ của bạn quá đặc thù, không thể chuẩn hóa thành các bước kiểm tra chung.</li><li>Môi trường test của bạn khác biệt hoàn toàn so với môi trường production đến mức agent không thể mô phỏng được.</li></ul>
+
+<p><em>Lưu ý:</em> Hiện tại gstack sử dụng một model reviewer thứ hai. Kết quả vẫn phụ thuộc vào model bạn chọn, loại nhiệm vụ và cách "gieo" lỗi (bug injection). Nó chưa chứng minh được là luôn tốt hơn tất cả các phương án thay thế khác trong mọi trường hợp.</p>
+
+<p>README có một kết quả thử nghiệm đáng tham khảo: với 30 PR thật, mỗi PR chạy 3 lần, nhóm review panel bắt được 71/90 bug được gieo sẵn (78,9%) trên Claude Opus 5.5, so với 38/90 (42,2%) khi chỉ đọc một lần; chi phí khoảng 1,60 USD/lần so với 0,66 USD. Tuy vậy, README cũng nêu caveat: lần so sánh chính thường có thêm reviewer model thứ hai, cả nhóm chưa đạt ngưỡng "không tệ hơn" và panel chưa được chứng minh tốt hơn phương án thay thế. Kết quả phụ thuộc model, nhiệm vụ và cách gieo bug; hãy xem repo trước khi tin như một cam kết.</p>
+
+<h2>Cách bắt đầu thử nghiệm an toàn</h2>
+
+<p>Đừng áp dụng gstack cho toàn bộ dự án ngay lập tức. Hãy bắt đầu với một luồng công việc nhỏ để đánh giá hiệu quả.</p>
+
+<p><strong>Bước 1: Cài đặt</strong> Cài đặt gstack từ repo chính thức và cấu hình cho coding agent bạn đang sử dụng.</p>
+
+<p><strong>Bước 2: Thực hiện nhiệm vụ nhỏ</strong> Chọn một thay đổi bạn đã biết rõ cách kiểm tra (ví dụ: luồng chọn tháng và chuyển trang). Yêu cầu agent thực hiện thay đổi này.</p>
+
+<p><strong>Bước 3: Sử dụng lệnh /review</strong> Chạy lệnh <code>/review</code> trên diff local. Quan sát cách agent mô tả các bước kiểm tra.</p>
+
+<p><strong>Bước 4: Đánh giá bằng chứng</strong> Phân loại các lỗi mà agent tìm thấy thành "lỗi thật" và "lỗi nhiễu". Sau đó, chạy <code>/qa</code> trên một luồng cụ thể và kết thúc bằng <code>/gstack-ship</code> trên một PR nhỏ.</p>
+
+<p><strong>Tiêu chí chấp nhận:</strong> Bạn có thể coi thử nghiệm này là đáng nếu:</p>
+
+<ol><li>Agent cung cấp được các bước kiểm tra cụ thể mà bạn có thể lặp lại được trong vài giây.</li><li>Các bước kiểm tra đó bao phủ được các kịch bản biên (như phân trang hoặc lọc dữ liệu).</li><li>Bạn thấy quy trình này giúp giảm bớt thời gian bạn phải tự tay test lại các lỗi cơ bản.</li></ol>
+
+<h2>Kết luận</h2>
+
+<p>Sự khác biệt giữa một agent "biết viết code" và một agent "biết làm việc" nằm ở khả năng tự kiểm chứng. gstack giúp thu hẹp khoảng cách đó bằng cách biến các lời khẳng định thành những bằng chứng có thể kiểm chứng được.</p>
+
+<p>Nếu bạn đang cảm thấy mệt mỏi vì phải test lại những lỗi mà agent đáng lẽ phải tự bắt được, hãy thử nghiệm gstack cho một vài PR nhỏ.</p>
+
+<p>Bạn có thể xem chi tiết và hướng dẫn cài đặt tại: <a href="https://github.com/garrytan/gstack">https://github.com/garrytan/gstack</a></p>
+
+<div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">github.com/garrytan/gstack</a> — giấy phép MIT, khoảng 143 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, benchmark và chi tiết mới nhất.</div></div>
 
             <footer class="article-footer">
               <span>Viết cho NotDore · 12/12/2026</span>

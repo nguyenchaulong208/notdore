@@ -3,10 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Matt Pocock's skills: small, composable instructions for real engineering
-      | NotDore
-    </title>
+    <title>Does your coding agent know what “cancel” means here? | NotDore</title>
     <link rel="icon" href="../favicon.ico" />
     <link
       rel="canonical"
@@ -14,18 +11,18 @@
     />
     <meta
       name="description"
-      content="A collection of small, composable agent skills for everyday engineering work, designed to be adapted rather than followed blindly."
+      content="“Cancel” can mean discard edits or void an invoice. A small glossary and Matt Pocock’s grill-with-docs skill can keep an agent from guessing the wrong workflow."
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="NotDore" />
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:title"
-      content="Matt Pocock's skills: small, composable instructions for real engineering | NotDore"
+      content="Does your coding agent know what “cancel” means here?"
     />
     <meta
       property="og:description"
-      content="Small, composable agent skills for everyday engineering work, meant to be adapted."
+      content="“Cancel” can mean discard edits or void an invoice. A small glossary and Matt Pocock’s grill-with-docs skill can keep an agent from guessing the wrong workflow."
     />
     <meta
       property="og:url"
@@ -38,11 +35,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Matt Pocock's skills: small, composable instructions for real engineering | NotDore"
+      content="Does your coding agent know what “cancel” means here?"
     />
     <meta
       name="twitter:description"
-      content="Small, composable agent skills for everyday engineering work, meant to be adapted."
+      content="“Cancel” can mean discard edits or void an invoice. A small glossary and Matt Pocock’s grill-with-docs skill can keep an agent from guessing the wrong workflow."
     />
     <meta
       name="twitter:image"
@@ -62,8 +59,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Matt Pocock's skills: small, composable instructions for real engineering",
-        "description": "A collection of small, composable agent skills for everyday engineering work, designed to be adapted rather than followed blindly.",
+        "headline": "Does your coding agent know what “cancel” means here?",
+        "description": "“Cancel” can mean discard edits or void an invoice. A small glossary and Matt Pocock’s grill-with-docs skill can keep an agent from guessing the wrong workflow.",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "NotDore" },
         "publisher": { "@type": "Organization", "name": "NotDore" },
@@ -117,130 +114,56 @@
 
             <header class="article-header">
               <p class="article-kicker">AI skill · 12 Dec 2026</p>
-              <h1 class="article-title">
-                Matt Pocock's skills: small, composable instructions for real
-                engineering
-              </h1>
-              <p class="article-meta">English · 5 min read · NotDore</p>
-              <p class="article-summary">
-                Matt Pocock's skills are small, reusable instructions for
-                everyday engineering work. They are designed to be adapted, not
-                followed blindly, and they fit an agent workflow that already
-                gives you some control.
-              </p>
+              <h1 class="article-title">Does your coding agent know what “cancel” means here?</h1>
+              <p class="article-meta">English · 4 min read · NotDore</p>
+              <p class="article-summary">“Cancel” can mean discard edits or void an invoice. A small glossary and Matt Pocock’s grill-with-docs skill can keep an agent from guessing the wrong workflow.</p>
             </header>
 
-            <div class="article-body">
-              <p>
-                This is a MIT-licensed collection with about 345,000 stars as of
-                12 December 2026. The skills are intended for real engineering
-                work, not vibe coding: small enough to read, easy to change, and
-                meant to combine. The author describes them as based on years of
-                engineering experience rather than a heavyweight process.
-              </p>
+            <div class="article-body"><p>Imagine you send a coding agent a ticket that says, "Fix the cancel flow." The agent looks at your codebase and sees two different "cancel" actions: one that closes a form and discards unsaved edits, and another that triggers a complex business logic sequence to void a finalized invoice. Because the prompt is ambiguous, the agent guesses, potentially breaking your production workflow or creating a regression.</p>
 
-              <h2>The idea</h2>
-              <p>
-                A skill is a folder of instructions and, sometimes, scripts or
-                resources that an agent can load for a specific task. The value
-                here is not one giant framework. It is a set of smaller pieces
-                you can pick from: use one for a bug fix, another for a review,
-                another for a refactor. If a piece does not fit your codebase,
-                change it or leave it out.
-              </p>
-              <p>
-                That makes the collection more like a toolbox than a religion.
-                The README encourages people to hack on the skills and make them
-                their own. It also notes that installing two versions of the
-                same skill set can duplicate behavior, so choose one
-                installation path per agent.
-              </p>
+<p>This is a common friction point in AI-assisted development. The agent lacks the tribal knowledge of your team’s specific vocabulary. To solve this, you need a way to force the agent to align with your actual project documentation before it starts writing code.</p>
 
-              <h2>Where they can help</h2>
-              <ul>
-                <li>
-                  Everyday coding tasks where you want a consistent starting
-                  point without writing your own prompt every time.
-                </li>
-                <li>
-                  Code review or refactoring work where the goal is clarity, not
-                  cleverness.
-                </li>
-                <li>
-                  Teams that want shared conventions but still want each
-                  developer to adapt them.
-                </li>
-                <li>
-                  Agents that need a little more structure on ambiguous tasks.
-                </li>
-              </ul>
+<h2>What this is</h2>
 
-              <h2>Where they can disappoint</h2>
-              <ul>
-                <li>
-                  Tasks that require your product rules, data model or
-                  compliance context. A skill does not know your business.
-                </li>
-                <li>
-                  Very small changes where a full skill is more overhead than
-                  help.
-                </li>
-                <li>
-                  Projects with strong internal conventions that conflict with
-                  the skill's defaults.
-                </li>
-                <li>
-                  Anyone who treats a skill output as finished work. Run the
-                  tests and review the diff.
-                </li>
-              </ul>
+<p>The <code>skills</code> repository by Matt Pocock is a MIT-licensed collection of small, composable instructions designed for real engineering work. Rather than being a rigid framework or a "religion," it is a toolbox of modular folders containing instructions, scripts, and resources. You can pick and choose the specific "skills" that fit your current task.</p>
 
-              <h2>A sensible way to try it</h2>
-              <ol>
-                <li>
-                  Install the skills using the method in the repo for your
-                  agent. Pick one agent and one installation path.
-                </li>
-                <li>
-                  Start with one task you already understand well. A bug fix
-                  with a failing test is a good first exercise.
-                </li>
-                <li>
-                  Read the skill before running it. If it tells the agent to do
-                  something your team would not do, change it.
-                </li>
-                <li>
-                  Keep the result small. Compare the output with what you would
-                  have written yourself.
-                </li>
-                <li>
-                  Keep the parts that help; remove the parts that do not. A
-                  skill should improve your review, not replace your judgment.
-                </li>
-              </ol>
+<h2>Why it matters</h2>
 
-              <div class="article-callout">
-                <strong>Original repo:</strong>
-                <a
-                  href="https://github.com/mattpocock/skills"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >github.com/mattpocock/skills</a
-                >
-                — MIT license, about 345,090 stars at the time of writing. Check
-                the repository for the latest installation instructions and
-                compatibility.
-              </div>
+<p>When you work with AI agents, the biggest failure point isn't usually the syntax—it's the context. An agent will happily write code that is technically correct but logically wrong because it doesn't understand your internal definitions. If your team uses "Cancel" to mean two different things depending on the screen, the agent will struggle until you provide a mechanism to bridge that gap.</p>
 
-              <h2>A practical rule</h2>
-              <p>
-                Use a skill when you want a reusable starting point for a
-                recurring kind of work. Skip it when the task is unique, small,
-                or depends on context the skill cannot see. The point is to save
-                thinking time on the boring parts, not to outsource the
-                decision.
-              </p>
-            </div>
+<h2>What it helps with</h2>
+
+<p>Using a tool like the <code>grill-with-docs</code> skill helps in several specific areas:</p>
+
+<ul><li><strong>Resolving Ambiguity:</strong> It forces the agent to cross-reference your project's documentation to clarify terms like "cancel," "delete," or "archive" before generating a single line of code.</li><li><strong>Standardizing Conventions:</strong> It helps ensure that the agent follows your team's specific coding styles and shared naming conventions consistently across different tickets.</li><li><strong>Refactoring with Context:</strong> When refactoring, the skill helps the agent understand the "why" behind a piece of logic by looking at the surrounding documentation.</li><li><strong>Reducing Prompt Engineering Fatigue:</strong> Instead of writing a massive, repetitive prompt every time you start a new task, you can use a pre-defined skill that handles the heavy lifting of requirement gathering.</li></ul>
+
+<h2>When to use / when not to use</h2>
+
+<p><strong>Use it when:</strong></p>
+
+<ul><li>You are tackling a new ticket that involves complex business logic.</li><li>You are performing a refactor where the original intent of the code is unclear.</li><li>You are working in a large codebase where "tribal knowledge" is common and needs to be codified for the AI.</li></ul>
+
+<p><strong>Do not use it when:</strong></p>
+
+<ul><li><strong>The change is trivial:</strong> If you are just changing a button color or fixing a typo, the overhead of "grilling" the agent against docs is unnecessary.</li><li><strong>The rules are strictly data-driven:</strong> If the logic is purely based on a database schema or a strict compliance rule that doesn't exist in your project docs, the skill won't help much.</li><li><strong>You expect "done" on the first try:</strong> This tool is for clarifying requirements. You should never treat the first output as the final production code without a manual review.</li></ul>
+
+<h2>How to try</h2>
+
+<p>You can test this workflow safely without overhauling your entire pipeline. Pick one existing ticket that has caused confusion in the past—for example, a ticket where "cancel" or "update" was interpreted incorrectly.</p>
+
+<ol><li><strong>Load the skill:</strong> Integrate the <code>grill-with-docs</code> skill into your agent's workflow.</li><li><strong>Input the ticket:</strong> Provide the agent with the ticket description and point it toward your project's documentation folder.</li><li><strong>Observe the output:</strong> See if the agent identifies the discrepancy between the two "cancel" actions.</li><li><strong>Acceptance Criteria:</strong> The test is successful if, by the end of the interaction, the agent can describe the two actions distinctly (e.g., "Discard Edits" vs. "Cancel Invoice") and proposes a plan that acknowledges both.</li></ol>
+
+<p>Once successful, take that clarification and write a one-line glossary entry in your project's README or internal docs. This ensures the next person—human or AI—doesn't have to ask the same question again.</p>
+
+<h2>Closing</h2>
+
+<p>The goal of using these skills is to move from "guessing" to "verifying." By forcing the agent to acknowledge your project's specific rules, you reduce the risk of logic errors that are hard to catch in code reviews.</p>
+
+<p>Start by trying the <code>grill-with-docs</code> skill on your next ambiguous ticket to see if it can surface the hidden requirements in your documentation.</p>
+
+<p>You can find the full collection of skills here: <a href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></p>
+
+<div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">github.com/mattpocock/skills</a> — giấy phép MIT, khoảng 345 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, tương thích và chi tiết giấy phép mới nhất.</div></div>
 
             <footer class="article-footer">
               <span>Written for NotDore · 12 Dec 2026</span>
