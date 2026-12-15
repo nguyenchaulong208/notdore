@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Superpowers: one question to settle before handing a CSV export to an agent | NotDore</title>
+    <title>Superpowers: one question to settle before asking an agent to add retry logic | NotDore</title>
     <link rel="icon" href="../favicon.ico" />
     <link rel="canonical" href="https://www.notdore.io.vn/blog/superpowers" />
     <meta
       name="description"
-      content="A filtered CSV export can still include January rows. A clear acceptance sentence, a small test, and Superpowers' plan-review loop reduce that ambiguity."
+      content="“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable."
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="NotDore" />
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:title"
-      content="Superpowers: one question to settle before handing a CSV export to an agent"
+      content="Superpowers: one question to settle before asking an agent to add retry logic"
     />
     <meta
       property="og:description"
-      content="A filtered CSV export can still include January rows. A clear acceptance sentence, a small test, and Superpowers' plan-review loop reduce that ambiguity."
+      content="“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable."
     />
     <meta
       property="og:url"
@@ -32,11 +32,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Superpowers: one question to settle before handing a CSV export to an agent"
+      content="Superpowers: one question to settle before asking an agent to add retry logic"
     />
     <meta
       name="twitter:description"
-      content="A filtered CSV export can still include January rows. A clear acceptance sentence, a small test, and Superpowers' plan-review loop reduce that ambiguity."
+      content="“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable."
     />
     <meta
       name="twitter:image"
@@ -56,8 +56,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Superpowers: one question to settle before handing a CSV export to an agent",
-        "description": "A filtered CSV export can still include January rows. A clear acceptance sentence, a small test, and Superpowers' plan-review loop reduce that ambiguity.",
+        "headline": "Superpowers: one question to settle before asking an agent to add retry logic",
+        "description": "“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable.",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "NotDore" },
         "publisher": { "@type": "Organization", "name": "NotDore" },
@@ -111,14 +111,14 @@
 
             <header class="article-header">
               <p class="article-kicker">AI skill · 12 Dec 2026</p>
-              <h1 class="article-title">Superpowers: one question to settle before handing a CSV export to an agent</h1>
+              <h1 class="article-title">Superpowers: one question to settle before asking an agent to add retry logic</h1>
               <p class="article-meta">English · 4 min read · NotDore</p>
-              <p class="article-summary">A filtered CSV export can still include January rows. A clear acceptance sentence, a small test, and Superpowers' plan-review loop reduce that ambiguity.</p>
+              <p class="article-summary">“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable.</p>
             </header>
 
-            <div class="article-body"><p>Imagine a user filters a data table to show only February entries and clicks “Export CSV.” They open the file, only to find a mix of January and February records. Even if you tell an AI agent to "respect the filter," the agent faces a hidden ambiguity: should the export include only the rows currently visible on the screen, or every matching record across all pages of the database?</p>
+            <div class="article-body"><p>Imagine asking a coding agent to add retry logic to an API client. It writes a loop that retries every failed request—including 400/401/404—and keeps trying until the connection succeeds. The unit tests pass, but the client now duplicates payments and hangs on errors that should fail fast.</p>
 
-<p>This is a classic "hidden requirement" failure. Without a specific instruction, the agent will make a logical guess, and if that guess is wrong, you end up with a bug that requires a second round of prompting and refactoring.</p>
+<p>This is a hidden-requirement failure. "Add retry logic" does not say which errors are retryable, how many attempts are safe, what backoff to use, or whether the operation is idempotent. Without those decisions, the agent makes a guess, and a wrong guess becomes a production bug.</p>
 
 <h2>What is Superpowers?</h2>
 
@@ -128,7 +128,7 @@
 
 <h2>Why this matters for your workflow</h2>
 
-<p>The biggest risk when using coding agents is the "black box" execution. You provide a high-level prompt, the agent generates 200 lines of code, and you are left trying to debug a logic error that was never explicitly discussed.</p>
+<p>The biggest risk when using coding agents is the "black box" execution. You provide a high-level prompt, the agent generates code, and you are left trying to debug a logic error that was never explicitly discussed.</p>
 
 <p>When you hit a requirement that has multiple valid interpretations, the work can stall because the agent lacked a specification. Superpowers addresses this by creating a clear record of intent. It helps the agent identify the ambiguity before it writes the first line of production code.</p>
 
@@ -136,7 +136,7 @@
 
 <p>Using this workflow provides several concrete improvements over standard prompting:</p>
 
-<ul><li><strong>Ambiguity Resolution:</strong> It forces the agent to ask about edge cases (like the CSV export example) before starting work.</li><li><strong>Granular Planning:</strong> You can review a 5-step plan to see if the agent's logic is sound before it touches your codebase.</li><li><strong>Small-Step Execution:</strong> By breaking work into smaller chunks, the agent is less likely to lose track of the original context or introduce regression errors.</li><li><strong>Automated Testing:</strong> It encourages the agent to write and run tests for each small step, ensuring that the "spec" matches the actual output.</li><li><strong>Reviewability:</strong> It is much easier to review a diff for a single small function than a massive overhaul of a complex module.</li></ul>
+<ul><li><strong>Ambiguity Resolution:</strong> It forces the agent to ask about edge cases (like the retry example) before starting work.</li><li><strong>Granular Planning:</strong> You can review a 5-step plan to see if the agent's logic is sound before it touches your codebase.</li><li><strong>Small-Step Execution:</strong> By breaking work into smaller chunks, the agent is less likely to lose track of the original context or introduce regression errors.</li><li><strong>Automated Testing:</strong> It encourages the agent to write and run tests for each small step, ensuring that the "spec" matches the actual output.</li><li><strong>Reviewability:</strong> It is much easier to review a diff for a single small function than a massive overhaul of a complex module.</li></ul>
 
 <h2>When to use (and when to skip)</h2>
 
@@ -154,13 +154,13 @@
 
 <p>To test this workflow without over-complicating your current sprint, pick a request that contains at least one ambiguous decision.</p>
 
-<p><strong>Example Task:</strong> "Add a CSV export button to the user management table."</p>
+<p><strong>Example Task:</strong> "Add retry logic to the API client."</p>
 
 <p><strong>The Test:</strong></p>
 
-<ol><li><strong>Identify the ambiguity:</strong> Realize that "export" could mean "visible rows" or "all filtered rows."</li><li><strong>Write a concrete acceptance sentence:</strong> Include this in your prompt: <em>"The file includes every record that matches the active filter, including rows on later pages."</em></li><li><strong>Request a plan:</strong> Ask the agent to use the Superpowers workflow to generate a plan and a test strategy.</li><li><strong>Verify the test:</strong> Ensure the agent proposes a test with two different months and enough February records to span more than one page.</li><li><strong>Review the diff:</strong> Check that the logic correctly handles pagination or database queries rather than just scraping the DOM.</li></ol>
+<ol><li><strong>Identify the ambiguity:</strong> Decide which errors are retryable (timeouts and 5xx vs. 4xx), the maximum attempts, the backoff curve, and whether the operation is idempotent.</li><li><strong>Write a concrete acceptance sentence:</strong> Include this in your prompt: "Retry only idempotent requests or requests with an idempotency key, on network timeouts and 5xx responses, up to 3 attempts with exponential backoff; do not retry 4xx validation errors."</li><li><strong>Request a plan:</strong> Ask the agent to use the Superpowers workflow to generate a plan and a test strategy.</li><li><strong>Verify the test:</strong> Use a mock server that returns 502 twice and then 200, confirm three attempts; return 404 and confirm no retry; test a non-idempotent POST without an idempotency key and check that the behavior is explicit.</li><li><strong>Review the diff:</strong> Check that the retry logic is bounded, classified by error type, and does not hide duplicate-write risks.</li></ol>
 
-<p>If the agent successfully identifies the need for this distinction and writes a test that passes with multi-page data, the workflow is working.</p>
+<p>If the agent surfaces those decisions and writes a test that passes with the mock server, the workflow is working.</p>
 
 <h2>Practical Takeaway</h2>
 

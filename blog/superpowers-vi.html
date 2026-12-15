@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Superpowers: một câu nên chốt trước khi giao agent làm nút xuất CSV | NotDore</title>
+    <title>Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic | NotDore</title>
     <link rel="icon" href="../favicon.ico" />
     <link
       rel="canonical"
@@ -11,18 +11,18 @@
     />
     <meta
       name="description"
-      content="Khi xuất CSV từ bảng đã lọc, file có thể vẫn lấy dữ liệu tháng 1. Một câu tiêu chí rõ, một test đa trang và quy trình plan/review của Superpowers giúp giảm mơ hồ."
+      content="“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán."
     />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="NotDore" />
     <meta property="og:locale" content="vi_VN" />
     <meta
       property="og:title"
-      content="Superpowers: một câu nên chốt trước khi giao agent làm nút xuất CSV"
+      content="Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic"
     />
     <meta
       property="og:description"
-      content="Khi xuất CSV từ bảng đã lọc, file có thể vẫn lấy dữ liệu tháng 1. Một câu tiêu chí rõ, một test đa trang và quy trình plan/review của Superpowers giúp giảm mơ hồ."
+      content="“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán."
     />
     <meta
       property="og:url"
@@ -35,11 +35,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Superpowers: một câu nên chốt trước khi giao agent làm nút xuất CSV"
+      content="Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic"
     />
     <meta
       name="twitter:description"
-      content="Khi xuất CSV từ bảng đã lọc, file có thể vẫn lấy dữ liệu tháng 1. Một câu tiêu chí rõ, một test đa trang và quy trình plan/review của Superpowers giúp giảm mơ hồ."
+      content="“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán."
     />
     <meta
       name="twitter:image"
@@ -59,8 +59,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Superpowers: một câu nên chốt trước khi giao agent làm nút xuất CSV",
-        "description": "Khi xuất CSV từ bảng đã lọc, file có thể vẫn lấy dữ liệu tháng 1. Một câu tiêu chí rõ, một test đa trang và quy trình plan/review của Superpowers giúp giảm mơ hồ.",
+        "headline": "Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic",
+        "description": "“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán.",
         "inLanguage": "vi",
         "author": { "@type": "Organization", "name": "NotDore" },
         "publisher": { "@type": "Organization", "name": "NotDore" },
@@ -113,14 +113,16 @@
 
             <header class="article-header">
               <p class="article-kicker">Kỹ năng AI · 12/12/2026</p>
-              <h1 class="article-title">Superpowers: một câu nên chốt trước khi giao agent làm nút xuất CSV</h1>
+              <h1 class="article-title">Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic</h1>
               <p class="article-meta">Tiếng Việt · 5 phút đọc · NotDore</p>
-              <p class="article-summary">Khi xuất CSV từ bảng đã lọc, file có thể vẫn lấy dữ liệu tháng 1. Một câu tiêu chí rõ, một test đa trang và quy trình plan/review của Superpowers giúp giảm mơ hồ.</p>
+              <p class="article-summary">“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán.</p>
             </header>
 
-            <div class="article-body"><p>Bạn yêu cầu agent sửa lỗi cho tính năng "Xuất CSV". Sau khi agent hoàn thành, bạn mở file tải về và nhận ra nó vẫn chứa dữ liệu của tháng 1 dù bạn đã lọc tháng 2. Bạn yêu cầu agent "lấy đúng dữ liệu đã lọc", nhưng kết quả vẫn không như ý vì bảng dữ liệu của bạn có nhiều trang. Agent chỉ lấy những dòng đang hiển thị trên màn hình thay vì lấy toàn bộ kết quả khớp bộ lọc ở các trang sau.</p>
+            <div class="article-body"><p>Bạn yêu cầu agent thêm retry logic cho client API. Agent viết vòng lặp retry mọi request thất bại — kể cả 400/401/404 — và thử lại cho đến khi kết nối thành công. Test đơn vượt qua, nhưng client có thể gửi trùng thanh toán và treo ở những lỗi nên nên fail nhanh.</p>
 
-<p>Đây là lỗi do yêu cầu mơ hồ. Khi bạn đưa một yêu cầu chung chung, agent sẽ tự lấp đầy các khoảng trống bằng giả định của nó. Nếu giả định đó sai, bạn sẽ mất thời gian sửa đi sửa lại nhiều lần.</p>
+<p>Đây là lỗi do yêu cầu mơ hồ. "Thêm retry logic" không nói lỗi nào được retry, bao nhiêu lần là an toàn, backoff nào, và thao tác đó có idempotent hay không. Nếu không rõ các quyết định này, agent sẽ tự đoán, và một lần đoán sai thành bug production.</p>
+
+<h2>Superpowers là gì?</h2>
 
 <p>Superpowers là một dự án hướng dẫn và kỹ năng (skills) dành cho coding agent, dùng giấy phép MIT, khoảng 336 nghìn sao tính đến 12/12/2026. Thay vì chỉ nhận lệnh và viết code ngay lập tức, Superpowers hướng dẫn agent thực hiện một quy trình chặt chẽ hơn: làm rõ mục tiêu, viết đặc tả kỹ thuật (spec) nhỏ, lập kế hoạch thực hiện, sau đó mới tiến hành xây dựng, kiểm thử và rà soát từng bước. Các kỹ năng này được kích hoạt tự động khi agent nhận diện được một tình huống phức tạp hoặc mơ hồ.</p>
 
@@ -130,7 +132,7 @@
 
 <p>Thay vì chỉ giúp agent "thông minh hơn", dự án này giải quyết các vấn đề kỹ thuật cụ thể:</p>
 
-<ul><li><strong>Làm rõ tiêu chí chấp nhận (Acceptance Criteria):</strong> Agent sẽ chủ động yêu cầu bạn làm rõ các chi tiết nhỏ nhưng quan trọng. Ví dụ, thay vì chỉ nói "xuất file", nó sẽ hỏi: "File chứa toàn bộ kết quả khớp bộ lọc, kể cả các dòng ở trang sau, hay chỉ những dòng đang hiển thị?"</li><li><strong>Lập kế hoạch đa bước:</strong> Đối với các tác vụ phức tạp, agent sẽ chia nhỏ công việc thành các module. Bạn có thể xem qua lộ trình của nó trước khi nó bắt đầu đụng vào codebase.</li><li><strong>Tự động hóa quy trình rà soát:</strong> Agent không chỉ viết code xong là dừng lại. Nó sẽ tự đề xuất các kịch bản kiểm thử và thực hiện kiểm tra để đảm bảo code mới không làm hỏng các tính năng cũ.</li><li><strong>Giảm thiểu sự mơ hồ trong codebase lớn:</strong> Khi bạn làm việc với một dự án có cấu trúc phức tạp mà bạn chưa quen hết, agent sẽ đóng vai trò là người "phỏng vấn" bạn để hiểu rõ luồng dữ liệu trước khi thực hiện thay đổi.</li></ul>
+<ul><li><strong>Làm rõ tiêu chí chấp nhận (Acceptance Criteria):</strong> Agent sẽ chủ động yêu cầu bạn làm rõ các chi tiết nhỏ nhưng quan trọng. Ví dụ, thay vì chỉ nói "thêm retry", nó sẽ hỏi: "Chỉ retry timeout và 5xx, tối đa 3 lần với backoff exponenc, không retry 4xx; thao tác có idempotent chưa?"</li><li><strong>Lập kế hoạch đa bước:</strong> Đối với các tác vụ phức tạp, agent sẽ chia nhỏ công việc thành các module. Bạn có thể xem qua lộ trình của nó trước khi nó bắt đầu đụng vào codebase.</li><li><strong>Tự động hóa quy trình rà soát:</strong> Agent không chỉ viết code xong là dừng lại. Nó sẽ tự đề xuất các kịch bản kiểm thử và thực hiện kiểm tra để đảm bảo code mới không làm hỏng các tính năng cũ.</li><li><strong>Giảm thiểu sự mơ hồ trong codebase lớn:</strong> Khi bạn làm việc với một dự án có cấu trúc phức tạp mà bạn chưa quen hết, agent sẽ đóng vai trò là người "phỏng vấn" bạn để hiểu rõ luồng dữ liệu trước khi thực hiện thay đổi.</li></ul>
 
 <h2>Khi nào nên dùng và khi nào không</h2>
 
@@ -144,11 +146,11 @@
 
 <p>Để kiểm tra xem quy trình này có hiệu quả với dự án của bạn hay không, hãy thử nghiệm với một yêu cầu có tính mơ hồ trung bình.</p>
 
-<p><strong>Ví dụ:</strong> Bạn muốn sửa tính năng xuất CSV ở trên.</p>
+<p><strong>Ví dụ:</strong> Bạn muốn thêm retry logic cho client API ở trên.</p>
 
-<ol><li><strong>Yêu cầu:</strong> Gửi yêu cầu cho agent kèm theo một câu tiêu chí rõ ràng: "File chứa toàn bộ kết quả khớp bộ lọc, kể cả các dòng ở trang sau."</li><li><strong>Kiểm tra kế hoạch:</strong> Đừng bắt agent viết code ngay. Hãy yêu cầu: "Hãy lập kế hoạch và viết spec cho yêu cầu này trước."</li><li><strong>Tiêu chí chấp nhận:</strong> Xem xét bản kế hoạch của agent. Nó có đề cập đến việc xử lý phân trang (pagination) không? Nó có dự định tạo dữ liệu giả để kiểm thử không?</li><li><strong>Thực hiện và rà soát:</strong> Sau khi bạn đồng ý với kế hoạch, hãy để agent thực hiện. Kiểm tra xem nó có chạy các test case mà nó đã tự đề xuất hay không.</li></ol>
+<ol><li><strong>Yêu cầu:</strong> Gửi yêu cầu cho agent kèm theo một câu tiêu chí rõ ràng: "Chỉ retry request idempotent hoặc có idempotency key, với timeout mạng và 5xx, tối đa 3 lần theo backoff exponenc; không retry lỗi 4xx."</li><li><strong>Kiểm tra kế hoạch:</strong> Đừng bắt agent viết code ngay. Hãy yêu cầu: "Hãy lập kế hoạch và viết spec cho yêu cầu này trước."</li><li><strong>Tiêu chí chấp nhận:</strong> Xem xét bản kế hoạch của agent. Nó có đề cập đến phân loại lỗi, số lần thử, backoff và idempotency không? Nó có dự định tạo mock server để kiểm thử không?</li><li><strong>Thực hiện và rà soát:</strong> Sau khi bạn đồng ý với kế hoạch, hãy để agent thực hiện. Kiểm tra xem nó có chạy các test case mà nó đã tự đề xuất hay không.</li></ol>
 
-<p>Nếu agent có thể tự nhận diện được sự mơ hồ và đề xuất một kế hoạch chi tiết bao gồm cả việc kiểm thử dữ liệu đa trang, thì quy trình này đang hoạt động hiệu quả.</p>
+<p>Nếu agent có thể tự nhận diện được sự mơ hồ và đề xuất một kế hoạch chi tiết bao gồm cả việc kiểm thử hành vi retry, thì quy trình này đang hoạt động hiệu quả.</p>
 
 <h2>Kết luận</h2>
 
