@@ -108,63 +108,53 @@
               <p class="article-summary">Agent báo test pass nhưng hóa đơn tháng 1 vẫn hiện ở trang 2. gstack dùng /review, /qa và bằng chứng để bắt lỗi phân trang trước khi merge.</p>
             </header>
 
-            <div class="article-body"><p>Agent vừa sửa xong bộ lọc tháng trong bảng hóa đơn. Báo cáo cuối phiên ghi rõ: “Đã chạy test, tất cả đều pass”. Bạn mở bản thử nghiệm, chọn tháng 2 rồi bấm sang trang 2, nhưng hóa đơn tháng 1 lại hiện ra. Lỗi nằm ở bước phân trang, ngay tại điểm mà người kiểm tra thường dừng lại khi thấy dữ liệu ở trang đầu tiên có vẻ ổn.</p>
+            <div class="article-body"><p>Agent vừa sửa xong bộ lọc tháng trong bảng hóa đơn. Báo cáo cuối phiên ghi rõ: "Đã chạy test, tất cả đều pass". Bạn mở bản thử nghiệm, chọn tháng 2 rồi bấm sang trang 2, nhưng hóa đơn tháng 1 lại hiện ra. Lỗi nằm ở bước phân trang, ngay tại điểm mà người kiểm tra thường dừng lại khi thấy dữ liệu ở trang đầu tiên có vẻ ổn.</p>
 
 <p>Đây là tình huống điển hình khi làm việc với AI coding agent: nó thực hiện đúng yêu cầu bề nổi nhưng bỏ lỡ các kịch bản biên hoặc logic phức tạp phía sau.</p>
 
 <h2>gstack là gì?</h2>
 
-<p>gstack là một dự án mã nguồn mở (MIT license, khoảng 143 nghìn sao tính đến 12/12/2026) cung cấp hệ thống slash-command cho các công cụ như Claude Code hoặc Codex CLI. Thay vì chỉ yêu cầu agent viết code, gstack cung cấp các lệnh chuyên biệt như <code>/office-hours</code>, <code>/review</code>, <code>/qa</code>, và <code>/gstack-ship</code> để chuẩn hóa quy trình kiểm tra. Nó đóng vai trò như một lớp bảo vệ, ngăn chặn các lệnh phá hủy và yêu cầu agent phải cung cấp bằng chứng thực tế trước khi hoàn tất một Pull Request (PR).</p>
+<p>gstack là dự án mã nguồn mở (MIT, khoảng 143 nghìn sao tính đến 12/12/2026) cung cấp slash-command cho Claude Code, Codex CLI và một số agent khác. Nó không chỉ là một prompt chung; các lệnh có vai trò riêng: <code>/office-hours</code> bắt đầu từ ý tưởng, <code>/review</code> rà diff, <code>/qa</code> thử trên môi trường thật, <code>/gstack-ship</code> chạy test/nhóm review và mở PR kèm bằng chứng. gstack cũng có guard chặn lệnh phá hủy và hướng dẫn PR thể hiện gì đã được kiểm tra.</p>
 
-<h2>Tại sao bạn cần quan tâm đến quy trình này?</h2>
+<p>README khuyên bắt đầu với bốn lệnh: <code>/review</code> trên diff đã có, <code>/gstack-ship</code> khi sẵn sàng push/PR, <code>/qa</code> cho site/API/CLI/job/webhook, và <code>/office-hours</code> cho ý tưởng mới. Đừng bắt đầu bằng cả hệ thống; thử bốn lệnh này rồi biết chúng có phù hợp không.</p>
 
-<p>Khi làm việc với agent, rủi ro lớn nhất không phải là việc nó viết sai cú pháp, mà là việc nó "tự tin" báo cáo kết quả kiểm tra sai lệch. Nếu bạn chỉ tin vào dòng chữ "test pass" trong log mà không có bằng chứng cụ thể, bạn sẽ mất thời gian debug những lỗi mà lẽ ra agent phải tự phát hiện được.</p>
+<h2>Vì sao cần quy trình này?</h2>
 
-<p>gstack giải quyết vấn đề này bằng cách hướng dẫn agent thực hiện các bước kiểm tra có cấu trúc thay vì chỉ mô tả bằng lời.</p>
+<p>Rủi ro lớn nhất không phải agent viết sai cú pháp, mà là nó "tự tin" báo cáo kết quả kiểm tra sai. Nếu chỉ tin dòng "test pass" trong log mà không có bằng chứng, bạn sẽ mất thời gian debug những lỗi agent đáng lẽ phải tự phát hiện.</p>
 
-<h2>gstack giúp gì cho quy trình của bạn?</h2>
+<p>gstack hướng dẫn agent thực hiện các bước kiểm tra có cấu trúc, thay vì chỉ mô tả bằng lời. <code>/review</code> cố tìm lỗi qua CI nhưng vẫn làm production hỏng; <code>/qa</code> tái hiện và sửa bug trên môi trường thật; <code>/gstack-ship</code> mở PR với bản ghi kiểm tra. Điều này giúp người review kiểm tra lại bằng chứng trong vài giây.</p>
 
-<p>Thay vì chỉ nhận về một khối code, gstack giúp bạn kiểm soát chất lượng qua các điểm cụ thể:</p>
+<h2>Kết quả đo được, nhưng có điều kiện</h2>
 
-<ul><li><strong>Bằng chứng kiểm tra thực tế:</strong> Agent phải cung cấp các bước thực hiện cụ thể (ví dụ: "Chọn tháng 2, sang trang 2, bảng vẫn chỉ hiện hóa đơn tháng 2") thay vì khẳng định chung chung.</li><li><strong>Hệ thống lệnh rà soát:</strong> Cung cấp các lệnh <code>/review</code> và <code>/qa</code> để agent tự kiểm tra lại logic trước khi gửi cho con người.</li><li><strong>Giảm tải cho người review:</strong> Người review có thể kiểm tra lại các bước mà agent đã thực hiện chỉ trong vài giây để xác nhận tính đúng đắn của bằng chứng.</li><li><strong>Bảo vệ an toàn:</strong> Có cơ chế chặn (guard) các lệnh có khả năng phá hủy hệ thống hoặc cấu trúc dự án.</li><li><strong>Đồng nhất quy trình:</strong> Đảm bảo mọi thay đổi do agent thực hiện đều đi qua một bộ tiêu chuẩn kiểm tra giống nhau.</li></ul>
+<p>README ghi một số kết quả thử nghiệm tháng 11/2026:</p>
+
+<ul><li>Với 30 PR thật, mỗi PR 3 lần chạy (90/arm), panel <code>/gstack-ship</code> bắt 71/90 bug gieo sẵn (78,9%) trên Claude Opus 5.5, so với 38/90 (42,2%) khi chỉ đọc một lần. Chi phí ~1,60 USD/lần so với 0,66 USD.</li><li>Guard chặn 930/948 lệnh phá hủy (98,1%) khi replay 254.322 lệnh Bash; nó cũng hỏi/blocked 981/253.084 lệnh vô hại (0,39%).</li><li><code>/review</code> đầy đủ gắn cờ 22/84 khả năng là lỗi blocking (26,2%), so với 3/84 (3,6%) với prompt thường.</li></ul>
+
+<p>Nhưng README nêu caveat: kết quả đo trước các mặc định Core-10/lean-preamble ngày 2/12 và các bản sửa reliability 1–2/12, nên chưa được đo lại. Test chính trước đăng ký so panel với hai lần đọc thường cộng reviewer model thứ hai (74,4% ở 1,61 USD/lần trên Opus; 62,2% ở 1,41 USD trên Sol); cả hai chưa đạt ngưỡng "không tệ hơn" và panel chưa chứng minh tốt hơn phương án thay thế. Kết quả phụ thuộc model, nhiệm vụ và cách gieo bug; một số lỗi test đến từ code review cũ của gstack (home-field bias), và phiên follow-up chạy không ổn định. Hãy xem repo/evals trước khi tin như cam kết.</p>
 
 <h2>Khi nào nên và không nên sử dụng?</h2>
 
 <p><strong>Nên dùng khi:</strong></p>
 
-<ul><li>Bạn đang sử dụng coding agent để thực hiện các thay đổi logic phức tạp.</li><li>Bạn cần một quy trình rà soát nhất quán trước khi merge code.</li><li>Bạn muốn thực hiện kiểm tra giao diện (browser QA) một cách tự động hơn.</li><li>Bạn cần bằng chứng cụ thể (evidence) để duyệt các PR nhanh chóng.</li></ul>
+<ul><li>Agent viết thay đổi logic phức tạp, cần review nhanh trước merge.</li><li>Cần QA trên trình duyệt thật cho giao diện/luồng người dùng.</li><li>Nhóm muốn quy trình rà soát/QA nhất quán, không mỗi người một kiểu.</li><li>Cần bằng chứng để duyệt PR và quyết định ship.</li></ul>
 
 <p><strong>Không nên dùng khi:</strong></p>
 
-<ul><li>Bạn chỉ cần sửa một dòng code đơn giản hoặc xử lý các lỗi cực kỳ nhỏ.</li><li>Bạn đang trong tình huống khẩn cấp cần sửa lỗi ngay lập tức (do gstack làm tăng độ trễ và chi phí xử lý).</li><li>Nghiệp vụ của bạn quá đặc thù, không thể chuẩn hóa thành các bước kiểm tra chung.</li><li>Môi trường test của bạn khác biệt hoàn toàn so với môi trường production đến mức agent không thể mô phỏng được.</li></ul>
-
-<p><em>Lưu ý:</em> Hiện tại gstack sử dụng một model reviewer thứ hai. Kết quả vẫn phụ thuộc vào model bạn chọn, loại nhiệm vụ và cách "gieo" lỗi (bug injection). Nó chưa chứng minh được là luôn tốt hơn tất cả các phương án thay thế khác trong mọi trường hợp.</p>
-
-<p>README có một kết quả thử nghiệm đáng tham khảo: với 30 PR thật, mỗi PR chạy 3 lần, nhóm review panel bắt được 71/90 bug được gieo sẵn (78,9%) trên Claude Opus 5.5, so với 38/90 (42,2%) khi chỉ đọc một lần; chi phí khoảng 1,60 USD/lần so với 0,66 USD. Tuy vậy, README cũng nêu caveat: lần so sánh chính thường có thêm reviewer model thứ hai, cả nhóm chưa đạt ngưỡng "không tệ hơn" và panel chưa được chứng minh tốt hơn phương án thay thế. Kết quả phụ thuộc model, nhiệm vụ và cách gieo bug; hãy xem repo trước khi tin như một cam kết.</p>
+<ul><li>Chỉ sửa một dòng code hoặc lỗi rất nhỏ; pipeline có thể quá chậm/đắt.</li><li>Khẩn cấp cần sửa ngay; gstack có thể tăng độ trễ/chi phí.</li><li>Nghiệp vụ quá đặc thù, không chuẩn hóa được thành bước kiểm tra chung.</li><li>Môi trường test khác production đến mức không mô phỏng được.</li></ul>
 
 <h2>Cách bắt đầu thử nghiệm an toàn</h2>
 
-<p>Đừng áp dụng gstack cho toàn bộ dự án ngay lập tức. Hãy bắt đầu với một luồng công việc nhỏ để đánh giá hiệu quả.</p>
+<p>Đừng áp dụng gstack cho toàn dự án ngay. Bắt đầu với một luồng nhỏ.</p>
 
-<p><strong>Bước 1: Cài đặt</strong> Cài đặt gstack từ repo chính thức và cấu hình cho coding agent bạn đang sử dụng.</p>
+<ol><li><strong>Cài đặt:</strong> Theo hướng dẫn repo cho agent bạn dùng; chọn một cài đặt/agent, tránh cài trùng.</li><li><strong><code>/review</code> trên diff local:</strong> Chạy trước khi push. Quan sát các phát hiện và cách agent phân loại lỗi thật/nhiễu.</li><li><strong><code>/qa</code> trên một luồng:</strong> Chọn luồng bạn biết rõ, ví dụ chọn tháng 2 rồi sang trang 2; yêu cầu tái hiện và sửa lỗi nếu có.</li><li><strong><code>/gstack-ship</code> trên PR nhỏ:</strong> Chạy test/nhóm review, xem PR ghi lại gì đã kiểm tra. So sánh với cách review thường của bạn.</li></ol>
 
-<p><strong>Bước 2: Thực hiện nhiệm vụ nhỏ</strong> Chọn một thay đổi bạn đã biết rõ cách kiểm tra (ví dụ: luồng chọn tháng và chuyển trang). Yêu cầu agent thực hiện thay đổi này.</p>
-
-<p><strong>Bước 3: Sử dụng lệnh /review</strong> Chạy lệnh <code>/review</code> trên diff local. Quan sát cách agent mô tả các bước kiểm tra.</p>
-
-<p><strong>Bước 4: Đánh giá bằng chứng</strong> Phân loại các lỗi mà agent tìm thấy thành "lỗi thật" và "lỗi nhiễu". Sau đó, chạy <code>/qa</code> trên một luồng cụ thể và kết thúc bằng <code>/gstack-ship</code> trên một PR nhỏ.</p>
-
-<p><strong>Tiêu chí chấp nhận:</strong> Bạn có thể coi thử nghiệm này là đáng nếu:</p>
-
-<ol><li>Agent cung cấp được các bước kiểm tra cụ thể mà bạn có thể lặp lại được trong vài giây.</li><li>Các bước kiểm tra đó bao phủ được các kịch bản biên (như phân trang hoặc lọc dữ liệu).</li><li>Bạn thấy quy trình này giúp giảm bớt thời gian bạn phải tự tay test lại các lỗi cơ bản.</li></ol>
+<p><strong>Tiêu chí chấp nhận:</strong> thử nghiệm đáng nếu agent cung cấp bước kiểm tra lặp lại được trong vài giây, bao phủ ca biên như phân trang/lọc dữ liệu, và bạn thấy quy trình giảm thời gian test lại lỗi cơ bản.</p>
 
 <h2>Kết luận</h2>
 
-<p>Sự khác biệt giữa một agent "biết viết code" và một agent "biết làm việc" nằm ở khả năng tự kiểm chứng. gstack giúp thu hẹp khoảng cách đó bằng cách biến các lời khẳng định thành những bằng chứng có thể kiểm chứng được.</p>
+<p>Sự khác biệt giữa agent "biết viết code" và agent "biết làm việc" nằm ở khả năng tự kiểm chứng. gstack thu hẹp khoảng cách đó bằng cách biến khẳng định thành bằng chứng có thể kiểm chứng.</p>
 
-<p>Nếu bạn đang cảm thấy mệt mỏi vì phải test lại những lỗi mà agent đáng lẽ phải tự bắt được, hãy thử nghiệm gstack cho một vài PR nhỏ.</p>
-
-<p>Bạn có thể xem chi tiết và hướng dẫn cài đặt tại: <a href="https://github.com/garrytan/gstack">https://github.com/garrytan/gstack</a></p>
+<p>Nếu bạn mệt vì phải test lại lỗi agent đáng lẽ tự bắt, hãy thử gstack với vài PR nhỏ. Chi tiết và cài đặt tại <a href="https://github.com/garrytan/gstack">GitHub của gstack</a>.</p>
 
 <div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">github.com/garrytan/gstack</a> — giấy phép MIT, khoảng 143 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, benchmark và chi tiết mới nhất.</div></div>
 

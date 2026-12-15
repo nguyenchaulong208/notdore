@@ -121,47 +121,65 @@
 
             <div class="article-body"><p>Imagine you send a coding agent a ticket that says, "Fix the cancel flow." The agent looks at your codebase and sees two different "cancel" actions: one that closes a form and discards unsaved edits, and another that triggers a complex business logic sequence to void a finalized invoice. Because the prompt is ambiguous, the agent guesses, potentially breaking your production workflow or creating a regression.</p>
 
-<p>This is a common friction point in AI-assisted development. The agent lacks the tribal knowledge of your team’s specific vocabulary. To solve this, you need a way to force the agent to align with your actual project documentation before it starts writing code.</p>
+<p>This is a common friction point in AI-assisted development. The agent lacks the tribal knowledge of your team's specific vocabulary. To solve this, you need a way to make the agent align with your actual project documentation before it starts writing code.</p>
 
 <h2>What this is</h2>
 
-<p>The <code>skills</code> repository by Matt Pocock is a MIT-licensed collection of small, composable instructions designed for real engineering work. Rather than being a rigid framework or a "religion," it is a toolbox of modular folders containing instructions, scripts, and resources. You can pick and choose the specific "skills" that fit your current task.</p>
+<p>The skills repository by Matt Pocock is a MIT-licensed collection of small, composable instructions for real engineering work. It is not a single rigid framework; it is a toolbox of modular skills, each with a process, checks, and verification. The README separates user-invoked skills (you type them, often <code>/grill-me</code>) from model-invoked skills (the agent can reach for them automatically when the task fits). A user-invoked skill may invoke model-invoked skills, but not another user-invoked skill.</p>
 
-<h2>Why it matters</h2>
+<p>Install one path per agent. The README recommends <code>/setup-matt-pocock-skills</code> once per repo to configure the issue tracker, triage labels, and where documentation lives. Installing both versions of the same skill set can give you every skill twice.</p>
 
-<p>When you work with AI agents, the biggest failure point isn't usually the syntax—it's the context. An agent will happily write code that is technically correct but logically wrong because it doesn't understand your internal definitions. If your team uses "Cancel" to mean two different things depending on the screen, the agent will struggle until you provide a mechanism to bridge that gap.</p>
+<h2>Why these skills exist</h2>
+
+<p>The README describes four common failure modes.</p>
+
+<h3>1. The agent didn't do what I want</h3>
+
+<p>The most common failure is misalignment: you think the agent understands you, then see what it built. The fix is a grilling session. <code>/grill-me</code> is for non-code uses; <code>/grill-with-docs</code> adds project documentation, a domain model, and updates to <code>GLOSSARY.md</code> and ADRs as it sharpens terminology. The README calls these the most popular skills and suggests using them whenever you want to make a change.</p>
+
+<h3>2. The agent is way too verbose</h3>
+
+<p>Agents often pick up jargon as they go and use twenty words where one will do. The fix is a shared language. <code>/grill-with-docs</code> helps build that language and document hard-to-explain decisions in ADRs. The README gives an example: a long description of a lesson becoming "real" becomes the shorter term "materialization cascade." A shared language also helps name variables, functions, and files consistently, makes the codebase easier to navigate, and can reduce the tokens the agent spends thinking.</p>
+
+<h3>3. The code doesn't work</h3>
+
+<p>Even when you and the agent agree on what to build, the code can still be bad. The fix is feedback loops: static types, browser access, and automated tests. The README points to <code>/tdd</code> for red-green-refactor and <code>/diagnosing-bugs</code> for a disciplined, phase-gated debugging loop. Without feedback on how the code actually runs, the agent is flying blind.</p>
+
+<h3>4. We built a ball of mud</h3>
+
+<p>Agents can speed up coding and accelerate entropy at the same time. The fix is to care about design. <code>/to-spec</code> quizzes you about the modules you are touching before creating a spec, and <code>/improve-codebase-architecture</code> scans a codebase for deepening opportunities and presents them as candidates. The README describes the architecture tool as a survey, not a rescue: on a genuinely old codebase it can find real candidates, but it will not untangle the mud for you. Running it every few days is suggested.</p>
+
+<h2>Why the cancel example matters</h2>
+
+<p>The cancel example is failure mode #1 in miniature. "Cancel" is not one action; it is a contract with different behaviors on different screens. If the team already has names, write them where the next ticket writer can find them. If it does not, use <code>/grill-with-docs</code> to surface the difference and update the glossary and ADRs as you go.</p>
 
 <h2>What it helps with</h2>
 
-<p>Using a tool like the <code>grill-with-docs</code> skill helps in several specific areas:</p>
-
-<ul><li><strong>Resolving Ambiguity:</strong> It forces the agent to cross-reference your project's documentation to clarify terms like "cancel," "delete," or "archive" before generating a single line of code.</li><li><strong>Standardizing Conventions:</strong> It helps ensure that the agent follows your team's specific coding styles and shared naming conventions consistently across different tickets.</li><li><strong>Refactoring with Context:</strong> When refactoring, the skill helps the agent understand the "why" behind a piece of logic by looking at the surrounding documentation.</li><li><strong>Reducing Prompt Engineering Fatigue:</strong> Instead of writing a massive, repetitive prompt every time you start a new task, you can use a pre-defined skill that handles the heavy lifting of requirement gathering.</li></ul>
+<ul><li><strong>Alignment before code:</strong> The agent asks instead of assuming, and the project documents the answer.</li><li><strong>A shared language:</strong> Terms, names, and decisions become consistent across tickets and sessions.</li><li><strong>Faster feedback:</strong> TDD and debugging loops give the agent real signals instead of guesses.</li><li><strong>Design awareness:</strong> Spec and architecture tools keep the work from turning into an unstructured ball of mud.</li><li><strong>Reusable discipline:</strong> The skills are small enough to adapt, not a religion you must follow literally.</li></ul>
 
 <h2>When to use / when not to use</h2>
 
 <p><strong>Use it when:</strong></p>
 
-<ul><li>You are tackling a new ticket that involves complex business logic.</li><li>You are performing a refactor where the original intent of the code is unclear.</li><li>You are working in a large codebase where "tribal knowledge" is common and needs to be codified for the AI.</li></ul>
+<ul><li>You are tackling a new ticket with complex business logic or unclear terms.</li><li>You are refactoring where the original intent of the code is unclear.</li><li>You are working in a large codebase where tribal knowledge needs to be codified for the AI.</li><li>You want a repeatable way to align, document, and verify a change.</li></ul>
 
 <p><strong>Do not use it when:</strong></p>
 
-<ul><li><strong>The change is trivial:</strong> If you are just changing a button color or fixing a typo, the overhead of "grilling" the agent against docs is unnecessary.</li><li><strong>The rules are strictly data-driven:</strong> If the logic is purely based on a database schema or a strict compliance rule that doesn't exist in your project docs, the skill won't help much.</li><li><strong>You expect "done" on the first try:</strong> This tool is for clarifying requirements. You should never treat the first output as the final production code without a manual review.</li></ul>
+<ul><li>The change is trivial: a button color or a typo does not need a grilling session.</li><li>The logic is purely data-driven or compliance-driven and does not exist in your project docs; the skill cannot invent that context.</li><li>You expect "done" on the first try. These skills clarify requirements; they do not replace review and tests.</li></ul>
 
 <h2>How to try</h2>
 
-<p>You can test this workflow safely without overhauling your entire pipeline. Pick one existing ticket that has caused confusion in the past—for example, a ticket where "cancel" or "update" was interpreted incorrectly.</p>
+<p>Pick one existing ticket that has caused confusion—for example, a ticket where "cancel" or "update" was interpreted incorrectly.</p>
 
-<ol><li><strong>Load the skill:</strong> Integrate the <code>grill-with-docs</code> skill into your agent's workflow.</li><li><strong>Input the ticket:</strong> Provide the agent with the ticket description and point it toward your project's documentation folder.</li><li><strong>Observe the output:</strong> See if the agent identifies the discrepancy between the two "cancel" actions.</li><li><strong>Acceptance Criteria:</strong> The test is successful if, by the end of the interaction, the agent can describe the two actions distinctly (e.g., "Discard Edits" vs. "Cancel Invoice") and proposes a plan that acknowledges both.</li></ol>
+<ol><li><strong>Load the skill:</strong> Integrate <code>/grill-with-docs</code> into your agent's workflow. If you are setting up the collection, run <code>/setup-matt-pocock-skills</code> once per repo first.</li><li><strong>Input the ticket:</strong> Provide the ticket description and point the agent at your project's documentation folder.</li><li><strong>Observe the output:</strong> See whether the agent identifies the discrepancy between the two cancel actions and asks the right questions.</li><li><strong>Acceptance criteria:</strong> The test is successful if, by the end, the agent can describe the two actions distinctly—for example, "Discard Edits" vs. "Cancel Invoice"—and proposes a plan that acknowledges both.</li><li><strong>Write the glossary:</strong> Turn the clarification into a one-line glossary entry or ADR so the next person, human or AI, does not ask the same question.</li></ol>
 
-<p>Once successful, take that clarification and write a one-line glossary entry in your project's README or internal docs. This ensures the next person—human or AI—doesn't have to ask the same question again.</p>
+<p>Once successful, keep the glossary current. A shared language is most valuable when it is updated, not when it is written once.</p>
 
 <h2>Closing</h2>
 
-<p>The goal of using these skills is to move from "guessing" to "verifying." By forcing the agent to acknowledge your project's specific rules, you reduce the risk of logic errors that are hard to catch in code reviews.</p>
+<p>The goal is to move from guessing to verifying. By forcing the agent to acknowledge your project's specific rules, you reduce the risk of logic errors that are hard to catch in code reviews.</p>
 
-<p>Start by trying the <code>grill-with-docs</code> skill on your next ambiguous ticket to see if it can surface the hidden requirements in your documentation.</p>
-
-<p>You can find the full collection of skills here: <a href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></p>
+<p>Start by trying <code>/grill-with-docs</code> on your next ambiguous ticket. You can find the full collection here: <a href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></p>
 
 <div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">github.com/mattpocock/skills</a> — giấy phép MIT, khoảng 345 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, tương thích và chi tiết giấy phép mới nhất.</div></div>
 

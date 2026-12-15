@@ -122,33 +122,37 @@
 
 <h2>What is Superpowers?</h2>
 
-<p>Superpowers is an MIT-licensed project with roughly 336,000 stars as of 12 Dec 2026, designed to give coding agents a structured way to handle complex tasks. Instead of jumping straight into writing code, it guides the agent to clarify the goal, write a small specification, and create a step-by-step plan. It then supports the build, testing, and review process in small, manageable increments.</p>
+<p>Superpowers is an MIT-licensed project with roughly 336,000 stars as of 12 Dec 2026, designed to give coding agents a structured way to handle complex tasks. It is a set of composable skills plus initial instructions that make the agent use them before it starts coding.</p>
 
-<p>The system is designed so that specific "skills" trigger automatically when the context of the task fits. It moves the agent from a "do as I say" model to a "plan, confirm, and execute" workflow.</p>
+<p>The core workflow is mandatory, not a suggestion:</p>
+
+<ol><li><strong>brainstorming</strong> — clarify what you actually want and why, then play the understanding back for correction.</li><li><strong>writing-plans</strong> — break the approved design into small tasks with exact paths and verification steps.</li><li><strong>using-git-worktrees</strong> — create an isolated workspace and verify a clean test baseline.</li><li><strong>subagent-driven-development</strong> or <strong>executing-plans</strong> — dispatch a fresh subagent per task with review, or implement inline with one final review.</li><li><strong>test-driven-development</strong> — enforce RED-GREEN-REFACTOR: failing test, minimal code, passing test, commit.</li><li><strong>requesting-code-review</strong> — review the branch against the plan and report issues by severity.</li><li><strong>finishing-a-development-branch</strong> — verify tests, choose merge/PR/keep, and clean up.</li></ol>
+
+<p>The skills fire automatically when the situation fits. The philosophy is equally specific: test-driven development, systematic over ad-hoc, complexity reduction, and evidence over claims.</p>
 
 <h2>Why this matters for your workflow</h2>
 
 <p>The biggest risk when using coding agents is the "black box" execution. You provide a high-level prompt, the agent generates code, and you are left trying to debug a logic error that was never explicitly discussed.</p>
 
-<p>When you hit a requirement that has multiple valid interpretations, the work can stall because the agent lacked a specification. Superpowers addresses this by creating a clear record of intent. It helps the agent identify the ambiguity before it writes the first line of production code.</p>
+<p>When you hit a requirement that has multiple valid interpretations, the work can stall because the agent lacked a specification. Superpowers addresses this by forcing clarification before code and leaving a record of intent. It helps the agent identify the ambiguity before it writes the first line of production code.</p>
 
 <h2>What it helps with</h2>
 
-<p>Using this workflow provides several concrete improvements over standard prompting:</p>
+<p>The workflow is most useful when a task has several decisions that are easy to blur:</p>
 
-<ul><li><strong>Ambiguity Resolution:</strong> It forces the agent to ask about edge cases (like the retry example) before starting work.</li><li><strong>Granular Planning:</strong> You can review a 5-step plan to see if the agent's logic is sound before it touches your codebase.</li><li><strong>Small-Step Execution:</strong> By breaking work into smaller chunks, the agent is less likely to lose track of the original context or introduce regression errors.</li><li><strong>Automated Testing:</strong> It encourages the agent to write and run tests for each small step, ensuring that the "spec" matches the actual output.</li><li><strong>Reviewability:</strong> It is much easier to review a diff for a single small function than a massive overhaul of a complex module.</li></ul>
+<ul><li><strong>Ambiguity Resolution:</strong> It makes the agent ask about edge cases (like the retry example) before starting work.</li><li><strong>Granular Planning:</strong> You can review a plan with exact paths and verification steps before it touches your codebase.</li><li><strong>Small-Step Execution:</strong> Breaking work into tasks reduces the chance of losing context or introducing regressions.</li><li><strong>Evidence Over Claims:</strong> TDD and review require a passing test or a concrete finding, not a confident summary.</li><li><strong>Reviewability:</strong> A small diff is easier to review than a large, unreviewed overhaul.</li></ul>
 
 <h2>When to use (and when to skip)</h2>
 
-<p>Superpowers is not a "magic button" for every task; it introduces a small amount of overhead that is only justified in specific scenarios.</p>
+<p>Superpowers is not a "magic button" for every task; it introduces overhead that is only justified in specific scenarios.</p>
 
 <p><strong>Use it when:</strong></p>
 
-<ul><li>You are building a multi-step feature that involves business logic.</li><li>You are working in an unfamiliar codebase where the agent needs to "explore" dependencies first.</li><li>The task is high-stakes and requires a rigorous review of the logic before it is merged.</li></ul>
+<ul><li>You are building a multi-step feature that involves business logic.</li><li>You are working in an unfamiliar codebase where the agent needs to explore dependencies first.</li><li>The task is high-stakes and requires a rigorous review of the logic before it is merged.</li></ul>
 
 <p><strong>Skip it when:</strong></p>
 
-<ul><li>You need a one-line configuration change.</li><li>You are fixing a simple typo or a CSS styling issue.</li><li>You have a known, urgent fix where the steps are 100% certain and don't require planning.</li></ul>
+<ul><li>You need a one-line configuration change.</li><li>You are fixing a simple typo or a CSS styling issue.</li><li>You have a known, urgent fix where the steps are certain and don't require planning.</li></ul>
 
 <h2>How to try it safely</h2>
 

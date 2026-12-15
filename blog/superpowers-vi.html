@@ -124,37 +124,55 @@
 
 <h2>Superpowers là gì?</h2>
 
-<p>Superpowers là một dự án hướng dẫn và kỹ năng (skills) dành cho coding agent, dùng giấy phép MIT, khoảng 336 nghìn sao tính đến 12/12/2026. Thay vì chỉ nhận lệnh và viết code ngay lập tức, Superpowers hướng dẫn agent thực hiện một quy trình chặt chẽ hơn: làm rõ mục tiêu, viết đặc tả kỹ thuật (spec) nhỏ, lập kế hoạch thực hiện, sau đó mới tiến hành xây dựng, kiểm thử và rà soát từng bước. Các kỹ năng này được kích hoạt tự động khi agent nhận diện được một tình huống phức tạp hoặc mơ hồ.</p>
+<p>Superpowers là một dự án hướng dẫn và kỹ năng (skills) dành cho coding agent, dùng giấy phép MIT, khoảng 336 nghìn sao tính đến 12/12/2026. Đây là bộ skill cộng gộp cùng hướng dẫn ban đầu, đảm bảo agent dùng chúng trước khi bắt đầu code.</p>
 
-<p>Việc áp dụng quy trình này quan trọng vì nó ngăn chặn sự lãng phí thời gian do hiểu lầm ý định. Thay vì nhận về một đoạn code chạy được nhưng không đúng logic nghiệp vụ, bạn sẽ nhận được một bản kế hoạch để duyệt trước. Nếu kế hoạch sai, bạn sửa ở bước lập kế hoạch sẽ nhanh hơn rất nhiều so với việc sửa trên sản phẩm cuối cùng.</p>
+<p>Quy trình cốt lõi là bắt buộc, không phải gợi ý:</p>
 
-<h2>Những giá trị cụ thể mà Superpowers mang lại</h2>
+<ol><li><strong>brainstorming</strong> — làm rõ bạn thực sự muốn gì và vì sao, rồi phản hồi lại để bạn chỉnh.</li><li><strong>writing-plans</strong> — chia thiết kế đã duyệt thành các nhiệm vụ nhỏ, có đường dẫn và bước kiểm tra cụ thể.</li><li><strong>using-git-worktrees</strong> — tạo không gian làm việc độc lập và kiểm tra baseline test sạch.</li><li><strong>subagent-driven-development</strong> hoặc <strong>executing-plans</strong> — giao từng nhiệm vụ cho subagent mới và rà soát, hoặc làm trực tiếp trong một phiên với một lần rà soát cuối.</li><li><strong>test-driven-development</strong> — bắt buộc RED-GREEN-REFACTOR: test fail, code tối thiểu, test pass, commit.</li><li><strong>requesting-code-review</strong> — rà soát nhánh theo kế hoạch và báo lỗi theo mức độ.</li><li><strong>finishing-a-development-branch</strong> — kiểm tra test, chọn merge/PR/giữ, dọn dẹp worktree.</li></ol>
 
-<p>Thay vì chỉ giúp agent "thông minh hơn", dự án này giải quyết các vấn đề kỹ thuật cụ thể:</p>
+<p>Các skill tự kích hoạt khi tình huống phù hợp. Triết lý cũng rất cụ thể: test-driven development, ưu tiên quy trình hơn đoán, giảm độ phức tạp, và bằng chứng hơn khẳng định.</p>
 
-<ul><li><strong>Làm rõ tiêu chí chấp nhận (Acceptance Criteria):</strong> Agent sẽ chủ động yêu cầu bạn làm rõ các chi tiết nhỏ nhưng quan trọng. Ví dụ, thay vì chỉ nói "thêm retry", nó sẽ hỏi: "Chỉ retry timeout và 5xx, tối đa 3 lần với backoff exponenc, không retry 4xx; thao tác có idempotent chưa?"</li><li><strong>Lập kế hoạch đa bước:</strong> Đối với các tác vụ phức tạp, agent sẽ chia nhỏ công việc thành các module. Bạn có thể xem qua lộ trình của nó trước khi nó bắt đầu đụng vào codebase.</li><li><strong>Tự động hóa quy trình rà soát:</strong> Agent không chỉ viết code xong là dừng lại. Nó sẽ tự đề xuất các kịch bản kiểm thử và thực hiện kiểm tra để đảm bảo code mới không làm hỏng các tính năng cũ.</li><li><strong>Giảm thiểu sự mơ hồ trong codebase lớn:</strong> Khi bạn làm việc với một dự án có cấu trúc phức tạp mà bạn chưa quen hết, agent sẽ đóng vai trò là người "phỏng vấn" bạn để hiểu rõ luồng dữ liệu trước khi thực hiện thay đổi.</li></ul>
+<h2>Việc này quan trọng vì sao</h2>
+
+<p>Rủi ro lớn nhất khi dùng coding agent là việc "mở hộp": bạn đưa một prompt chung, agent sinh code, rồi bạn phải debug một lỗi logic mà chưa ai bàn tới.</p>
+
+<p>Khi một yêu cầu có nhiều cách hiểu hợp lệ, công việc có thể bị kẹt vì agent thiếu đặc tả. Superpowers xử lý điều đó bằng cách buộc làm rõ trước khi code và để lại dấu vết về ý định. Nó giúp agent nhận ra mơ hồ trước khi dòng production đầu tiên được viết.</p>
+
+<h2>Những giá trị cụ thể</h2>
+
+<p>Quy trình này hữu ích nhất khi một nhiệm vụ có nhiều quyết định dễ lẫn:</p>
+
+<ul><li><strong>Làm rõ mơ hồ:</strong> Agent bị buộc hỏi về các ca biên (như ví dụ retry) trước khi bắt đầu.</li><li><strong>Lập kế hoạch chi tiết:</strong> Bạn có thể xem kế hoạch với đường dẫn và bước kiểm tra trước khi agent chạm vào codebase.</li><li><strong>Thực hiện theo từng bước:</strong> Chia việc giúp giảm khả năng mất ngữ cảnh hay đưa regression vào.</li><li><strong>Bằng chứng thay vì khẳng định:</strong> TDD và review yêu cầu test pass hoặc phát hiện cụ thể, không phải một tóm tắt tự tin.</li><li><strong>Dễ rà soát:</strong> Diff nhỏ dễ review hơn một thay đổi lớn chưa được soi.</li></ul>
 
 <h2>Khi nào nên dùng và khi nào không</h2>
 
-<p>Bạn nên cân nhắc sử dụng Superpowers khi đối mặt với các tình huống sau:</p>
+<p>Superpowers không phải "nút thần" cho mọi tác vụ; nó thêm chi phí chỉ hợp lý trong một số tình huống.</p>
 
-<ul><li><strong>Nên dùng:</strong> Khi bạn cần xây dựng một tính năng mới có nhiều logic nghiệp vụ phức tạp, khi bạn đang làm việc trên một codebase lớn chưa quen thuộc, hoặc khi công việc đòi hỏi độ chính xác cao về dữ liệu (như tính toán tài chính, báo cáo).</li><li><strong>Không nên dùng:</strong> Khi bạn chỉ cần sửa một lỗi typo, thay đổi màu sắc của một nút bấm, hoặc cập nhật một dòng cấu hình đơn giản. Trong những trường hợp này, việc yêu cầu agent lập kế hoạch và viết spec sẽ làm chậm tốc độ xử lý không cần thiết.</li></ul>
+<p><strong>Nên dùng khi:</strong></p>
 
-<p>Một hạn chế cần lưu ý là quy trình này sẽ làm kéo dài thời gian phản hồi của agent ở bước đầu. Bạn sẽ phải mất thêm vài phút để đọc và phê duyệt kế hoạch của nó trước khi thấy được dòng code đầu tiên.</p>
+<ul><li>Bạn xây một tính năng nhiều bước có logic nghiệp vụ.</li><li>Bạn làm việc trên codebase chưa quen, agent cần explore dependency trước.</li><li>Công việc quan trọng và cần rà soát chặt trước khi merge.</li></ul>
+
+<p><strong>Không nên dùng khi:</strong></p>
+
+<ul><li>Bạn chỉ cần sửa một dòng cấu hình.</li><li>Bạn sửa typo hoặc một vấn đề CSS nhỏ.</li><li>Bạn có một cách sửa khẩn cấp đã chắc chắn và không cần lập kế hoạch.</li></ul>
+
+<p>Một hạn chế: quy trình này có thể làm chậm bước đầu vì bạn phải đọc và duyệt kế hoạch.</p>
 
 <h2>Cách thử nghiệm an toàn</h2>
 
-<p>Để kiểm tra xem quy trình này có hiệu quả với dự án của bạn hay không, hãy thử nghiệm với một yêu cầu có tính mơ hồ trung bình.</p>
+<p>Để thử mà không làm phức tạp sprint hiện tại, chọn một yêu cầu có ít nhất một quyết định mơ hồ.</p>
 
-<p><strong>Ví dụ:</strong> Bạn muốn thêm retry logic cho client API ở trên.</p>
+<p><strong>Ví dụ:</strong> "Thêm retry logic cho client API."</p>
 
-<ol><li><strong>Yêu cầu:</strong> Gửi yêu cầu cho agent kèm theo một câu tiêu chí rõ ràng: "Chỉ retry request idempotent hoặc có idempotency key, với timeout mạng và 5xx, tối đa 3 lần theo backoff exponenc; không retry lỗi 4xx."</li><li><strong>Kiểm tra kế hoạch:</strong> Đừng bắt agent viết code ngay. Hãy yêu cầu: "Hãy lập kế hoạch và viết spec cho yêu cầu này trước."</li><li><strong>Tiêu chí chấp nhận:</strong> Xem xét bản kế hoạch của agent. Nó có đề cập đến phân loại lỗi, số lần thử, backoff và idempotency không? Nó có dự định tạo mock server để kiểm thử không?</li><li><strong>Thực hiện và rà soát:</strong> Sau khi bạn đồng ý với kế hoạch, hãy để agent thực hiện. Kiểm tra xem nó có chạy các test case mà nó đã tự đề xuất hay không.</li></ol>
+<p><strong>Bước thử:</strong></p>
 
-<p>Nếu agent có thể tự nhận diện được sự mơ hồ và đề xuất một kế hoạch chi tiết bao gồm cả việc kiểm thử hành vi retry, thì quy trình này đang hoạt động hiệu quả.</p>
+<ol><li><strong>Xác định mơ hồ:</strong> Chọn lỗi nào retry được (timeout/5xx so với 4xx), số lần tối đa, đường backoff, và thao tác có idempotent hay không.</li><li><strong>Viết câu tiêu chí:</strong> Trong prompt, thêm: "Chỉ retry request idempotent hoặc có idempotency key, với timeout mạng và 5xx, tối đa 3 lần theo backoff exponenc; không retry lỗi 4xx."</li><li><strong>Yêu cầu kế hoạch:</strong> Hãy agent dùng quy trình Superpowers để lập kế hoạch và chiến lược test.</li><li><strong>Kiểm tra test:</strong> Dùng mock server trả 502 hai lần rồi 200, xác nhận 3 lần; trả 404 và xác nhận không retry; thử POST không idempotency key và kiểm tra hành vi có rõ ràng.</li><li><strong>Rà diff:</strong> Kiểm tra retry có giới hạn, phân loại lỗi và không che rủi ro ghi trùng.</li></ol>
+
+<p>Nếu agent nêu được các quyết định đó và viết test pass với mock server, quy trình đang hoạt động.</p>
 
 <h2>Kết luận</h2>
 
-<p>Thay vì hy vọng agent sẽ tự hiểu ý bạn, hãy sử dụng các công cụ giúp agent buộc phải hiểu ý bạn trước khi bắt tay vào làm. Một câu hỏi rõ ràng ở bước lập kế hoạch có thể tiết kiệm hàng giờ sửa lỗi ở bước triển khai.</p>
+<p>Đừng để agent đoán ý bạn. Dùng một quy trình có cấu trúc để biến yêu cầu mơ hồ thành đặc tả cụ thể trước dòng code đầu tiên.</p>
 
 <p>Bạn có thể bắt đầu tìm hiểu và tích hợp các kỹ năng này tại <a href="https://github.com/obra/superpowers">GitHub của Superpowers</a>.</p>
 

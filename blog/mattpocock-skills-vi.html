@@ -118,35 +118,67 @@
               <p class="article-summary">“Hủy” có thể là bỏ chỉnh sửa hoặc hủy hóa đơn. Một mục giải nghĩa ngắn và skill grill-with-docs giúp agent không đoán sai luồng công việc.</p>
             </header>
 
-            <div class="article-body"><p>Bạn đang xử lý một ticket yêu cầu "sửa luồng hủy" cho hệ thống quản lý hóa đơn. Khi gửi yêu cầu này cho một AI Agent, nó có thể hiểu nhầm nút "Hủy" trên màn hình chỉnh sửa (chỉ đơn giản là thoát ra và bỏ các thay đổi tạm thời) với nút "Hủy" trong danh sách hóa đơn đã phát hành (một nghiệp vụ thay đổi trạng thái chứng từ trên cơ sở dữ liệu). Kết quả là Agent thực hiện sai logic nghiệp vụ, buộc bạn phải mất thời gian giải thích lại từ đầu.</p>
+            <div class="article-body"><p>Bạn đang xử lý một ticket yêu cầu "sửa luồng hủy" cho hệ thống quản lý hóa đơn. Khi gửi yêu cầu này cho một AI agent, nó có thể hiểu nhầm nút "Hủy" trên màn hình chỉnh sửa (chỉ thoát ra và bỏ thay đổi tạm thời) với nút "Hủy" trong danh sách hóa đơn đã phát hành (một nghiệp vụ thay đổi trạng thái chứng từ trên cơ sở dữ liệu). Kết quả là agent thực hiện sai logic nghiệp vụ, buộc bạn phải giải thích lại từ đầu.</p>
 
-<p>Đây là vấn đề về sự mơ hồ của ngôn ngữ trong ngữ cảnh kỹ thuật. Khi các từ ngữ thông dụng được dùng cho nhiều mục đích khác nhau, AI dễ dàng bị "lạc lối" nếu không có hướng dẫn cụ thể.</p>
+<p>Đây là vấn đề mơ hồ ngôn ngữ trong ngữ cảnh kỹ thuật. Khi một từ được dùng cho nhiều mục đích khác nhau, agent dễ bị "lạc lối" nếu không có hướng dẫn cụ thể.</p>
 
-<p>Bộ kỹ năng (skills) của Matt Pocock là một tập hợp các hướng dẫn nhỏ, được thiết kế để tích hợp trực tiếp vào quy trình làm việc kỹ thuật thực tế, khoảng 345 nghìn sao tính đến 12/12/2026. Thay vì là một hệ thống quy tắc cứng nhắc, bộ kỹ năng này giống như một hộp công cụ: bạn lấy ra những gì cần thiết, điều chỉnh cho phù hợp với dự án của mình và nạp cho Agent xử lý nhiệm vụ.</p>
+<h2>Bộ kỹ năng của Matt Pocock là gì?</h2>
 
-<p>Việc sử dụng bộ kỹ năng này quan trọng vì nó giúp bạn giải quyết điểm nghẽn khi Agent bắt đầu "đoán" ý định của bạn. Thay vì để Agent tự suy luận dựa trên các từ ngữ mơ hồ, bạn cung cấp cho nó một khung tham chiếu để nó có thể đặt câu hỏi ngược lại hoặc tự tìm kiếm trong tài liệu dự án.</p>
+<p>Đây là bộ hướng dẫn nhỏ, có thể ghép cho công việc kỹ thuật thật, giấy phép MIT, khoảng 345 nghìn sao tính đến 12/12/2026. Bộ này không phải một khung quy tắc cứng nhắc mà là hộp công cụ: mỗi skill là một quy trình có bước, kiểm tra và bằng chứng. README phân biệt skill do người dùng gọi (ví dụ <code>/grill-me</code>) và skill agent có thể tự tìm khi nhiệm vụ phù hợp. Một skill do người dùng gọi có thể gọi skill do model gọi, nhưng không gọi skill do người dùng khác.</p>
 
-<p>Bộ kỹ năng này giúp ích cho bạn trong các trường hợp cụ thể:</p>
+<p>Bạn nên cài một đường dẫn cho mỗi agent. README khuyến nghị chạy <code>/setup-matt-pocock-skills</code> một lần trong mỗi repo để cấu hình issue tracker, nhãn triage và vị trí tài liệu. Cài hai bản của cùng bộ skill có thể khiến mỗi skill xuất hiện hai lần.</p>
 
-<ul><li><strong>Làm rõ yêu cầu mơ hồ:</strong> Khi một ticket không đủ thông tin để Agent bắt đầu code mà không gây ra lỗi logic.</li><li><strong>Review và Refactor:</strong> Giúp Agent hiểu được các quy ước chung của dự án khi bạn yêu cầu nó chỉnh sửa lại một đoạn code cũ.</li><li><strong>Thống nhất quy ước:</strong> Đảm bảo Agent luôn tuân thủ các tiêu chuẩn đặt tên hoặc cấu trúc thư mục mà nhóm đã thống nhất.</li><li><strong>Xử lý các nhiệm vụ phức tạp:</strong> Khi một tác vụ đòi hỏi Agent phải đối chiếu với nhiều tài liệu kỹ thuật khác nhau thay vì chỉ dựa vào câu lệnh (prompt) đơn lẻ.</li></ul>
+<h2>Bốn lý do thường gặp</h2>
 
-<p>Tuy nhiên, bạn nên cân nhắc khi nào không nên lạm dụng bộ kỹ năng này. Nó sẽ gây thất vọng nếu bạn kỳ vọng nó giải quyết được các quy tắc sản phẩm quá phức tạp, các mô hình dữ liệu cực kỳ đặc thù hoặc các quy định tuân thủ (compliance) nghiêm ngặt mà không có tài liệu hướng dẫn đi kèm. Nó cũng không hiệu quả với những thay đổi cực nhỏ hoặc khi nhóm của bạn đã có quy ước nội bộ quá mạnh và không cần đến sự can thiệp của Agent để hiểu các quy tắc đó. Đừng coi việc nạp skill là bước cuối cùng để "xong việc"; nó là công cụ để làm rõ quá trình.</p>
+<p>README mô tả bốn mode thất bại.</p>
 
-<p><strong>Khi nào nên dùng:</strong> Sử dụng khi bạn đang code hàng ngày, thực hiện review/refactor, cần thiết lập quy ước chung hoặc đối mặt với những ticket có mô tả lỏng lẻo.</p>
+<h3>1. Agent không làm đúng điều bạn muốn</h3>
 
-<p><strong>Khi nào không nên dùng:</strong> Tránh dùng khi đối mặt với các thay đổi rất nhỏ, các quy tắc sản phẩm đặc thù, hoặc khi bạn coi kết quả của Agent là đích đến cuối cùng mà không muốn kiểm tra lại logic nghiệp vụ.</p>
+<p>Đây là lỗi lệch phổ biến nhất: bạn tưởng agent hiểu, rồi thấy nó làm ra một thứ khác. Cách sửa là một buổi làm rõ yêu cầu. <code>/grill-me</code> dùng cho việc không phải code; <code>/grill-with-docs</code> thêm tài liệu dự án, mô hình domain và cập nhật <code>GLOSSARY.md</code>/ADR để làm rõ thuật ngữ. README gọi đây là hai skill phổ biến và khuyên dùng khi muốn thay đổi gì đó.</p>
 
-<p>Để bắt đầu, bạn không cần phải áp dụng toàn bộ bộ kỹ năng cùng một lúc. Hãy thử nghiệm với một nhiệm vụ nhỏ để kiểm tra hiệu quả.</p>
+<h3>2. Agent viết quá dài</h3>
 
-<p><strong>Cách thử nghiệm an toàn:</strong></p>
+<p>Agent thường hấp thụ thuật ngữ dần và dùng hai mươi từ khi một từ đủ. Cách sửa là một ngôn ngữ chung. <code>/grill-with-docs</code> giúp xây ngôn ngữ đó và ghi các quyết định khó giải thích vào ADR. README có ví dụ: mô tả dài về một bài học trở thành "thật" được rút gọn thành "materialization cascade". Ngôn ngữ chung cũng giúp đặt tên biến, hàm, file nhất quán, dễ điều hướng codebase hơn và có thể giảm token agent dùng để suy nghĩ.</p>
 
-<ol><li><strong>Chọn một ticket có sẵn:</strong> Chọn một ticket thực tế đang có sự mơ hồ về ngôn ngữ (ví dụ: lỗi "Hủy" mà tôi đã nêu ở trên).</li><li><strong>Sử dụng skill <code>grill-with-docs</code>:</strong> Nạp tài liệu dự án và yêu cầu Agent thực hiện việc làm rõ yêu cầu dựa trên tài liệu đó.</li><li><strong>Tiêu chí chấp nhận:</strong> Sau khi Agent phản hồi, bạn kiểm tra xem nó có đặt được những câu hỏi đúng trọng tâm về sự khác biệt giữa các thao tác hay không.</li><li><strong>Kiểm tra kết quả:</strong> Cuối buổi làm việc, hãy xem bạn có thể mô tả lại hai thao tác khác nhau bằng tên gọi riêng biệt (ví dụ: "Bỏ chỉnh sửa" và "Hủy hóa đơn") dựa trên phản hồi của Agent hay không. Nếu bạn có thể viết lại một mục giải nghĩa ngắn gọn để người viết ticket sau không bị nhầm lẫn, thì việc thử nghiệm thành công.</li></ol>
+<h3>3. Code không chạy</h3>
 
-<p>Một lưu ý nhỏ: README của bộ kỹ năng khuyến khích bạn điều chỉnh nội dung cho phù hợp với dự án của mình. Tuy nhiên, hãy cẩn thận vì việc cài đặt hoặc nạp hai phiên bản skill khác nhau có thể gây ra xung đột hành vi cho Agent.</p>
+<p>Khi bạn và agent đã thống nhất mục tiêu, code vẫn có thể bị lỗi. Cách sửa là vòng phản hồi: kiểu tĩnh, truy cập trình duyệt và test tự động. README chỉ tới <code>/tdd</code> cho red-green-refactor và <code>/diagnosing-bugs</code> cho một vòng debug có các bước, giãn pha. Không có phản hồi về cách code chạy thật, agent sẽ làm việc theo suy đoán.</p>
 
-<p><strong>Bài học thực tế:</strong> Đừng để Agent đoán ý bạn; hãy cung cấp cho nó công cụ để nó tự hỏi lại bạn.</p>
+<h3>4. Xây ra một bụi bụi</h3>
 
-<p><strong>Bước tiếp theo:</strong> Truy cập vào <a href="https://github.com/mattpocock/skills">GitHub của Matt Pocock</a> để tìm kiếm skill <code>grill-with-docs</code> và thử nghiệm với ticket tiếp theo của bạn.</p>
+<p>Agent có thể tăng tốc coding nhưng cũng tăng entropy. Cách sửa là quan tâm thiết kế. <code>/to-spec</code> hỏi bạn về các module đang chạm trước khi tạo spec; <code>/improve-codebase-architecture</code> quét codebase để tìm cơ hội làm sâu hơn và đưa ra ứng viên. README mô tả công cụ thiết kế/cấu trúc là một cuộc khảo sát, không phải cứu hộ: trên codebase thật đã cũ, nó có thể tìm ra ứng viên thật nhưng sẽ không gỡ rối hộ bạn. Nên chạy mỗi vài ngày.</p>
+
+<h2>Ví dụ "Hủy" vì sao quan trọng</h2>
+
+<p>Ví dụ hủy là mode thất bại #1 thu nhỏ. "Hủy" không phải một hành động; đó là một hợp đồng với hành vi khác nhau trên từng màn hình. Nếu nhóm đã có tên, ghi vào chỗ người viết ticket sau tìm thấy. Nếu chưa, dùng <code>/grill-with-docs</code> để làm rõ khác biệt và cập nhật glossary/ADR.</p>
+
+<h2>Nó giúp gì</h2>
+
+<ul><li><strong>Thuộc tính trước khi code:</strong> Agent hỏi thay vì giả định, dự án ghi lại câu trả lời.</li><li><strong>Ngôn ngữ chung:</strong> Thuật ngữ, tên và quyết định nhất quán qua ticket và session.</li><li><strong>Phản hồi nhanh hơn:</strong> TDD và debug vòng đưa tín hiệu thật thay vì suy đoán.</li><li><strong>Nhận thức thiết kế:</strong> Spec và công cụ thiết kế giữ việc làm khỏi biến thành bụi bụi không cấu trúc.</li><li><strong>Kỷ luật tái sử dụng:</strong> Skill nhỏ vừa đủ để điều chỉnh, không phải tôn giáo phải theo nguyên văn.</li></ul>
+
+<h2>Khi nào nên / không nên dùng</h2>
+
+<p><strong>Nên dùng khi:</strong></p>
+
+<ul><li>Xử lý ticket mới có logic nghiệp vụ phức tạp hoặc thuật ngữ chưa rõ.</li><li>Refactor mà ý định ban đầu của code chưa rõ.</li><li>Làm trên codebase lớn, tri thức nội bộ cần được mã hóa cho AI.</li><li>Bạn muốn một cách lặp lại để alinh, tài liệu và kiểm chứng thay đổi.</li></ul>
+
+<p><strong>Không nên dùng khi:</strong></p>
+
+<ul><li>Thay đổi rất nhỏ: đổi màu nút hoặc sửa typo không cần buổi làm rõ.</li><li>Logic chỉ dựa trên schema cơ sở dữ liệu hoặc quy định tuân thủ mà không có trong tài liệu; skill không thể tự tạo ngữ cảnh đó.</li><li>Bạn kỳ vọng "xong" ngay từ lần đầu. Các skill này làm rõ yêu cầu, không thay thế review và test.</li></ul>
+
+<h2>Cách thử</h2>
+
+<p>Chọn một ticket thật đã từng gây nhầm lẫn—ví dụ ticket mà "Hủy" hoặc "Cập nhật" được hiểu sai.</p>
+
+<ol><li><strong>Nạp skill:</strong> Tích hợp <code>/grill-with-docs</code> vào quy trình. Nếu đang cài bộ, chạy <code>/setup-matt-pocock-skills</code> một lần cho mỗi repo trước.</li><li><strong>Đưa ticket:</strong> Cung cấp mô tả ticket và chỉ cho agent thư mục tài liệu dự án.</li><li><strong>Nhận xét output:</strong> Xem agent có nhận ra khác biệt giữa hai thao tác hủy và đặt đúng câu hỏi không.</li><li><strong>Tiêu chí chấp nhận:</strong> Thành công nếu cuối buổi agent mô tả được hai thao tác bằng tên khác nhau (ví dụ "Bỏ chỉnh sửa" và "Hủy hóa đơn") và đề xuất kế hoạch tính cả hai.</li><li><strong>Ghi glossary:</strong> Chuyển câu trả lời thành một mục glossary hoặc ADR ngắn để người sau, người hoặc AI, không phải hỏi lại.</li></ol>
+
+<p>Sau đó, hãy cập nhật glossary thường xuyên. Ngôn ngữ chung chỉ có giá trị khi được cập nhật, không phải khi chỉ viết một lần.</p>
+
+<h2>Bài học thực tế</h2>
+
+<p>Mục tiêu là chuyển từ đoán sang kiểm chứng. Bằng cách buộc agent thừa nhận quy tắc cụ thể của dự án, bạn giảm rủi ro lỗi logic khó bắt trong code review.</p>
+
+<p>Hãy thử <code>/grill-with-docs</code> trên ticket mơ hồ tiếp theo. Toàn bộ bộ nằm ở <a href="https://github.com/mattpocock/skills">GitHub của Matt Pocock</a>.</p>
 
 <div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">github.com/mattpocock/skills</a> — giấy phép MIT, khoảng 345 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, tương thích và chi tiết giấy phép mới nhất.</div></div>
 
