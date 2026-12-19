@@ -1,19 +1,13 @@
 /**
  * tools.js — trang chủ: lưới công cụ + danh mục bên phải.
- * Dữ liệu: NotDoreDB.getCatalog() — Supabase.
- * Giới hạn hiển thị: 4 tile mặc định, xem tất cả hoặc tìm kiếm để mở rộng; MAX_TILES giới hạn 20 block (4x5).
- * Danh mục bên phải: nhóm công cụ nội bộ + nhóm link ngoài (trỏ về thư viện).
+ * Dữ liệu: local arrays (không Supabase) — mỗi tool là một link HTML.
  */
 (function () {
   'use strict';
 
-  const DB = window.NotDoreDB;
-  const { escapeHtml: esc, matches } = DB.util;
-
   const $ = (id) => document.getElementById(id);
 
   const MAX_TILES = 20;
-
 
   const state = {
     all: [],
@@ -30,27 +24,27 @@
   };
 
   const chipHtml = (chip) => `
-    <a class="nd-chip" href="${esc(chip.href)}">
-      ${esc(chip.name)}<span class="nd-chip-count">${esc(String(chip.count))}</span>
+    <a class="nd-chip" href="${chip.href}">
+      ${chip.name}<span class="nd-chip-count">${chip.count}</span>
     </a>`;
 
   const cardHtml = (item) => {
     const ext = item.external;
     const tags = (item.tags || []).slice(0, 2);
     const meta = ext
-      ? `<span class="nd-tool-domain">${esc(hostOf(item.url))}</span>`
-      : tags.map((t) => `<span class="nd-tool-tag">${esc(t)}</span>`).join(' ');
+      ? `<span class="nd-tool-domain">${hostOf(item.url)}</span>`
+      : tags.map((t) => `<span class="nd-tool-tag">${t}</span>`).join(' ');
 
     return `
       <a class="nd-tool-card ${ext ? 'nd-tool-card--ext' : 'nd-tool-card--int'}"
-         href="${esc(item.url)}"
+         href="${item.url}"
          ${ext ? 'target="_blank" rel="noopener noreferrer"' : ''}>
         <span class="nd-tool-top">
-          <span class="nd-tool-icon"><i class="fas ${esc(item.icon)}" aria-hidden="true"></i></span>
+          <span class="nd-tool-icon"><i class="fas ${item.icon}" aria-hidden="true"></i></span>
           <span class="nd-tool-badge ${ext ? 'nd-tool-badge--ext' : ''}">${ext ? 'Bên ngoài' : 'Nội bộ'}</span>
         </span>
-        <h2 class="nd-tool-name">${esc(item.name)}</h2>
-        <p class="nd-tool-desc">${esc(item.description || '')}</p>
+        <h2 class="nd-tool-name">${item.name}</h2>
+        <p class="nd-tool-desc">${item.description || ''}</p>
         <span class="nd-tool-foot">
           <span class="nd-tool-meta">${meta}</span>
           <span class="nd-tool-go" aria-hidden="true">
@@ -68,10 +62,10 @@
 
     const q = state.q.trim();
     const filtered = q
-      ? state.all.filter((x) => matches(
-          [x.name, x.description, ...(x.tags || []), x.group || ''].join(' '),
-          q,
-        ))
+      ? state.all.filter((x) => {
+          const haystack = [x.name, x.description, ...(x.tags || []), x.group || ''].join(' ');
+          return haystack.toLowerCase().includes(q.toLowerCase());
+        })
       : state.all;
 
     const showAll = Boolean(q) || !state.collapsed;
@@ -88,7 +82,7 @@
       const internal = state.all.filter((x) => !x.external).length;
       const external = state.all.filter((x) => x.external).length;
       sub.textContent = q
-        ? `${filtered.length} kết quả cho “${q}”`
+        ? `${filtered.length} kết quả cho "${q}"`
         : `${state.all.length} công cụ · ${internal} nội bộ · ${external} bên ngoài`;
     }
 
@@ -115,7 +109,6 @@
     const tools = catalog.tools || [];
     const categories = catalog.categories || [];
     const external = catalog.external || [];
-    const toolUrl = (t) => t.id === 'dia-gioi-hanh-chinh' ? 'tools/admin-divisions.html' : t.url;
 
     const setCount = (id, text) => {
       const el = $(id);
@@ -137,7 +130,7 @@
           return {
             name: c.name,
             count: list.length,
-            href: list[0] ? toolUrl(list[0]) : '#cong-cu',
+            href: list[0] ? list[0].url : '#cong-cu',
           };
         })
         .filter((c) => c.count > 0);
@@ -174,7 +167,6 @@
     }
   };
 
-
   const bind = () => {
     const toggle = $('tools-toggle');
     if (toggle) {
@@ -197,86 +189,142 @@
     });
   };
 
-  const init = async () => {
+  // ════════════════════════════════════════════════════════════
+  //  LOCAL DATA — nguồn sự thật cho grid công cụ + sidebar
+  // ════════════════════════════════════════════════════════════
+  const categories = [
+    { id: 'file', name: 'Xử lý file' },
+    { id: 'excel', name: 'Bảng tính' },
+    { id: 'bhxh', name: 'Bảo hiểm xã hội' },
+    { id: 'invoice', name: 'Hóa đơn' },
+    { id: 'qr', name: 'Mã hóa' },
+  ];
 
+  const tools = [
+    // ── Địa dư ──
+    {
+      name: 'Địa dư hành chính',
+      description: 'Tra cứu thông tin hành chính Việt Nam — tỉnh, huyện, xã; xem cơ quan BHXH, thuế, hải quan',
+      icon: 'fa-landmark',
+      categoryId: 'invoice',
+      url: 'tools/admin-divisions.html',
+      tags: ['địa dư', 'hành chính', 'tỉnh', 'huyện', 'xã'],
+      external: false,
+    },
+    // ── BHXH ──
+    {
+      name: 'Đọc XML BHXH',
+      description: 'Đọc và trình bày file XML BHXH D02-TS, TK1-TS trực tiếp trên trình duyệt — xem thông tin dễ đọc, tìm kiếm, in hoặc lưu PDF',
+      icon: 'fa-file-code',
+      categoryId: 'bhxh',
+      url: 'tools/read-bhxh-xml.html',
+      tags: ['bhxh', 'xml', 'đọc file', 'tờ khai'],
+      external: false,
+    },
+    {
+      name: 'Tính phân bổ tiền bảo hiểm',
+      description: 'Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)',
+      icon: 'fa-calculator',
+      categoryId: 'bhxh',
+      url: 'tools/calculate-bhxh-allocation.html',
+      tags: ['bhxh', 'bhyt', 'bhtn', 'bảo hiểm', 'phân bổ'],
+      external: false,
+    },
+    // ── Excel ──
+    {
+      name: 'Công thức Excel',
+      description: 'Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa',
+      icon: 'fa-file-excel',
+      categoryId: 'excel',
+      url: 'tools/excel-formulas.html',
+      tags: ['excel', 'công thức', 'hàm'],
+      external: false,
+    },
+    // ── File ──
+    {
+      name: 'Sửa tên file hàng loạt',
+      description: 'Đổi tên nhiều file cùng lúc — theo mẫu hoặc sửa từng file, tải về ZIP',
+      icon: 'fa-file-signature',
+      categoryId: 'file',
+      url: 'tools/rename-files.html',
+      tags: ['rename', 'file', 'hàng loạt'],
+      external: false,
+    },
+    {
+      name: 'Di chuyển file hàng loạt',
+      description: 'Load folder, chọn file cần di chuyển, di chuyển hàng loạt cùng lúc',
+      icon: 'fa-folder-tree',
+      categoryId: 'file',
+      url: 'tools/move-files.html',
+      tags: ['move', 'file', 'folder', 'hàng loạt'],
+      external: false,
+    },
+    {
+      name: 'Sinh mật khẩu PDF',
+      description: 'Tạo mật khẩu ngẫu nhiên cho file PDF — chọn độ dài, copy hoặc xuất file txt',
+      icon: 'fa-key',
+      categoryId: 'file',
+      url: 'tools/pdf-password.html',
+      tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'],
+      external: false,
+    },
+    // ── Hóa đơn ──
+    {
+      name: 'Tra cứu hóa đơn',
+      description: 'Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại',
+      icon: 'fa-file-invoice',
+      categoryId: 'invoice',
+      url: 'tools/invoice-lookup.html',
+      tags: ['hóa đơn', 'invoice', 'link', 'tra cứu'],
+      external: false,
+    },
+    {
+      name: 'Tổng hợp hóa đơn XML',
+      description: 'Đọc nhiều file XML hóa đơn điện tử cùng lúc — trích xuất dữ liệu, xem trước và xuất Excel ngay trên trình duyệt',
+      icon: 'fa-file-invoice',
+      categoryId: 'invoice',
+      url: 'tools/hoa-don-xml.html',
+      tags: ['hóa đơn', 'xml', 'excel', 'xml hóa đơn'],
+      external: false,
+    },
+    // ── Mã hóa ──
+    {
+      name: 'Đọc mã QR & Barcode',
+      description: 'Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung text, copy hoặc xuất TXT',
+      icon: 'fa-qrcode',
+      categoryId: 'qr',
+      url: 'tools/qr-barcode.html',
+      tags: ['qr', 'barcode', 'quét mã', 'camera'],
+      external: false,
+    },
+  ];
 
-    try {
-      const catalog = await DB.getCatalog();
+  const externalLinks = [
+    {
+      name: 'Tổng cục Thuế',
+      description: 'Tra cứu hóa đơn điện tử trên cổng TTCT',
+      url: 'https://tra.kiennang.gov.vn',
+      group: 'Cơ quan',
+      icon: 'fa-landmark',
+      external: true,
+    },
+    {
+      name: 'Cổng thông tin BHXH Việt Nam',
+      description: 'Tra cứu thông tin BHXH, BHYT, BHTN',
+      url: 'https://www.baohiemxahoc.gov.vn',
+      group: 'Cơ quan',
+      icon: 'fa-building',
+      external: true,
+    },
+  ];
 
-      const internal = (catalog.tools || []).map((t) => ({
-        name: t.name,
-        description: t.description,
-        icon: t.icon || 'fa-toolbox',
-        // DB có thể còn URL cũ; ưu tiên đường dẫn mới.
-        url: t.id === 'dia-gioi-hanh-chinh' ? 'tools/admin-divisions.html' : t.url,
-        categoryId: t.categoryId || null,
-        tags: t.tags || [],
-        external: false,
-      }));
+  const sidebarCatalog = { tools, categories, external: externalLinks };
 
-      // Thêm công cụ nội bộ mới (chưa có trong Supabase)
-      const localTools = [
-        { name: 'Đọc XML BHXH', description: 'Đọc và trình bày file XML BHXH D02-TS, TK1-TS trực tiếp trên trình duyệt — xem thông tin dễ đọc, tìm kiếm, in hoặc lưu PDF', icon: 'fa-file-code', categoryId: 'bhxh', url: 'tools/read-bhxh-xml.html', tags: ['bhxh', 'xml', 'đọc file', 'tờ khai'], external: false },
-        { name: 'Công thức Excel', description: 'Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa', icon: 'fa-file-excel', categoryId: 'excel', url: 'tools/excel-formulas.html', tags: ['excel', 'công thức', 'hàm'], external: false },
-        { name: 'Sửa tên file hàng loạt', description: 'Đổi tên nhiều file cùng lúc — theo mẫu hoặc sửa từng file, tải về ZIP', icon: 'fa-file-signature', categoryId: 'file', url: 'tools/rename-files.html', tags: ['rename', 'file', 'hàng loạt'], external: false },
-        { name: 'Di chuyển file hàng loạt', description: 'Load folder, chọn file cần di chuyển, di chuyển hàng loạt cùng lúc', icon: 'fa-folder-tree', categoryId: 'file', url: 'tools/move-files.html', tags: ['move', 'file', 'folder', 'hàng loạt'], external: false },
-        { name: 'Sinh mật khẩu PDF', description: 'Tạo mật khẩu ngẫu nhiên cho file PDF — chọn độ dài, copy hoặc xuất file txt', icon: 'fa-key', categoryId: 'file', url: 'tools/pdf-password.html', tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'], external: false },
-        { name: 'Tra cứu hóa đơn', description: 'Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại', icon: 'fa-file-invoice', categoryId: 'invoice', url: 'tools/invoice-lookup.html', tags: ['hóa đơn', 'invoice', 'link', 'tra cứu'], external: false },
-        { name: 'Tính phân bổ tiền bảo hiểm', description: 'Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)', icon: 'fa-calculator', categoryId: 'bhxh', url: 'tools/calculate-bhxh-allocation.html', tags: ['bhxh', 'bhyt', 'bhtn', 'bảo hiểm', 'phân bổ'], external: false },
-        { name: 'Đọc mã QR & Barcode', description: 'Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung text, copy hoặc xuất TXT', icon: 'fa-qrcode', categoryId: 'qr', url: 'tools/qr-barcode.html', tags: ['qr', 'barcode', 'quét mã', 'camera'], external: false },
-        { name: 'Tổng hợp hóa đơn XML', description: 'Đọc nhiều file XML hóa đơn điện tử cùng lúc — trích xuất dữ liệu, xem trước và xuất Excel ngay trên trình duyệt', icon: 'fa-file-invoice', categoryId: 'invoice', url: 'tools/hoa-don-xml.html', tags: ['hóa đơn', 'xml', 'excel', 'xml hóa đơn'], external: false },
-      ];
-
-      const external = (catalog.external || []).map((e) => ({
-        name: e.name,
-        description: e.note || '',
-        icon: e.icon || 'fa-arrow-up-right-from-square',
-        url: e.url,
-        tags: [],
-        group: e.group,
-        external: true,
-      }));
-
-      const localCategories = [
-        { id: 'file', name: 'Xử lý file' },
-        { id: 'excel', name: 'Bảng tính' },
-        { id: 'bhxh', name: 'Bảo hiểm xã hội' },
-        { id: 'invoice', name: 'Hóa đơn' },
-        { id: 'qr', name: 'Mã hóa' },
-      ];
-      const categoryMap = new Map((catalog.categories || []).map((c) => [c.id, c]));
-      localCategories.forEach((c) => {
-        if (!categoryMap.has(c.id)) categoryMap.set(c.id, c);
-      });
-
-      const internalAll = [...internal, ...localTools];
-      const sidebarCatalog = {
-        tools: internalAll,
-        categories: [...categoryMap.values()],
-        external,
-      };
-
-      state.all = [...internalAll, ...external];
-      render();
-      renderSidebar(sidebarCatalog);
-      bind();
-    } catch (err) {
-      console.error(err);
-      const grid = $('tools-grid');
-      if (grid) {
-        grid.innerHTML = `<p class="nd-empty">
-          <i class="fas fa-triangle-exclamation me-2" aria-hidden="true"></i>
-          Không tải được danh sách công cụ. Vui lòng thử lại sau.
-        </p>`;
-      }
-      const sub = $('tools-sub');
-      if (sub) sub.textContent = 'Lỗi dữ liệu';
-
-      const intHost = $('side-internal');
-      if (intHost) intHost.innerHTML = '<span class="nd-chip nd-chip--muted">Không tải được</span>';
-      const extHost = $('side-external');
-      if (extHost) extHost.innerHTML = '<span class="nd-chip nd-chip--muted">Không tải được</span>';
-    }
+  const init = () => {
+    state.all = [...tools, ...externalLinks];
+    render();
+    renderSidebar(sidebarCatalog);
+    bind();
   };
 
   document.addEventListener('DOMContentLoaded', init);
