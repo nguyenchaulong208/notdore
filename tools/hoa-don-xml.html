@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="../favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng hợp hóa đơn XML — NotDore</title>
+  <link rel="canonical" href="https://www.notdore.io.vn/tools/hoa-don-xml">
+  <meta name="description" content="Đọc nhiều file XML hóa đơn điện tử Việt Nam cùng lúc — trích xuất dữ liệu, xem trước và xuất ra file Excel ngay trên trình duyệt. Không tải dữ liệu lên máy chủ.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotDore">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Tổng hợp hóa đơn XML — NotDore">
+  <meta property="og:description" content="Đọc nhiều file XML hóa đơn điện tử Việt Nam cùng lúc — trích xuất dữ liệu, xem trước và xuất ra file Excel ngay trên trình duyệt.">
+  <meta property="og:url" content="https://www.notdore.io.vn/tools/hoa-don-xml">
+  <meta property="og:image" content="https://www.notdore.io.vn/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tổng hợp hóa đơn XML — NotDore">
+  <meta name="twitter:description" content="Đọc nhiều file XML hóa đơn điện tử Việt Nam cùng lúc — trích xuất dữ liệu, xem trước và xuất ra file Excel.">
+  <meta name="twitter:image" content="https://www.notdore.io.vn/assets/images/og-image.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../assets/css/notdore.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+  <meta name="google-adsense-account" content="ca-pub-9767208027997083">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9767208027997083" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="anime-container">
+    <header class="anime-header">
+      <a class="anime-brand" href="../index.html">
+        <div class="anime-brand-text">
+          <span class="brand-fragment">Not</span>
+          <span class="brand-fragment brand-fragment--main">Dore</span>
+        </div>
+      </a>
+      <nav class="anime-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="anime-nav-link" aria-current="page">Công cụ</a>
+        <a href="../library.html" class="anime-nav-link">Thư viện</a>
+        <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+      </nav>
+    </header>
+
+    <main class="site-section">
+      <div class="container nd-container nd-container--mid">
+        <h1 class="site-section-heading">Tổng hợp hóa đơn XML</h1>
+        <p class="site-section-sub">Tải lên file XML hóa đơn điện tử — công cụ trích xuất dữ liệu, xem trước và xuất Excel ngay trên trình duyệt</p>
+
+        <!-- Drop zone -->
+        <div class="nd-panel" id="drop-panel">
+          <div class="nd-panel-head">
+            <h3 class="nd-heading nd-heading--flush"><i class="fas fa-upload me-2"></i>Chọn file XML</h3>
+          </div>
+          <div id="drop-zone" role="button" tabindex="0" aria-label="Kéo thả file XML hoặc nhấn để chọn từ máy tính"
+               class="nd-dropzone is-drag">
+            <i class="fas fa-cloud-upload-alt nd-dropzone-icon"></i>
+            <p class="nd-dropzone-title">Kéo &amp; thả file XML vào đây</p>
+            <p class="nd-dropzone-sub">hoặc nhấn để chọn từ máy tính — hỗ trợ nhiều file cùng lúc</p>
+          </div>
+          <input type="file" id="file-input" accept=".xml,text/xml,application/xml" multiple hidden>
+
+          <!-- File list -->
+          <div id="file-list-wrap" class="mt-3 is-hidden">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span id="file-count-label" class="fw-bold" style="font-size:.875rem;"></span>
+              <button id="btn-clear" class="btn-outline-nd nd-btn-xs"><i class="fas fa-trash me-1"></i>Xóa tất cả</button>
+            </div>
+            <ul id="file-list"></ul>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button class="btn-primary-nd nd-btn-sm" id="btn-run" disabled>
+            <i class="fas fa-play me-2"></i>Xử lý &amp; Xem kết quả
+          </button>
+          <button class="btn-outline-nd nd-btn-sm" id="btn-export" disabled>
+            <i class="fas fa-file-excel me-2"></i>Xuất file Excel
+          </button>
+          <button class="btn-outline-nd nd-btn-sm" id="btn-cols" style="display:none">
+            <i class="fas fa-table-columns me-1"></i>Chọn cột
+          </button>
+          <button class="btn-outline-nd nd-btn-sm" id="btn-toggle-log" style="display:none">
+            <i class="fas fa-terminal me-1"></i>Xem log lỗi
+          </button>
+        </div>
+
+        <!-- Column panel -->
+        <div id="col-panel" style="display:none">
+          <div class="nd-panel nd-panel--tight">
+            <h3 class="nd-heading mb-3"><i class="fas fa-table-columns me-2"></i>Chọn cột hiển thị &amp; xuất Excel</h3>
+            <div class="col-grid" id="col-grid"></div>
+            <div class="nd-hint mt-2"><i class="fas fa-info-circle me-1"></i>Cột mờ là thông tin bổ sung (ẩn mặc định). Thay đổi áp dụng ngay cho bảng xem trước và file Excel.</div>
+          </div>
+        </div>
+
+        <!-- Error log -->
+        <div id="log-box" aria-live="polite" aria-atomic="false" style="display:none"></div>
+
+        <!-- Stats -->
+        <div id="stats-section" class="d-none mb-3">
+          <div class="nd-stats">
+            <div class="nd-stat"><i class="fas fa-file-lines"></i><strong id="stat-files">0</strong><span>File đã xử lý</span></div>
+            <div class="nd-stat"><i class="fas fa-file-circle-check"></i><strong id="stat-invoices">0</strong><span>Hóa đơn</span></div>
+            <div class="nd-stat"><i class="fas fa-list"></i><strong id="stat-rows">0</strong><span>Dòng hàng</span></div>
+            <div class="nd-stat"><i class="fas fa-triangle-exclamation"></i><strong id="stat-errors">0</strong><span>Lỗi</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview table — full width for many columns -->
+      <div id="preview-outer" style="display:none">
+        <div class="container-fluid px-3 px-md-4">
+          <h5 class="mb-3" style="font-family:var(--font-display);color:var(--text-primary)">
+            <i class="fas fa-table me-2"></i>Xem trước dữ liệu
+            <small id="preview-note" class="text-muted fw-normal"></small>
+          </h5>
+          <div class="preview-wrap">
+            <table class="table table-bordered table-hover" id="preview-table">
+              <thead id="preview-thead"></thead>
+              <tbody id="preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="nd-guide" aria-labelledby="guide-title">
+      <h2 class="nd-guide-title" id="guide-title"><i class="fas fa-book-open" aria-hidden="true"></i> Hướng dẫn chi tiết</h2>
+      <div class="nd-guide-body">
+        <p>Công cụ <strong>Tổng hợp hóa đơn XML</strong> cho phép bạn đọc và trích xuất dữ liệu từ nhiều file XML hóa đơn điện tử (theo quy định của Tổng cục Thuế) cùng lúc — tất cả xử lý ngay trên trình duyệt, không tải dữ liệu lên máy chủ nào.</p>
+
+        <h2>Công cụ hoạt động ra sao</h2>
+        <p>Bạn chỉ cần kéo thả hoặc chọn các file XML hóa đơn. Công cụ sẽ phân tích từng file, trích xuất các thông tin quan trọng: số hóa đơn, ngày lập, tên người mua, mã số thuế, danh sách hàng hóa/dịch vụ, thuế suất, tiền thuế, mã tra cứu QR code, và nhiều trường dữ liệu khác.</p>
+        <p>Dữ liệu được gộp vào một bảng tổng hợp. Bạn có thể xem trước, chọn cột cần hiển thị, rồi xuất ra file Excel (.xlsx) có định dạng chuyên nghiệp.</p>
+
+        <h2>Dữ liệu nào được trích xuất</h2>
+        <ul>
+          <li><strong>Thông tin chung:</strong> ký hiệu hóa đơn, mẫu số, số hóa đơn, ngày lập, ngày hiệu lực</li>
+          <li><strong>Người mua:</strong> tên, mã số thuế, địa chỉ</li>
+          <li><strong>Chi tiết hàng hóa/dịch vụ:</strong> loại, tên, đơn vị tính, số lượng, đơn giá, thành tiền, thuế suất, tiền thuế</li>
+          <li><strong>Thông tin bổ sung:</strong> tiền phí, chiết khấu, biển kiểm soát, trạng thái, mã cơ quan thuế, mã tra cứu, QR code</li>
+          <li><strong>Trường mở rộng:</strong> các trường TTKhac tùy phần mềm</li>
+        </ul>
+
+        <h2>Các bước thực hiện</h2>
+        <ol>
+          <li>Mở trang công cụ và kéo thả (hoặc chọn) các file XML hóa đơn cần xử lý.</li>
+          <li>Nhấn <strong>Xử lý &amp; Xem kết quả</strong> để phân tích và xem bảng tổng hợp.</li>
+          <li>Duyệt danh sách cột — bật/tắt cột thông tin bổ sung theo nhu cầu.</li>
+          <li>Xuất file Excel với định dạng chuyên nghiệp, sẵn sàng để nhập liệu.</li>
+        </ol>
+
+        <h2>Lưu ý về bảo mật</h2>
+        <p>Toàn bộ quá trình xử lý diễn ra trên trình duyệt của bạn. File XML không được tải lên bất kỳ máy chủ nào — dữ liệu hóa đơn của bạn luôn được bảo mật.</p>
+
+        <h2>Câu hỏi thường gặp</h2>
+        <p><strong>File XML phải có định dạng gì?</strong><br>Công cụ hỗ trợ file XML theo đúng quy định kỹ thuật hóa đơn điện tử Việt Nam (QĐ 123/QĐ-TCT, QĐ 1276/QĐ-TCT, QĐ 1450/QĐ-TCT).</p>
+        <p><strong>Có giới hạn số lượng file không?</strong><br>Không có giới cứng — nhưng với 50+ file lớn, thao tác có thể mất vài phút.</p>
+        <p><strong>Xuất Excel có định dạng như thế nào?</strong><br>File Excel có tiêu đề màu cam, định dạng số tiền, thuế suất %, khóa cột cố định (frozen row), và bộ lọc tự động — tương thích với Excel, Google Sheets, LibreOffice.</p>
+
+        <div class="nd-callout">
+          <strong>Mẹo:</strong> nếu có cả XML hóa đơn hàng hóa và hóa đơn chiết khấu/khuyến mãi, công cụ sẽ tự động phân loại và gộp chung vào một bảng duy nhất.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="anime-footer">
+    <p>NotDore.</p>
+    <p>
+      <a href="../index.html">Trang chủ</a> ·
+      <a href="../about.html">Giới thiệu</a> ·
+      <a href="../privacy.html">Chính sách bảo mật</a> ·
+      <a href="../contact.html">Liên hệ</a>
+    </p>
+    <span id="online-badge" class="nd-online-badge" title="Số người đang trực tuyến (cập nhật mỗi 15 giây)"><i class="fas fa-signal" aria-hidden="true"></i><span class="nd-online-num">&hellip;</span></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../assets/js/hoa-don-xml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/online-counter.js"></script>
+</body>
+</html>
