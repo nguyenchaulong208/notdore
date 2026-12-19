@@ -224,6 +224,7 @@
         { name: 'Tra cứu hóa đơn', description: 'Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại', icon: 'fa-file-invoice', categoryId: 'invoice', url: 'tools/invoice-lookup.html', tags: ['hóa đơn', 'invoice', 'link', 'tra cứu'], external: false },
         { name: 'Tính phân bổ tiền bảo hiểm', description: 'Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)', icon: 'fa-calculator', categoryId: 'bhxh', url: 'tools/calculate-bhxh-allocation.html', tags: ['bhxh', 'bhyt', 'bhtn', 'bảo hiểm', 'phân bổ'], external: false },
         { name: 'Đọc mã QR & Barcode', description: 'Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung text, copy hoặc xuất TXT', icon: 'fa-qrcode', categoryId: 'qr', url: 'tools/qr-barcode.html', tags: ['qr', 'barcode', 'quét mã', 'camera'], external: false },
+        { name: 'Tổng hợp hóa đơn XML', description: 'Đọc nhiều file XML hóa đơn điện tử cùng lúc — trích xuất dữ liệu, xem trước và xuất Excel ngay trên trình duyệt', icon: 'fa-file-invoice', categoryId: 'invoice', url: 'tools/hoa-don-xml.html', tags: ['hóa đơn', 'xml', 'excel', 'xml hóa đơn'], external: false },
       ];
 
       const external = (catalog.external || []).map((e) => ({
