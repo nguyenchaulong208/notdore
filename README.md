@@ -1,8 +1,18 @@
 # NotDore
 
-Bộ công cụ chạy trực tiếp trên trình duyệt, phục vụ công việc kế toán – thuế – nhân sự hằng ngày.
+Bộ công cụ chạy trực tiếp trên trình duyệt, phục vụ 1 số công việc hàng ngày.
 
 Site: <https://www.notdore.io.vn>
+
+---
+
+## Bài viết
+
+- `blog/index.html` — danh sách bài viết.
+- `blog/<slug>.html` và `blog/<slug>-vi.html` — bản tiếng Anh và tiếng Việt khi bài có hai ngôn ngữ.
+- `content/ai-skills.md` / `content/ai-skills.json` — danh sách skill AI đã lưu, kèm repo gốc, sao, giấy phép và bài viết.
+
+Mỗi bài giới thiệu repo bên ngoài đều có đường dẫn trực tiếp tới repo gốc. NotDore không sở hữu hay vận hành các repo đó.
 
 ---
 
@@ -10,13 +20,13 @@ Site: <https://www.notdore.io.vn>
 
 | Công cụ | Trang |
 |---|---|
-| Tra cứu địa giới hành chính (63 → 34) | `tools/dia-gioi-hanh-chinh.html` |
-| Công thức Excel | `tools/excel-cong-thuc.html` |
-| Sửa tên file hàng loạt | `tools/sua-ten-file.html` |
-| Di chuyển file hàng loạt | `tools/di-chuyen-file.html` |
-| Sinh mật khẩu PDF | `tools/sinh-mat-khau-pdf.html` |
-| Tính phân bổ tiền bảo hiểm | `tools/tinh-phan-bo-bhxh.html` |
-| Tra cứu hóa đơn điện tử | `tools/tra-cuu-hoa-don.html` |
+| Tra cứu địa giới hành chính (63 → 34) | `tools/admin-divisions.html` |
+| Công thức Excel | `tools/excel-formulas.html` |
+| Sửa tên file hàng loạt | `tools/rename-files.html` |
+| Di chuyển file hàng loạt | `tools/move-files.html` |
+| Sinh mật khẩu PDF | `tools/pdf-password.html` |
+| Tính phân bổ tiền bảo hiểm | `tools/calculate-bhxh-allocation.html` |
+| Tra cứu hóa đơn điện tử | `tools/invoice-lookup.html` |
 
 Danh mục công cụ nội bộ lưu ở bảng `tools` trên Supabase; danh mục link ngoài lưu ở `tool_categories`.
 Công cụ mới được thêm trực tiếp vào `assets/js/tools.js` (mảng `localTools`) khi chưa có trong Supabase.
@@ -26,10 +36,15 @@ Công cụ mới được thêm trực tiếp vào `assets/js/tools.js` (mảng 
 ## Kiến trúc
 
 ```
-index.html                     Trang chủ: lưới công cụ + panel danh mục + Tarot
-thu-vien.html                  Thư viện link ngoài theo nhóm
+index.html                     Trang chủ blog: hero bài + grid bài, công cụ phía sau
+library.html                  Thư viện link ngoài theo nhóm
 about.html / privacy.html      Trang tĩnh
 contact.html                   Form liên hệ (gửi qua Resend)
+blog/index.html                Danh sách bài viết
+blog/<slug>.html               Bài viết; có bản -vi.html khi cần
+content/ai-skills.json         Metadata skill AI và repo gốc
+assets/css/article.css         Kiểu bài viết, chuyển ngôn ngữ, link repo
+assets/css/blog-home.css       Giao diện trang chủ theo dạng blog
 tools/<slug>.html              Mỗi công cụ một trang riêng
 assets/css/notdore.css         Token màu, layout khung trang, nút bấm
 assets/css/tools.css           Thành phần trang chủ + trang công cụ (.nd-)

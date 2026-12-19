@@ -14,13 +14,13 @@ nhưng hiện tại **chỉ tập trung vào công cụ địa giới hành chí
 | Dữ liệu địa giới | Legacy `admin_units` cho tra cứu 63 → 34; lớp `geo_*` mới độc lập, sẵn sàng cho cấp xã và nhiều phiên bản dữ liệu |
 | Giao diện | Tông sáng + sakura (`notdore.css`), class mới tiền tố `nd-` |
 | Trang chủ | Lưới công cụ 4 cột (block 4x4, tối đa 20 block/4x5) + panel danh mục bên phải; body chỉ công cụ, danh mục tách riêng |
-| Thư viện | Trang riêng `thu-vien.html`; **chỉ danh mục/link ngoài**, không quảng bá công cụ |
+| Thư viện | Trang riêng `library.html`; **chỉ danh mục/link ngoài**, không quảng bá công cụ |
 
 ## Kiến trúc
 ```
 index.html                     # lưới công cụ 4 cột + panel danh mục phải
-thu-vien.html                  # thư viện link ngoài theo nhóm (chỉ danh mục)
-tools/dia-gioi-hanh-chinh.html # công cụ địa giới
+library.html                  # thư viện link ngoài theo nhóm (chỉ danh mục)
+tools/admin-divisions.html # công cụ địa giới
 assets/js/config.js            # cấu hình công khai + nạp /api/config
 assets/js/db.js                # NotDoreDB: nguồn dữ liệu duy nhất
 api/config.js                  # Vercel Function: trả URL + anon key từ env
@@ -95,7 +95,7 @@ trả **cùng shape** dù dữ liệu từ Supabase hay JSON, nên render không
   `parent_id` gắn xã vào tỉnh. Đã nối vào `assets/js/db.js` qua `getCommunes()`.
 
 ## Kết nối frontend với Supabase (2026-10-21)
-- Các trang `index.html`, `thu-vien.html`, `tools/dia-gioi-hanh-chinh.html` đã nạp
+- Các trang `index.html`, `library.html`, `tools/admin-divisions.html` đã nạp
   `@supabase/supabase-js@2` từ jsDelivr trước `config.js`/`db.js`.
 - `NotDoreDB.getAdminDivisions()` ưu tiên Supabase; chỉ fallback JSON khi chưa cấu hình
   hoặc truy vấn lỗi. `getCommunes()` cũng vậy: đọc `geo_units` level `commune` (phân trang)
@@ -203,13 +203,13 @@ trả **cùng shape** dù dữ liệu từ Supabase hay JSON, nên render không
   ghi nguồn footer — đã thêm "Theme by Xiaoying Riley" (link 3rdwavemedia.com) ở cả 3 trang.
 
 ## Trang chủ & thư viện (thiết kế 2026-10-21)
-- Tách hai khái niệm: trang chủ **body chỉ công cụ** (lưới phẳng); `thu-vien.html` **chỉ danh mục/link ngoài**.
+- Tách hai khái niệm: trang chủ **body chỉ công cụ** (lưới phẳng); `library.html` **chỉ danh mục/link ngoài**.
 - Trang chủ: lưới 4 cột, block (4x4), tối đa 20 block (4x5). Mỗi block: icon, tên, mô tả,
   badge "Nội bộ"/"Bên ngoài", domain/tag, link. Không nhãn nhóm trong từng block.
 - Panel phải là **category index**, không phải filter: "Công cụ" (danh mục nội bộ, 1 chip
   "Địa giới & Hành chính") + "Thư viện" (6 nhóm link ngoài) + "Câu nói hay". Chip viền đậm
   + số lượng, heading + link "Mở công cụ"/"Tất cả"; style tham chiếu panel "Trending Topics".
-  Chip nội bộ → trang công cụ; chip thư viện → `thu-vien.html#lib-cat-N`.
+  Chip nội bộ → trang công cụ; chip thư viện → `library.html#lib-cat-N`.
 - "Câu nói hay": 12 câu tĩnh (tục ngữ, danh ngôn, câu của NotDore) trong `tools.js`;
   chọn theo ngày, nút ↻ đổi ngẫu nhiên; không phụ thuộc catalog/API.
 - Breakpoint: panel phải ≥1360px; 1024–1359px panel xuống dưới lưới (2 panel cạnh nhau,

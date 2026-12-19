@@ -16,7 +16,7 @@ module.exports = {
     mode: 'production', // Dùng 'development' khi debug
     entry: {
         // Điểm vào chính cho các trang công cụ.
-        'tools/tinh-phan-bo-bhxh': './assets/js/tools/tinh-phan-bo-bhxh.js',
+        'tools/calculate-bhxh-allocation': './assets/js/tinh-phan-bo-bhxh.js',
         // Thêm các điểm vào khác tại đây:
         // 'main-page': './assets/js/main.js', 
     },
@@ -71,9 +71,9 @@ module.exports = {
     plugins: [
         // Plugin này sẽ tạo ra các file HTML và nhúng các script/style đã được bundle.
         new HtmlWebpackPlugin({
-            template: './tools/tinh-phan-bo-bhxh.html', // Sử dụng file HTML hiện tại làm template
+            template: './tools/calculate-bhxh-allocation.html', // Sử dụng file HTML hiện tại làm template
             filename: 'index.html',
-            chunks: ['tools/tinh-phan-bo-bhxh'], // Nhúng bundle cho tool này
+            chunks: ['tools/calculate-bhxh-allocation'], // Nhúng bundle cho tool này
             inject: 'body'
         }),
         new MiniCssExtractPlugin({

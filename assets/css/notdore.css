@@ -277,8 +277,22 @@ button, a, input, select, textarea {
 
 @media (max-width: 767.98px) {
   .anime-container { padding: 0 1rem; }
-  .anime-header { flex-wrap: wrap; gap: 0.5rem; }
-  .anime-nav { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .anime-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 -1rem;
+    padding: 0.75rem 1rem;
+  }
+  .anime-nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .anime-nav::-webkit-scrollbar { display: none; }
+  .anime-nav-link { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

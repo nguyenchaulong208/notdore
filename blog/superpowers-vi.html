@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic | NotDore</title>
+    <link rel="icon" href="../favicon.ico" />
+    <link
+      rel="canonical"
+      href="https://www.notdore.io.vn/blog/superpowers-vi"
+    />
+    <meta
+      name="description"
+      content="“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="NotDore" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta
+      property="og:title"
+      content="Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic"
+    />
+    <meta
+      property="og:description"
+      content="“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán."
+    />
+    <meta
+      property="og:url"
+      content="https://www.notdore.io.vn/blog/superpowers-vi"
+    />
+    <meta
+      property="og:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic"
+    />
+    <meta
+      name="twitter:description"
+      content="“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.notdore.io.vn/assets/images/og-image.png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/notdore.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic",
+        "description": "“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán.",
+        "inLanguage": "vi",
+        "author": { "@type": "Organization", "name": "NotDore" },
+        "publisher": { "@type": "Organization", "name": "NotDore" },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "mainEntityOfPage": "https://www.notdore.io.vn/blog/superpowers-vi",
+        "sameAs": "https://github.com/obra/superpowers"
+      }
+    </script>
+  </head>
+  <body>
+    <div class="anime-container">
+      <header class="anime-header">
+        <a class="anime-brand" href="../index.html">
+          <div class="anime-brand-text">
+            <span class="brand-fragment">Not</span>
+            <span class="brand-fragment brand-fragment--main">Dore</span>
+          </div>
+        </a>
+        <nav class="anime-nav" aria-label="Điều hướng chính">
+          <a href="../index.html" class="anime-nav-link">Công cụ</a>
+          <a href="../library.html" class="anime-nav-link">Thư viện</a>
+          <a href="./" class="anime-nav-link">Bài viết</a>
+          <a href="../about.html" class="anime-nav-link">Giới thiệu</a>
+          <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main class="site-section">
+        <div class="container">
+          <article class="article-page">
+            <a class="article-back" href="./"
+              ><i class="fas fa-arrow-left" aria-hidden="true"></i> Danh sách
+              bài viết</a
+            >
+
+            <div class="article-tools">
+              <a class="lang-switch" href="superpowers.html"
+                ><i class="fas fa-language" aria-hidden="true"></i> Read in
+                English</a
+              >
+              <a
+                class="repo-link"
+                href="https://github.com/obra/superpowers"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="fab fa-github" aria-hidden="true"></i> Repo gốc</a
+              >
+            </div>
+
+            <header class="article-header">
+              <p class="article-kicker">Kỹ năng AI · 12/12/2026</p>
+              <h1 class="article-title">Superpowers: một câu nên chốt trước khi yêu cầu agent thêm retry logic</h1>
+              <p class="article-meta">Tiếng Việt · 5 phút đọc · NotDore</p>
+              <p class="article-summary">“Thêm retry logic” có thể chỉ lỗi mạng, cả lỗi 4xx, hay số lần thử? Một câu tiêu chí rõ và một test với mock server giúp hành vi của agent không bị đoán.</p>
+            </header>
+
+            <div class="article-body"><p>Bạn yêu cầu agent thêm retry logic cho client API. Agent viết vòng lặp retry mọi request thất bại — kể cả 400/401/404 — và thử lại cho đến khi kết nối thành công. Test đơn vượt qua, nhưng client có thể gửi trùng thanh toán và treo ở những lỗi nên nên fail nhanh.</p>
+
+<p>Đây là lỗi do yêu cầu mơ hồ. "Thêm retry logic" không nói lỗi nào được retry, bao nhiêu lần là an toàn, backoff nào, và thao tác đó có idempotent hay không. Nếu không rõ các quyết định này, agent sẽ tự đoán, và một lần đoán sai thành bug production.</p>
+
+<h2>Superpowers là gì?</h2>
+
+<p>Superpowers là một dự án hướng dẫn và kỹ năng (skills) dành cho coding agent, dùng giấy phép MIT, khoảng 336 nghìn sao tính đến 12/12/2026. Đây là bộ skill cộng gộp cùng hướng dẫn ban đầu, đảm bảo agent dùng chúng trước khi bắt đầu code.</p>
+
+<p>Quy trình cốt lõi là bắt buộc, không phải gợi ý:</p>
+
+<ol><li><strong>brainstorming</strong> — làm rõ bạn thực sự muốn gì và vì sao, rồi phản hồi lại để bạn chỉnh.</li><li><strong>writing-plans</strong> — chia thiết kế đã duyệt thành các nhiệm vụ nhỏ, có đường dẫn và bước kiểm tra cụ thể.</li><li><strong>using-git-worktrees</strong> — tạo không gian làm việc độc lập và kiểm tra baseline test sạch.</li><li><strong>subagent-driven-development</strong> hoặc <strong>executing-plans</strong> — giao từng nhiệm vụ cho subagent mới và rà soát, hoặc làm trực tiếp trong một phiên với một lần rà soát cuối.</li><li><strong>test-driven-development</strong> — bắt buộc RED-GREEN-REFACTOR: test fail, code tối thiểu, test pass, commit.</li><li><strong>requesting-code-review</strong> — rà soát nhánh theo kế hoạch và báo lỗi theo mức độ.</li><li><strong>finishing-a-development-branch</strong> — kiểm tra test, chọn merge/PR/giữ, dọn dẹp worktree.</li></ol>
+
+<p>Các skill tự kích hoạt khi tình huống phù hợp. Triết lý cũng rất cụ thể: test-driven development, ưu tiên quy trình hơn đoán, giảm độ phức tạp, và bằng chứng hơn khẳng định.</p>
+
+<h2>Việc này quan trọng vì sao</h2>
+
+<p>Rủi ro lớn nhất khi dùng coding agent là việc "mở hộp": bạn đưa một prompt chung, agent sinh code, rồi bạn phải debug một lỗi logic mà chưa ai bàn tới.</p>
+
+<p>Khi một yêu cầu có nhiều cách hiểu hợp lệ, công việc có thể bị kẹt vì agent thiếu đặc tả. Superpowers xử lý điều đó bằng cách buộc làm rõ trước khi code và để lại dấu vết về ý định. Nó giúp agent nhận ra mơ hồ trước khi dòng production đầu tiên được viết.</p>
+
+<h2>Những giá trị cụ thể</h2>
+
+<p>Quy trình này hữu ích nhất khi một nhiệm vụ có nhiều quyết định dễ lẫn:</p>
+
+<ul><li><strong>Làm rõ mơ hồ:</strong> Agent bị buộc hỏi về các ca biên (như ví dụ retry) trước khi bắt đầu.</li><li><strong>Lập kế hoạch chi tiết:</strong> Bạn có thể xem kế hoạch với đường dẫn và bước kiểm tra trước khi agent chạm vào codebase.</li><li><strong>Thực hiện theo từng bước:</strong> Chia việc giúp giảm khả năng mất ngữ cảnh hay đưa regression vào.</li><li><strong>Bằng chứng thay vì khẳng định:</strong> TDD và review yêu cầu test pass hoặc phát hiện cụ thể, không phải một tóm tắt tự tin.</li><li><strong>Dễ rà soát:</strong> Diff nhỏ dễ review hơn một thay đổi lớn chưa được soi.</li></ul>
+
+<h2>Khi nào nên dùng và khi nào không</h2>
+
+<p>Superpowers không phải "nút thần" cho mọi tác vụ; nó thêm chi phí chỉ hợp lý trong một số tình huống.</p>
+
+<p><strong>Nên dùng khi:</strong></p>
+
+<ul><li>Bạn xây một tính năng nhiều bước có logic nghiệp vụ.</li><li>Bạn làm việc trên codebase chưa quen, agent cần explore dependency trước.</li><li>Công việc quan trọng và cần rà soát chặt trước khi merge.</li></ul>
+
+<p><strong>Không nên dùng khi:</strong></p>
+
+<ul><li>Bạn chỉ cần sửa một dòng cấu hình.</li><li>Bạn sửa typo hoặc một vấn đề CSS nhỏ.</li><li>Bạn có một cách sửa khẩn cấp đã chắc chắn và không cần lập kế hoạch.</li></ul>
+
+<p>Một hạn chế: quy trình này có thể làm chậm bước đầu vì bạn phải đọc và duyệt kế hoạch.</p>
+
+<h2>Cách thử nghiệm an toàn</h2>
+
+<p>Để thử mà không làm phức tạp sprint hiện tại, chọn một yêu cầu có ít nhất một quyết định mơ hồ.</p>
+
+<p><strong>Ví dụ:</strong> "Thêm retry logic cho client API."</p>
+
+<p><strong>Bước thử:</strong></p>
+
+<ol><li><strong>Xác định mơ hồ:</strong> Chọn lỗi nào retry được (timeout/5xx so với 4xx), số lần tối đa, đường backoff, và thao tác có idempotent hay không.</li><li><strong>Viết câu tiêu chí:</strong> Trong prompt, thêm: "Chỉ retry request idempotent hoặc có idempotency key, với timeout mạng và 5xx, tối đa 3 lần theo backoff exponenc; không retry lỗi 4xx."</li><li><strong>Yêu cầu kế hoạch:</strong> Hãy agent dùng quy trình Superpowers để lập kế hoạch và chiến lược test.</li><li><strong>Kiểm tra test:</strong> Dùng mock server trả 502 hai lần rồi 200, xác nhận 3 lần; trả 404 và xác nhận không retry; thử POST không idempotency key và kiểm tra hành vi có rõ ràng.</li><li><strong>Rà diff:</strong> Kiểm tra retry có giới hạn, phân loại lỗi và không che rủi ro ghi trùng.</li></ol>
+
+<p>Nếu agent nêu được các quyết định đó và viết test pass với mock server, quy trình đang hoạt động.</p>
+
+<h2>Kết luận</h2>
+
+<p>Đừng để agent đoán ý bạn. Dùng một quy trình có cấu trúc để biến yêu cầu mơ hồ thành đặc tả cụ thể trước dòng code đầu tiên.</p>
+
+<p>Bạn có thể bắt đầu tìm hiểu và tích hợp các kỹ năng này tại <a href="https://github.com/obra/superpowers">GitHub của Superpowers</a>.</p>
+
+<div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">github.com/obra/superpowers</a> — giấy phép MIT, khoảng 336 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, tương thích và chi tiết giấy phép mới nhất.</div></div>
+
+            <footer class="article-footer">
+              <span>Viết cho NotDore · 12/12/2026</span>
+              <a href="superpowers.html">Read in English</a>
+            </footer>
+          </article>
+        </div>
+      </main>
+
+      <footer class="anime-footer">
+        <p>NotDore — công cụ nhỏ, giải quyết việc thật.</p>
+        <p class="anime-footer-links">
+          <a href="../about.html">Giới thiệu</a> ·
+          <a href="../privacy.html">Chính sách bảo mật</a> ·
+          <a href="../contact.html">Liên hệ</a>
+        </p>
+        <p class="anime-footer-copy">NotDore</p>
+      </footer>
+    </div>
+  </body>
+</html>

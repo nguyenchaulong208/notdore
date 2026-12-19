@@ -13,23 +13,16 @@
       "brain:3d": "node scripts/make-brain3d.mjs"
     },
   "description": "Website công cụ chạy trực tiếp trên trình duyệt. Không cần cài đặt, không gửi dữ liệu lên server.",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nguyenchaulong208/notdore.git"
-  },
   "keywords": [
-    "cong-cu",
-    "bao-hiem",
-    "dia-gioi-hanh-chinh",
-    "excel",
-    "notdore"
-  ],
-  "author": "NotDore",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/nguyenchaulong208/notdore/issues"
-  },
-  "homepage": "https://www.notdore.io.vn",
+      "cong-cu",
+      "bao-hiem",
+      "dia-gioi-hanh-chinh",
+      "excel",
+      "notdore"
+    ],
+    "author": "NotDore",
+    "license": "ISC",
+    "homepage": "https://www.notdore.io.vn",
   "devDependencies": {
     "@babel/core": "^8.1.2",
     "@babel/preset-env": "^8.0.7",
