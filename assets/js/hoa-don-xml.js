@@ -415,13 +415,16 @@ let currentPage = 1;
 function renderPagination(totalRows) {
     const totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
     if (totalPages <= 1) {
-        document.getElementById('pagination-outer').style.display = 'none';
-        document.getElementById('preview-note').textContent = '';
+        const po = document.getElementById('pagination-outer');
+        const pn = document.getElementById('preview-note');
+        if (po) po.style.display = 'none';
+        if (pn) pn.textContent = '';
         return;
     }
-    document.getElementById('pagination-outer').style.display = 'block';
-    document.getElementById('preview-note').textContent = `Trang ${currentPage}/${totalPages} — ${totalRows} dòng`;
+    if (document.getElementById('pagination-outer')) document.getElementById('pagination-outer').style.display = 'block';
+    if (document.getElementById('preview-note')) document.getElementById('preview-note').textContent = `Trang ${currentPage}/${totalPages} — ${totalRows} dòng`;
     const ctr = document.getElementById('pagination-controls');
+    if (!ctr) return;
     let html = '';
     // Prev button
     html += `<button class="hd-btn" data-action="prev" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left me-1"></i>Trước</button>`;
@@ -467,6 +470,8 @@ function renderPreview() {
     const start = (currentPage - 1) * ROWS_PER_PAGE;
     const end = Math.min(start + ROWS_PER_PAGE, allRows.length);
     const rows = allRows.slice(start, end);
+
+    document.getElementById('preview-outer').style.display = 'block';
 
     document.getElementById('preview-thead').innerHTML = `<tr>${cols.map(c => {
         const cls = [isNumericCol(c) ? 'num' : '', !DEFAULT_VISIBLE.has(c) ? 'th-extra' : ''].filter(Boolean).join(' ');
