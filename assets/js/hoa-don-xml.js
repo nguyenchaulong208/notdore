@@ -1,5 +1,5 @@
 // hoa-don-xml.js — NotDore tool: XML hóa đơn điện tử reader & Excel exporter
-// Logic trích xuất giữ nguyên từ bản cũ; chỉ thay đổi UI/DOM theo notdore design system.
+// Logic trích xuất giữ nguyên từ bản cũ; chỉ thay đổi UI/DOM theo ProMax design system.
 
 'use strict';
 
@@ -337,8 +337,8 @@ function log(msg, type = 'info') {
     const box = document.getElementById('log-box');
     box.style.display = 'block';
     const div = document.createElement('div');
-    div.className = 'nd-log-entry' + (type === 'err' ? ' nd-log-entry--err' : ' nd-log-entry--ok');
-    div.innerHTML = `<i class="fas fa-${type === 'err' ? 'circle-xmark text-danger' : 'circle-check text-success'} me-2"></i>${esc(msg)}`;
+    const icon = type === 'err' ? '🔴' : '🟢';
+    div.textContent = `${icon} ${msg}`;
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
     document.getElementById('btn-toggle-log').style.display = '';
@@ -350,16 +350,17 @@ function clearLog() {
     box.style.display = 'none';
 }
 
+// ── File list ──────────────────────────────────────────────────────────────────
 function updateFileList() {
     const wrap = document.getElementById('file-list-wrap');
-    if (!selectedFiles.length) { wrap.classList.add('is-hidden'); return; }
-    wrap.classList.remove('is-hidden');
+    if (!selectedFiles.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
     document.getElementById('file-count-label').textContent = `${selectedFiles.length} file đã chọn`;
     document.getElementById('file-list').innerHTML = selectedFiles.map((f, i) => `
-        <li>
-            <i class="fas fa-file-code me-2" style="color:var(--accent-primary);flex-shrink:0"></i>
-            <span class="fw-bold me-1">${esc(f.name)}</span>
-            <span class="nd-file-badge">${formatBytes(f.size)}</span>
+        <li class="nd-file-item">
+            <i class="fas fa-file-code me-1"></i>
+            <span class="nd-file-name">${esc(f.name)}</span>
+            <span class="nd-file-size">${formatBytes(f.size)}</span>
             <button class="nd-file-remove" data-idx="${i}" title="Xóa file này"><i class="fas fa-times"></i></button>
         </li>`).join('');
     document.getElementById('btn-run').disabled = false;
@@ -378,6 +379,7 @@ function addFiles(files) {
     updateFileList();
 }
 
+// ── Column panel ───────────────────────────────────────────────────────────────
 function buildColPanel() {
     const grid = document.getElementById('col-grid');
     grid.innerHTML = '';
@@ -386,7 +388,7 @@ function buildColPanel() {
         const visible = isColVisible(col);
 
         const label = document.createElement('label');
-        label.className = `nd-col-check ${isExtra ? 'nd-col-check--extra' : ''}`;
+        label.className = `hd-col-item ${isExtra ? 'hd-col-item--extra' : ''}`;
         label.title = isExtra ? 'Thông tin bổ sung (ẩn mặc định)' : 'Cột thường dùng';
 
         const cb = document.createElement('input');
@@ -406,6 +408,7 @@ function buildColPanel() {
     });
 }
 
+// ── Preview rendering ──────────────────────────────────────────────────────────
 function renderPreview() {
     const MAX = 200;
     const cols = getVisibleCols();
@@ -438,7 +441,7 @@ async function processFiles() {
     allRows = [];
     errorLog = [];
     clearLog();
-    document.getElementById('stats-section').classList.add('d-none');
+    document.getElementById('stats-section').style.display = 'none';
     document.getElementById('preview-outer').style.display = 'none';
 
     const btn = document.getElementById('btn-run');
@@ -467,7 +470,7 @@ async function processFiles() {
     document.getElementById('stat-invoices').textContent = invoiceSet.size;
     document.getElementById('stat-rows').textContent = allRows.length;
     document.getElementById('stat-errors').textContent = errorLog.length;
-    document.getElementById('stats-section').classList.remove('d-none');
+    document.getElementById('stats-section').style.display = 'grid';
 
     if (allRows.length) {
         renderPreview();
@@ -601,7 +604,7 @@ async function exportExcel() {
         alert('Không thể xuất Excel: ' + e.message);
     }
     btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-file-excel me-2"></i>Xuất file Excel';
+    btn.innerHTML = '<i class="fas fa-file-excel me-2"></i>Xuất Excel';
 }
 
 function recomputeColumns() {
@@ -648,8 +651,34 @@ function detectNumericColumns() {
     }
 }
 
+// ── CSS for file list & column panel (scoped to this tool) ────────────────────
+function injectStyles() {
+    if (document.getElementById('hd-style-scoped')) return;
+    const style = document.createElement('style');
+    style.id = 'hd-style-scoped';
+    style.textContent = `
+        .nd-file-item {
+            display: flex; align-items: center; gap: 10px; padding: 8px 0;
+            border-bottom: 1px solid var(--hd-line); font-size: .9rem;
+        }
+        .nd-file-item:first-child { padding-top: 0; }
+        .nd-file-name { font-weight: 600; flex: 1; }
+        .nd-file-size { color: var(--hd-muted); font-size: .84rem; white-space: nowrap; }
+        .nd-file-remove { background: none; border: none; cursor: pointer; color: var(--hd-muted); padding: 4px; border-radius: 4px; }
+        .nd-file-remove:hover { color: var(--hd-red); background: #fff3f3; }
+
+        .hd-col-item { display: flex; align-items: center; gap: 8px; font-size: .88rem; cursor: pointer; padding: 4px 0; }
+        .hd-col-item--extra { color: var(--hd-muted); font-style: italic; }
+
+        .nd-log-entry { padding: 4px 0; font-size: .88rem; line-height: 1.5; }
+    `;
+    document.head.appendChild(style);
+}
+
 // ── DOM ready ──────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+    injectStyles();
+
     const dropZone = document.getElementById('drop-zone');
     const fileInput = document.getElementById('file-input');
 
@@ -662,11 +691,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── File handling ──────────────────────────────────────────────────────────
     dropZone.addEventListener('click', () => fileInput.click());
     dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
-    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('is-drag'); });
-    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('is-drag'));
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
     dropZone.addEventListener('drop', e => {
         e.preventDefault();
-        dropZone.classList.remove('is-drag');
+        dropZone.classList.remove('drag');
         addFiles([...e.dataTransfer.files].filter(f => f.name.toLowerCase().endsWith('.xml')));
     });
 
@@ -687,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('btn-export').disabled = true;
         document.getElementById('btn-cols').style.display = 'none';
         document.getElementById('col-panel').style.display = 'none';
-        document.getElementById('stats-section').classList.add('d-none');
+        document.getElementById('stats-section').style.display = 'none';
         document.getElementById('preview-outer').style.display = 'none';
         clearLog();
     });
