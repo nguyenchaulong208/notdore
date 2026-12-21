@@ -409,10 +409,64 @@ function buildColPanel() {
 }
 
 // ── Preview rendering ──────────────────────────────────────────────────────────
+const ROWS_PER_PAGE = 50;
+let currentPage = 1;
+
+function renderPagination(totalRows) {
+    const totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
+    if (totalPages <= 1) {
+        document.getElementById('pagination-outer').style.display = 'none';
+        document.getElementById('preview-note').textContent = '';
+        return;
+    }
+    document.getElementById('pagination-outer').style.display = 'block';
+    document.getElementById('preview-note').textContent = `Trang ${currentPage}/${totalPages} — ${totalRows} dòng`;
+    const ctr = document.getElementById('pagination-controls');
+    let html = '';
+    // Prev button
+    html += `<button class="hd-btn" data-action="prev" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left me-1"></i>Trước</button>`;
+    // Page buttons
+    const maxButtons = 7;
+    let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+    let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+    if (endPage - startPage < maxButtons - 1) startPage = Math.max(1, endPage - maxButtons + 1);
+    if (startPage > 1) {
+        html += `<button class="hd-btn" data-page="1">1</button>`;
+        if (startPage > 2) html += `<span style="padding:0 4px;color:var(--hd-muted)">…</span>`;
+    }
+    for (let p = startPage; p <= endPage; p++) {
+        const active = p === currentPage ? 'primary' : '';
+        html += `<button class="hd-btn ${active}" data-page="${p}">${p}</button>`;
+    }
+    if (endPage < totalPages) {
+        if (endPage < totalPages - 1) html += `<span style="padding:0 4px;color:var(--hd-muted)">…</span>`;
+        html += `<button class="hd-btn" data-page="${totalPages}">${totalPages}</button>`;
+    }
+    // Next button
+    html += `<button class="hd-btn" data-action="next" ${currentPage === totalPages ? 'disabled' : ''}>Sau<i class="fas fa-chevron-right ms-1"></i></button>`;
+    ctr.innerHTML = html;
+
+    // Event delegation
+    ctr.querySelectorAll('.hd-btn').forEach(btn => {
+        if (btn.disabled) return;
+        btn.addEventListener('click', () => {
+            const page = Number(btn.dataset.page);
+            const action = btn.dataset.action;
+            if (page) { currentPage = page; renderPreview(); }
+            else if (action === 'prev' && currentPage > 1) { currentPage--; renderPreview(); }
+            else if (action === 'next' && currentPage < totalPages) { currentPage++; renderPreview(); }
+        });
+    });
+}
+
 function renderPreview() {
-    const MAX = 200;
     const cols = getVisibleCols();
-    const rows = allRows.slice(0, MAX);
+    const totalPages = Math.ceil(allRows.length / ROWS_PER_PAGE);
+    if (currentPage < 1) currentPage = 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * ROWS_PER_PAGE;
+    const end = Math.min(start + ROWS_PER_PAGE, allRows.length);
+    const rows = allRows.slice(start, end);
 
     document.getElementById('preview-thead').innerHTML = `<tr>${cols.map(c => {
         const cls = [isNumericCol(c) ? 'num' : '', !DEFAULT_VISIBLE.has(c) ? 'th-extra' : ''].filter(Boolean).join(' ');
@@ -429,10 +483,7 @@ function renderPreview() {
         }).join('')}</tr>`
     ).join('');
 
-    document.getElementById('preview-note').textContent = allRows.length > MAX
-        ? `(hiển thị ${MAX}/${allRows.length} dòng — xuất Excel để xem tất cả)`
-        : '';
-    document.getElementById('preview-outer').style.display = 'block';
+    renderPagination(allRows.length);
     buildColPanel();
 }
 
