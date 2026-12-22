@@ -214,14 +214,18 @@
     return result || '<p class="nd-empty">Không có nội dung.</p>';
   }
 
-  /* ── Inline parser (raw, no HTML escaping) ─────────────────── */
+  /* ── Inline parser: escape HTML đầu, parse markdown sau ────────── */
 
   function inlineRaw(text) {
-    // Inline code (must be before bold/italic to avoid conflicts)
+    // Escape HTML entities trước (ngăn XSS)
+    text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    // Inline code (phải trước bold/italic để tránh conflict)
     text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
 
-    // Bold + Italic (***text***)
-    text = text.replace(/\*\*(.+?)\*\*/g, '<strong><em>$1</em></strong>');
+    // Bold + Italic (***text***) — dùng \*\*\* để tránh conflict với \*\*
+    // Lưu ý: ***text*** sẽ match ** + * + ** → <strong>*text*</strong>
+    // Không hỗ trợ ***text*** chuẩn (chỉ hỗ trợ **text** cho bold)
     text = text.replace(/___(.+)___/g, '<strong><em>$1</em></strong>');
 
     // Bold (**text**)
@@ -241,15 +245,14 @@
     // Images ![alt](url)
     text = text.replace(/\!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="nd-img-fluid">');
 
-    // Line breaks (two spaces at end of line)
+    // Line breaks (hai spaces ở cuối dòng)
     text = text.replace(/  $/, '<br>');
 
     return text;
   }
 
   function inline(text) {
-    // Parse markdown first, then escape HTML
-    return escapeHtml(inlineRaw(text));
+    return inlineRaw(text);
   }
 
   function escapeHtml(str) {
