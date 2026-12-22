@@ -333,17 +333,17 @@ function formatBytes(b) {
 }
 
 // ── Logging ────────────────────────────────────────────────────────────────────
-const LOG_BATCH = 10;
-let logRendered = 0;
+let logCount = 0;
 
 function log(msg, type = 'info') {
     errorLog.push({ msg, type });
+    logCount++;
     renderLog();
 }
 
 function clearLog() {
     errorLog = [];
-    logRendered = 0;
+    logCount = 0;
     const box = document.getElementById('log-box');
     if (box) {
         box.innerHTML = '';
@@ -357,20 +357,20 @@ function renderLog() {
     const box = document.getElementById('log-box');
     if (!box || !errorLog.length) return;
     box.style.display = 'block';
-    let logWrap = document.getElementById('btn-toggle-log-wrap');
 
-    const next = logRendered;
-    const end = Math.min(next + LOG_BATCH, errorLog.length);
-    let html = '';
-    for (let i = next; i < end; i++) {
+    // Chỉ append entry mới, không render lại toàn bộ
+    const lastRendered = box.children.length;
+    for (let i = lastRendered; i < errorLog.length; i++) {
         const icon = errorLog[i].type === 'err' ? '🔴' : '🟢';
-        html += `<div class="nd-log-entry">${icon} ${errorLog[i].msg}</div>`;
+        const div = document.createElement('div');
+        div.className = 'nd-log-entry';
+        div.textContent = `${icon} ${errorLog[i].msg}`;
+        box.appendChild(div);
     }
-    box.insertAdjacentHTML('beforeend', html);
-    logRendered = end;
     box.scrollTop = box.scrollHeight;
 
-    // Toggle button
+    // Toggle button (tạo 1 lần, cập nhật text)
+    let logWrap = document.getElementById('btn-toggle-log-wrap');
     if (!logWrap) {
         logWrap = document.createElement('div');
         logWrap.id = 'btn-toggle-log-wrap';
@@ -378,29 +378,24 @@ function renderLog() {
         const btn = document.createElement('button');
         btn.className = 'hd-btn';
         btn.addEventListener('click', toggleLog);
-        btn.setAttribute('data-hdlog', '1');
         btn.innerHTML = '<i class="fas fa-chevron-down me-1"></i>Xem log';
         logWrap.appendChild(btn);
         box.after(logWrap);
     }
     const logBtn = logWrap.querySelector('button');
     if (logBtn) {
-        logBtn.innerHTML = `<i class="fas fa-chevron-${logRendered >= errorLog.length ? 'up' : 'down'} me-1"></i>Xem log (${errorLog.length} entry)`;
+        logBtn.innerHTML = `<i class="fas fa-chevron-${logCount >= errorLog.length ? 'up' : 'down'} me-1"></i>Xem log (${errorLog.length} entry)`;
     }
 }
 
 function toggleLog() {
-    if (logRendered < errorLog.length) {
-        logRendered = 0;
-        const box = document.getElementById('log-box');
-        if (box) box.innerHTML = '';
-    }
+    const box = document.getElementById('log-box');
+    if (box) box.innerHTML = '';
     renderLog();
 }
 
 // ── File list ──────────────────────────────────────────────────────────────────
-const FILE_BATCH = 10;
-let fileRendered = 0;
+const MAX_PREVIEW_FILES = 4;
 
 function updateFileList() {
     const wrap = document.getElementById('file-list-wrap');
@@ -413,10 +408,9 @@ function updateFileList() {
 
 function renderFileList() {
     const list = document.getElementById('file-list');
-    const next = fileRendered;
-    const end = Math.min(next + FILE_BATCH, selectedFiles.length);
+    const count = Math.min(selectedFiles.length, MAX_PREVIEW_FILES);
     let html = '';
-    for (let i = next; i < end; i++) {
+    for (let i = 0; i < count; i++) {
         const f = selectedFiles[i];
         html += `<li class="nd-file-item">
             <i class="fas fa-file-code me-1"></i>
@@ -425,35 +419,10 @@ function renderFileList() {
             <button class="nd-file-remove" data-idx="${i}" title="Xóa file này"><i class="fas fa-times"></i></button>
         </li>`;
     }
-    list.insertAdjacentHTML('beforeend', html);
-    fileRendered = end;
-
-    // Nút xem thêm (dùng createElement + addEventListener, không innerHTML onclick)
-    let loadMore = document.getElementById('btn-file-load-more');
-    if (end < selectedFiles.length) {
-        if (!loadMore) {
-            loadMore = document.createElement('div');
-            loadMore.id = 'btn-file-load-more';
-            loadMore.style.cssText = 'text-align:center;margin:8px 0';
-            const btn = document.createElement('button');
-            btn.className = 'hd-btn';
-            btn.addEventListener('click', loadMoreFiles);
-            btn.textContent = `Xem thêm (${selectedFiles.length - end} files)`;
-            loadMore.appendChild(btn);
-            document.getElementById('file-list-wrap').appendChild(loadMore);
-        } else {
-            loadMore.querySelector('button').textContent = `Xem thêm (${selectedFiles.length - end} files)`;
-        }
-        loadMore.style.display = '';
-    } else if (loadMore) {
-        loadMore.style.display = 'none';
+    if (selectedFiles.length > MAX_PREVIEW_FILES) {
+        html += `<li class="nd-file-item nd-file-ellipsis"><i class="fas fa-ellipsis-h me-1"></i><span>${selectedFiles.length - MAX_PREVIEW_FILES} file khác</span></li>`;
     }
-}
-
-function loadMoreFiles() {
-    fileRendered = 0;
-    document.getElementById('file-list').innerHTML = '';
-    renderFileList();
+    list.innerHTML = html;
 }
 
 function addFiles(files) {
@@ -864,11 +833,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btn-clear').addEventListener('click', () => {
         selectedFiles = []; allRows = []; errorLog = [];
-        fileRendered = 0; logRendered = 0;
-        const fl = document.getElementById('file-list');
-        if (fl) fl.innerHTML = '';
-        const fm = document.getElementById('btn-file-load-more');
-        if (fm) fm.remove();
         updateFileList();
         document.getElementById('btn-run').disabled = true;
         document.getElementById('btn-export').disabled = true;
