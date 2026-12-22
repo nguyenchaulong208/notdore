@@ -203,7 +203,7 @@
   const tools = [
     // ── Địa dư ──
     {
-      name: 'Địa dư hành chính',
+      name: 'Địa giới hành chính',
       description: 'Tra cứu thông tin hành chính Việt Nam — tỉnh, huyện, xã; xem cơ quan BHXH, thuế, hải quan',
       icon: 'fa-landmark',
       categoryId: 'invoice',
