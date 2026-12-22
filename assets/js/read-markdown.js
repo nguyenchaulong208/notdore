@@ -27,9 +27,17 @@
     // Chuẩn hóa line endings
     let html = md.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-    // Code blocks (fenced with ```)
+    // Code blocks: collect them first, then replace with placeholders
+    // This prevents the line-by-line parser from breaking up the code content
+    const codeBlocks = [];
+    let codeIdx = 0;
+    const CODE_PLACEHOLDER = `__CODEBLOCK_${codeIdx}__`;
+
     html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
-      return `<pre><code class="language-${lang}">${escapeHtml(code.trim())}</code></pre>`;
+      const placeholder = `{{CODEBLOCK_${codeIdx}}}`;
+      codeBlocks.push({ lang, content: code.trim() });
+      codeIdx++;
+      return placeholder;
     });
 
     // Xử lý từng dòng
@@ -41,6 +49,7 @@
     let inTable = false;
     let tableRows = '';
     let tableHeaders = '';
+    let blockquoteContent = '';
 
     const closeList = () => {
       if (inOrdered) result += '</ol>';
@@ -50,8 +59,11 @@
     };
 
     const closeBlockquote = () => {
-      if (inBlockquote) result += '</blockquote>';
+      if (inBlockquote && blockquoteContent.trim()) {
+        result += `<blockquote>${blockquoteContent}</blockquote>`;
+      }
       inBlockquote = false;
+      blockquoteContent = '';
     };
 
     const closeTable = () => {
@@ -66,17 +78,26 @@
     for (let i = 0; i < lines.length; i++) {
       let line = lines[i];
 
+      // Skip placeholder lines (they're just markers)
+      if (/^\{\{CODEBLOCK_\d+\}\}$/.test(line.trim())) {
+        // Just a placeholder, will be restored later
+        result += line;
+        continue;
+      }
+
       // Empty line
       if (line.trim() === '') {
         closeList();
         closeBlockquote();
         closeTable();
-        if (result) result += '<br>';
         continue;
       }
 
-      // Code block already handled
-      if (line.startsWith('```')) continue;
+      // Horizontal rule (trailing dashes, exactly 3+)
+      if (/^[\s]*-{3,}[\s]*$/.test(line)) {
+        closeList(); closeBlockquote(); closeTable();
+        result += '<hr>'; continue;
+      }
 
       // Headers
       if (line.startsWith('###### ')) {
@@ -107,11 +128,21 @@
       // Blockquote
       if (line.startsWith('> ')) {
         closeList(); closeTable();
-        if (!inBlockquote) {
-          result += '<blockquote>';
-          inBlockquote = true;
+        inBlockquote = true;
+        // Collect all blockquote lines, then parse inline at end
+        let bqLine = line.slice(2);
+        // Look ahead for continuation lines (starting with >)
+        while (i + 1 < lines.length) {
+          const nextLine = lines[i + 1];
+          if (nextLine.startsWith('> ')) {
+            bqLine += '\n' + nextLine.slice(2);
+            i++;
+          } else {
+            break;
+          }
         }
-        result += `<p>${inline(line.slice(2))}</p>`; continue;
+        blockquoteContent += `<p>${inline(bqLine)}</p>`;
+        continue;
       } else if (inBlockquote) {
         closeBlockquote();
       }
@@ -146,27 +177,25 @@
       if (line.trim().startsWith('|')) {
         closeBlockquote(); closeList();
         inTable = true;
-        const cells = line.split('|').filter(c => c.trim()).slice(1, -1);
+        // Always slice first and last (handles | headers and bare headers)
+        const cells = line.split('|').slice(1, -1).map(c => c.trim());
         if (!tableHeaders) {
-          tableHeaders = cells.map(c => `<th>${inline(c.trim())}</th>`).join('');
+          tableHeaders = cells.map(c => `<th>${inline(c)}</th>`).join('');
+          const headerCount = cells.length;
           continue;
         }
         if (line.includes('---')) continue; // separator row
-        const rowCells = cells.map(c => `<td>${inline(c.trim())}</td>`).join('');
+        // Pad row to match header column count
+        while (cells.length < headerCount) cells.push('');
+        const rowCells = cells.map(c => `<td>${inline(c)}</td>`).join('');
         tableRows += `<tr>${rowCells}</tr>`;
         continue;
       } else if (inTable) {
         closeTable();
       }
 
-      // Horizontal rule
-      if (/^[\s]*[-*_][\s]*[-*_][\s]*[-*_]/.test(line)) {
-        closeList(); closeBlockquote(); closeTable();
-        result += '<hr>'; continue;
-      }
-
       // Paragraph
-      closeList(); closeBlockquote(); closeTable();
+      closeBlockquote(); closeTable();
       result += `<p>${inline(line)}</p>`;
     }
 
@@ -174,41 +203,53 @@
     closeBlockquote();
     closeTable();
 
+    // Restore code block placeholders to actual HTML
+    for (let i = 0; i < codeBlocks.length; i++) {
+      const cb = codeBlocks[i];
+      const placeholder = `{{CODEBLOCK_${i}}}`;
+      const codeHtml = `<pre><code class="language-${cb.lang}">${escapeHtml(cb.content)}</code></pre>`;
+      result = result.replace(placeholder, codeHtml);
+    }
+
     return result || '<p class="nd-empty">Không có nội dung.</p>';
   }
 
-  function inline(text) {
-    // Escape HTML
-    text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  /* ── Inline parser (raw, no HTML escaping) ─────────────────── */
 
-    // Inline code
+  function inlineRaw(text) {
+    // Inline code (must be before bold/italic to avoid conflicts)
     text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
 
-    // Bold + Italic
-    text = text.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+    // Bold + Italic (***text***)
+    text = text.replace(/\*\*(.+?)\*\*/g, '<strong><em>$1</em></strong>');
     text = text.replace(/___(.+)___/g, '<strong><em>$1</em></strong>');
 
-    // Bold
+    // Bold (**text**)
     text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     text = text.replace(/__(.+)__/g, '<strong>$1</strong>');
 
-    // Italic
+    // Italic (*text*)
     text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
     text = text.replace(/_(.+?)_/g, '<em>$1</em>');
 
-    // Strikethrough
+    // Strikethrough (~text~)
     text = text.replace(/~~(.+?)~~/g, '<del>$1</del>');
 
-    // Links
+    // Links [text](url)
     text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
-    // Images
-    text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="nd-img-fluid">');
+    // Images ![alt](url)
+    text = text.replace(/\!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="nd-img-fluid">');
 
-    // Line breaks
+    // Line breaks (two spaces at end of line)
     text = text.replace(/  $/, '<br>');
 
     return text;
+  }
+
+  function inline(text) {
+    // Parse markdown first, then escape HTML
+    return escapeHtml(inlineRaw(text));
   }
 
   function escapeHtml(str) {
