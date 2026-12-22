@@ -268,6 +268,15 @@
       tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'],
       external: false,
     },
+    {
+      name: 'Đọc file Markdown',
+      description: 'Xem, định dạng và in file Markdown — chọn file, dán nội dung, hoặc tạo mẫu; xuất HTML, PDF qua in',
+      icon: 'fa-file-lines',
+      categoryId: 'file',
+      url: 'tools/read-markdown.html',
+      tags: ['markdown', 'md', 'đọc file', 'xem trước'],
+      external: false,
+    },
     // ── Hóa đơn ──
     {
       name: 'Tra cứu hóa đơn',
