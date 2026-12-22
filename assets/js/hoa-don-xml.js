@@ -349,36 +349,43 @@ function clearLog() {
         box.innerHTML = '';
         box.style.display = 'none';
     }
-    const btn = document.getElementById('btn-toggle-log');
-    if (btn) btn.style.display = 'none';
+    const logWrap = document.getElementById('btn-toggle-log-wrap');
+    if (logWrap) logWrap.remove();
 }
 
 function renderLog() {
     const box = document.getElementById('log-box');
     if (!box || !errorLog.length) return;
     box.style.display = 'block';
-    const btn = document.getElementById('btn-toggle-log');
+    let logWrap = document.getElementById('btn-toggle-log-wrap');
 
     const next = logRendered;
     const end = Math.min(next + LOG_BATCH, errorLog.length);
     let html = '';
     for (let i = next; i < end; i++) {
         const icon = errorLog[i].type === 'err' ? '🔴' : '🟢';
-        html += `<div>${icon} ${errorLog[i].msg}</div>`;
+        html += `<div class="nd-log-entry">${icon} ${errorLog[i].msg}</div>`;
     }
     box.insertAdjacentHTML('beforeend', html);
     logRendered = end;
     box.scrollTop = box.scrollHeight;
 
     // Toggle button
-    if (!btn) {
-        const wrap = document.createElement('div');
-        wrap.style.cssText = 'text-align:center;margin:8px 0';
-        wrap.id = 'btn-toggle-log';
-        wrap.innerHTML = `<button class="hd-btn" onclick="toggleLog()"><i class="fas fa-chevron-down me-1"></i>Xem log (${errorLog.length} entry)</button>`;
-        box.after(wrap);
-    } else {
-        btn.querySelector('span').textContent = `Xem log (${errorLog.length} entry)`;
+    if (!logWrap) {
+        logWrap = document.createElement('div');
+        logWrap.id = 'btn-toggle-log-wrap';
+        logWrap.style.cssText = 'text-align:center;margin:8px 0';
+        const btn = document.createElement('button');
+        btn.className = 'hd-btn';
+        btn.addEventListener('click', toggleLog);
+        btn.setAttribute('data-hdlog', '1');
+        btn.innerHTML = '<i class="fas fa-chevron-down me-1"></i>Xem log';
+        logWrap.appendChild(btn);
+        box.after(logWrap);
+    }
+    const logBtn = logWrap.querySelector('button');
+    if (logBtn) {
+        logBtn.innerHTML = `<i class="fas fa-chevron-${logRendered >= errorLog.length ? 'up' : 'down'} me-1"></i>Xem log (${errorLog.length} entry)`;
     }
 }
 
@@ -421,15 +428,21 @@ function renderFileList() {
     list.insertAdjacentHTML('beforeend', html);
     fileRendered = end;
 
-    // Nút xem thêm
+    // Nút xem thêm (dùng createElement + addEventListener, không innerHTML onclick)
     let loadMore = document.getElementById('btn-file-load-more');
     if (end < selectedFiles.length) {
         if (!loadMore) {
-            const after = document.createElement('div');
-            after.id = 'btn-file-load-more';
-            after.style.cssText = 'text-align:center;margin:8px 0';
-            after.innerHTML = `<button class="hd-btn" onclick="loadMoreFiles()"><i class="fas fa-plus me-1"></i>Xem thêm (${selectedFiles.length - end} files)</button>`;
-            document.getElementById('file-list-wrap').appendChild(after);
+            loadMore = document.createElement('div');
+            loadMore.id = 'btn-file-load-more';
+            loadMore.style.cssText = 'text-align:center;margin:8px 0';
+            const btn = document.createElement('button');
+            btn.className = 'hd-btn';
+            btn.addEventListener('click', loadMoreFiles);
+            btn.textContent = `Xem thêm (${selectedFiles.length - end} files)`;
+            loadMore.appendChild(btn);
+            document.getElementById('file-list-wrap').appendChild(loadMore);
+        } else {
+            loadMore.querySelector('button').textContent = `Xem thêm (${selectedFiles.length - end} files)`;
         }
         loadMore.style.display = '';
     } else if (loadMore) {
@@ -527,19 +540,25 @@ function renderPreview() {
             : `${allRows.length} dòng`;
 
     // Load more button nếu còn data
-    let loadBtn = document.getElementById('btn-load-more');
+    let loadMore = document.getElementById('btn-load-more');
     if (end < allRows.length) {
-        if (!loadBtn) {
+        if (!loadMore) {
             const wrap = document.querySelector('.hd-table-wrap');
-            loadBtn = document.createElement('div');
-            loadBtn.id = 'btn-load-more';
-            loadBtn.style.cssText = 'text-align:center;margin:12px 0 4px';
-            loadBtn.innerHTML = `<button class="hd-btn primary" onclick="loadMoreRows()"><i class="fas fa-plus me-1"></i>Tải thêm (${allRows.length - end} dòng còn lại)</button>`;
-            wrap.after(loadBtn);
+            loadMore = document.createElement('div');
+            loadMore.id = 'btn-load-more';
+            loadMore.style.cssText = 'text-align:center;margin:12px 0 4px';
+            const btn = document.createElement('button');
+            btn.className = 'hd-btn primary';
+            btn.addEventListener('click', loadMoreRows);
+            btn.textContent = `Tải thêm (${allRows.length - end} dòng còn lại)`;
+            loadMore.appendChild(btn);
+            wrap.after(loadMore);
+        } else {
+            loadMore.querySelector('button').textContent = `Tải thêm (${allRows.length - end} dòng còn lại)`;
         }
-        loadBtn.style.display = '';
-    } else if (loadBtn) {
-        loadBtn.style.display = 'none';
+        loadMore.style.display = '';
+    } else if (loadMore) {
+        loadMore.style.display = 'none';
     }
 
     buildColPanel();
