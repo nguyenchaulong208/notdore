@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+    <link rel="icon" href="../favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đọc file Markdown — NotDore</title>
+    <meta name="description" content="Xem, định dạng và in file Markdown — chọn file, dán nội dung, hoặc tạo mẫu; xuất HTML, PDF qua in">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NotDore">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="Đọc file Markdown — NotDore">
+    <meta property="og:description" content="Xem, định dạng và in file Markdown — chọn file, dán nội dung, hoặc tạo mẫu; xuất HTML, PDF qua in">
+    <meta property="og:url" content="https://www.notdore.io.vn/tools/read-markdown">
+    <meta property="og:image" content="https://www.notdore.io.vn/assets/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Đọc file Markdown — NotDore">
+    <meta name="twitter:description" content="Xem, định dạng và in file Markdown — chọn file, dán nội dung, hoặc tạo mẫu; xuất HTML, PDF qua in">
+    <meta name="twitter:image" content="https://www.notdore.io.vn/assets/images/og-image.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../assets/css/notdore.css">
+  <link rel="stylesheet" href="../assets/css/tools.css">
+    <meta name="google-adsense-account" content="ca-pub-9767208027997083">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9767208027997083" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="anime-container">
+    <header class="anime-header">
+      <a class="anime-brand" href="../index.html">
+      <div class="anime-brand-text">
+        <span class="brand-fragment">Not</span>
+        <span class="brand-fragment brand-fragment--main">Dore</span>
+      </div>
+    </a>
+      <nav class="anime-nav" aria-label="Điều hướng chính">
+        <a href="../index.html" class="anime-nav-link" aria-current="page">Công cụ</a>
+        <a href="../library.html" class="anime-nav-link">Thư viện</a>
+        <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+      </nav>
+    </header>
+
+    <main class="site-section">
+      <div class="container nd-container nd-container--form">
+        <h1 class="site-section-heading">Đọc file Markdown</h1>
+        <p class="site-section-sub">Xem file Markdown đã định dạng — chọn file, dán nội dung, hoặc tạo mẫu nhanh</p>
+
+        <!-- Input controls -->
+        <div class="nd-panel">
+          <h3 class="nd-heading nd-heading--lg">Nhập nội dung</h3>
+
+          <div class="nd-mb-1">
+            <label class="nd-label nd-label--md">Chọn file .md hoặc .markdown</label>
+            <div class="nd-file-drop" id="md-dropzone" tabindex="0" role="button" aria-label="Kéo thả file Markdown vào đây">
+              <i class="fas fa-file-lines me-2"></i>
+              <span id="md-file-status">Kéo thả file vào đây hoặc bấm chọn</span>
+              <input id="md-file-input" type="file" accept=".md,.markdown,.txt" style="display:none">
+            </div>
+          </div>
+
+          <div class="nd-mb-1">
+            <label class="nd-label nd-label--md">Hoặc dán nội dung Markdown</label>
+            <textarea id="md-textarea" class="nd-form-control nd-form-control--lg" rows="10" placeholder="Dán nội dung Markdown tại đây..."></textarea>
+          </div>
+
+          <div class="nd-mb-1">
+            <button id="md-parse-btn" class="btn-primary-nd nd-btn-block">
+              <i class="fas fa-eye me-1"></i> Hiển thị
+            </button>
+            <button id="md-sample-btn" class="btn-outline-nd nd-btn-block mt-2">
+              <i class="fas fa-file me-1"></i> Tạo mẫu
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div id="md-preview-wrap" class="is-hidden">
+          <div class="nd-panel-bar">
+            <h3 class="nd-heading nd-heading--flush">Xem trước</h3>
+            <div class="nd-actions">
+              <button id="md-copy-btn" class="btn-outline-nd nd-btn-xs">
+                <i class="fas fa-copy me-1"></i> Copy HTML
+              </button>
+              <button id="md-print-btn" class="btn-outline-nd nd-btn-xs">
+                <i class="fas fa-print me-1"></i> In / PDF
+              </button>
+            </div>
+          </div>
+          <div id="md-preview" class="nd-output nd-md-preview"></div>
+        </div>
+      </div>
+    <section class="nd-guide" aria-labelledby="guide-title">
+      <h2 class="nd-guide-title" id="guide-title"><i class="fas fa-book-open" aria-hidden="true"></i> Hướng dẫn chi tiết</h2>
+      <div class="nd-guide-body">
+<p>Markdown là định dạng văn bản nhẹ, phổ biến để viết tài liệu, ghi chú, README và bài blog. Nếu bạn cần xem trước định dạng, xuất HTML hoặc in file, công cụ đọc Markdown trên NotDore sẽ giúp bạn ngay tại trang <a href="../tools/read-markdown.html">Đọc file Markdown</a>.</p>
+
+            <h2>Cách dùng công cụ</h2>
+            <ol>
+              <li>Mở trang công cụ đọc Markdown.</li>
+              <li>Kéo thả file .md/.markdown vào vùng chọn, hoặc dán nội dung vào ô textarea.</li>
+              <li>Bấm "Hiển thị" để xem bản định dạng, hoặc "Tạo mẫu" để xem ví dụ.</li>
+              <li>Sao chép HTML hoặc in/PDF từ bản xem trước.</li>
+            </ol>
+
+            <h2>Định dạng Markdown được hỗ trợ</h2>
+            <p>Công cụ này hỗ trợ Markdown cốt lõi: tiêu đề (h1–h6), in đậm, in nghiêng, danh sách có số và không số, liên kết, ảnh, khối trích dẫn, mã code, bảng cơ bản.</p>
+
+            <h2>Lưu ý khi dùng</h2>
+            <p>Markdown không hỗ trợ mọi định dạng của LaTeX hay HTML. Nếu bạn cần công thức toán học phức tạp, hãy dùng công cụ khác hoặc chuyển sang LaTeX.</p>
+            <p>Nội dung được xử lý hoàn toàn trên trình duyệt — không gửi file lên máy chủ.</p>
+
+            <h2>Câu hỏi thường gặp</h2>
+            <p><strong>Có giới hạn dung lượng file không?</strong><br>Giới hạn ở dung lượng RAM trình duyệt. File quá lớn (>10MB) có thể chậm.</p>
+            <p><strong>Công cụ có lưu file không?</strong><br>Không. File chỉ hiển thị tạm thời trên trình duyệt.</p>
+            <p><strong>Có xuất file PDF được không?</strong><br>Có — dùng chức năng "In / PDF", chọn "Save as PDF" trong hộp thoại in.</p>
+
+            <div class="nd-callout">
+              <strong>Lưu ý:</strong> công cụ hiển thị Markdown cơ bản. Không hỗ trợ MathJax, Mermaid, hay các extension nâng cao.
+            </div>
+      </div>
+    </section>
+    </main>
+
+    <footer class="anime-footer">
+      <p>NotDore.</p>
+      <p>
+        <a href="../index.html">Trang chủ</a> ·
+        <a href="../about.html">Giới thiệu</a> ·
+        <a href="../privacy.html">Chính sách bảo mật</a> ·
+        <a href="../contact.html">Liên hệ</a>
+      </p>
+    <span id="online-badge" class="nd-online-badge" title="Số người đang trực tuyến (cập nhật mỗi 15 giây)"><i class="fas fa-signal" aria-hidden="true"></i><span class="nd-online-num">&hellip;</span></span>
+      </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="../assets/js/read-markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/config.js"></script>
+      <script src="../assets/js/online-counter.js"></script>
+  </body>
+</html>

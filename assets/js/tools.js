@@ -203,7 +203,7 @@
   const tools = [
     // ── Địa dư ──
     {
-      name: 'Địa dư hành chính',
+      name: 'Địa giới hành chính',
       description: 'Tra cứu thông tin hành chính Việt Nam — tỉnh, huyện, xã; xem cơ quan BHXH, thuế, hải quan',
       icon: 'fa-landmark',
       categoryId: 'invoice',
@@ -266,6 +266,15 @@
       categoryId: 'file',
       url: 'tools/pdf-password.html',
       tags: ['password', 'pdf', 'mật khẩu', 'ngẫu nhiên'],
+      external: false,
+    },
+    {
+      name: 'Đọc file Markdown',
+      description: 'Xem, định dạng và in file Markdown — chọn file, dán nội dung, hoặc tạo mẫu; xuất HTML, PDF qua in',
+      icon: 'fa-file-lines',
+      categoryId: 'file',
+      url: 'tools/read-markdown.html',
+      tags: ['markdown', 'md', 'đọc file', 'xem trước'],
       external: false,
     },
     // ── Hóa đơn ──
