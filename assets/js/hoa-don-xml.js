@@ -408,94 +408,95 @@ function buildColPanel() {
     });
 }
 
-// ── Preview rendering ──────────────────────────────────────────────────────────
-const ROWS_PER_PAGE = 50;
-let currentPage = 1;
-
-function renderPagination(totalRows) {
-    const totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
-    if (totalPages <= 1) {
-        const po = document.getElementById('pagination-outer');
-        const pn = document.getElementById('preview-note');
-        if (po) po.style.display = 'none';
-        if (pn) pn.textContent = '';
-        return;
-    }
-    if (document.getElementById('pagination-outer')) document.getElementById('pagination-outer').style.display = 'block';
-    if (document.getElementById('preview-note')) document.getElementById('preview-note').textContent = `Trang ${currentPage}/${totalPages} — ${totalRows} dòng`;
-    const ctr = document.getElementById('pagination-controls');
-    if (!ctr) return;
-    let html = '';
-    // Prev button
-    html += `<button class="hd-btn" data-action="prev" ${currentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left me-1"></i>Trước</button>`;
-    // Page buttons
-    const maxButtons = 7;
-    let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
-    let endPage = Math.min(totalPages, startPage + maxButtons - 1);
-    if (endPage - startPage < maxButtons - 1) startPage = Math.max(1, endPage - maxButtons + 1);
-    if (startPage > 1) {
-        html += `<button class="hd-btn" data-page="1">1</button>`;
-        if (startPage > 2) html += `<span style="padding:0 4px;color:var(--hd-muted)">…</span>`;
-    }
-    for (let p = startPage; p <= endPage; p++) {
-        const active = p === currentPage ? 'primary' : '';
-        html += `<button class="hd-btn ${active}" data-page="${p}">${p}</button>`;
-    }
-    if (endPage < totalPages) {
-        if (endPage < totalPages - 1) html += `<span style="padding:0 4px;color:var(--hd-muted)">…</span>`;
-        html += `<button class="hd-btn" data-page="${totalPages}">${totalPages}</button>`;
-    }
-    // Next button
-    html += `<button class="hd-btn" data-action="next" ${currentPage === totalPages ? 'disabled' : ''}>Sau<i class="fas fa-chevron-right ms-1"></i></button>`;
-    ctr.innerHTML = html;
-
-    // Event delegation
-    ctr.querySelectorAll('.hd-btn').forEach(btn => {
-        if (btn.disabled) return;
-        btn.addEventListener('click', () => {
-            const page = Number(btn.dataset.page);
-            const action = btn.dataset.action;
-            if (page) { currentPage = page; renderPreview(); }
-            else if (action === 'prev' && currentPage > 1) { currentPage--; renderPreview(); }
-            else if (action === 'next' && currentPage < totalPages) { currentPage++; renderPreview(); }
-        });
-    });
-}
+// ── Preview rendering (scroll + load more) ─────────────────────────────────────
+const LOAD_BATCH = 100;
+let renderedUntil = 0;
 
 function renderPreview() {
     const cols = getVisibleCols();
-    const totalPages = Math.ceil(allRows.length / ROWS_PER_PAGE);
-    if (currentPage < 1) currentPage = 1;
-    if (currentPage > totalPages) currentPage = totalPages;
-    const start = (currentPage - 1) * ROWS_PER_PAGE;
-    const end = Math.min(start + ROWS_PER_PAGE, allRows.length);
-    const rows = allRows.slice(start, end);
+    allRows = allRows || [];
 
     document.getElementById('preview-outer').style.display = 'block';
 
-    document.getElementById('preview-thead').innerHTML = `<tr>${cols.map(c => {
+    // Header (luôn render lại vì cột có thể thay đổi)
+    const thead = document.getElementById('preview-thead');
+    thead.innerHTML = `<tr>${cols.map(c => {
         const cls = [isNumericCol(c) ? 'num' : '', !DEFAULT_VISIBLE.has(c) ? 'th-extra' : ''].filter(Boolean).join(' ');
         return `<th class="${cls}">${esc(c)}</th>`;
     }).join('')}</tr>`;
 
-    document.getElementById('preview-tbody').innerHTML = rows.map(r =>
-        `<tr>${cols.map(c => {
+    // Append rows (giữ lại rows cũ, thêm tiếp)
+    const tbody = document.getElementById('preview-tbody');
+    const next = renderedUntil;
+    const end = Math.min(next + LOAD_BATCH, allRows.length);
+    let html = '';
+    for (let i = next; i < end; i++) {
+        const r = allRows[i];
+        html += `<tr>${cols.map(c => {
             const isNum = isNumericCol(c);
             const isExtra = !DEFAULT_VISIBLE.has(c);
             const display = isNum ? formatNumberVN(r[c], c) : esc(r[c]);
             const cls = [isNum ? 'num' : '', isExtra ? 'td-extra' : ''].filter(Boolean).join(' ');
             return `<td class="${cls}">${display}</td>`;
-        }).join('')}</tr>`
-    ).join('');
+        }).join('')}</tr>`;
+    }
+    tbody.insertAdjacentHTML('beforeend', html);
+    renderedUntil = end;
 
-    renderPagination(allRows.length);
+    // Note
+    document.getElementById('preview-note').textContent =
+        allRows.length > LOAD_BATCH
+            ? `Đã hiện ${end}/${allRows.length} dòng — cuộn xuống để tải tiếp`
+            : `${allRows.length} dòng`;
+
+    // Load more button nếu còn data
+    let loadBtn = document.getElementById('btn-load-more');
+    if (end < allRows.length) {
+        if (!loadBtn) {
+            const wrap = document.querySelector('.hd-table-wrap');
+            loadBtn = document.createElement('div');
+            loadBtn.id = 'btn-load-more';
+            loadBtn.style.cssText = 'text-align:center;margin:12px 0 4px';
+            loadBtn.innerHTML = `<button class="hd-btn primary" onclick="loadMoreRows()"><i class="fas fa-plus me-1"></i>Tải thêm (${allRows.length - end} dòng còn lại)</button>`;
+            wrap.after(loadBtn);
+        }
+        loadBtn.style.display = '';
+    } else if (loadBtn) {
+        loadBtn.style.display = 'none';
+    }
+
     buildColPanel();
 }
+
+function loadMoreRows() {
+    renderPreview();
+}
+
+// Auto-load when scrolling near bottom (debounce)
+(function initScrollLoad() {
+    const wrap = document.querySelector('.hd-table-wrap');
+    if (!wrap) return;
+    let ticking = false;
+    wrap.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const { scrollTop, scrollHeight, clientHeight } = wrap;
+            if (scrollHeight - scrollTop - clientHeight < 200 && renderedUntil < allRows.length) {
+                renderPreview();
+            }
+            ticking = false;
+        });
+    });
+})();
 
 // ── Main processing ────────────────────────────────────────────────────────────
 async function processFiles() {
     allRows = [];
     errorLog = [];
+    renderedUntil = 0;
+    const tbody = document.getElementById('preview-tbody');
+    if (tbody) tbody.innerHTML = '';
     clearLog();
     document.getElementById('stats-section').style.display = 'none';
     document.getElementById('preview-outer').style.display = 'none';

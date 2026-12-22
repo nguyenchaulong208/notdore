@@ -77,7 +77,7 @@
     .hd-preview-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
     .hd-preview-header h5{margin:0;font-size:1.1rem}
     .hd-preview-header small{color:var(--hd-muted);font-weight:400}
-    .hd-table-wrap{overflow-x:auto;border:1px solid var(--hd-line);border-radius:12px;background:#fff}
+    .hd-table-wrap{overflow-x:auto;overflow-y:auto;max-height:60vh;border:1px solid var(--hd-line);border-radius:12px;background:#fff}
     .hd-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:1000px}
     .hd-table th{background:#f8fafc;border-bottom:2px solid var(--hd-line);padding:10px 12px;text-align:left;font-weight:650;white-space:nowrap;position:sticky;top:0;z-index:1}
     .hd-table td{padding:9px 12px;border-bottom:1px solid var(--hd-line)}
@@ -199,10 +199,6 @@
             <thead id="preview-thead"></thead>
             <tbody id="preview-tbody"></tbody>
           </table>
-        </div>
-        <!-- Pagination controls -->
-        <div id="pagination-outer" style="display:none;margin-top:14px;text-align:center">
-          <div id="pagination-controls" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center"></div>
         </div>
       </section>
     </main>
