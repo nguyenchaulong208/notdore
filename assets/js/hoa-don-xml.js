@@ -333,96 +333,44 @@ function formatBytes(b) {
 }
 
 // ── Logging ────────────────────────────────────────────────────────────────────
-let logCount = 0;
-
 function log(msg, type = 'info') {
     errorLog.push({ msg, type });
-    logCount++;
-    renderLog();
+    const box = document.getElementById('log-box');
+    box.style.display = 'block';
+    const icon = type === 'err' ? '🔴' : '🟢';
+    const div = document.createElement('div');
+    div.className = 'nd-log-entry';
+    div.textContent = `${icon} ${msg}`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    document.getElementById('btn-toggle-log').style.display = '';
 }
 
 function clearLog() {
     errorLog = [];
-    logCount = 0;
     const box = document.getElementById('log-box');
     if (box) {
         box.innerHTML = '';
         box.style.display = 'none';
     }
-    const logWrap = document.getElementById('btn-toggle-log-wrap');
-    if (logWrap) logWrap.remove();
-}
-
-function renderLog() {
-    const box = document.getElementById('log-box');
-    if (!box || !errorLog.length) return;
-    box.style.display = 'block';
-
-    // Chỉ append entry mới, không render lại toàn bộ
-    const lastRendered = box.children.length;
-    for (let i = lastRendered; i < errorLog.length; i++) {
-        const icon = errorLog[i].type === 'err' ? '🔴' : '🟢';
-        const div = document.createElement('div');
-        div.className = 'nd-log-entry';
-        div.textContent = `${icon} ${errorLog[i].msg}`;
-        box.appendChild(div);
-    }
-    box.scrollTop = box.scrollHeight;
-
-    // Toggle button (tạo 1 lần, cập nhật text)
-    let logWrap = document.getElementById('btn-toggle-log-wrap');
-    if (!logWrap) {
-        logWrap = document.createElement('div');
-        logWrap.id = 'btn-toggle-log-wrap';
-        logWrap.style.cssText = 'text-align:center;margin:8px 0';
-        const btn = document.createElement('button');
-        btn.className = 'hd-btn';
-        btn.addEventListener('click', toggleLog);
-        btn.innerHTML = '<i class="fas fa-chevron-down me-1"></i>Xem log';
-        logWrap.appendChild(btn);
-        box.after(logWrap);
-    }
-    const logBtn = logWrap.querySelector('button');
-    if (logBtn) {
-        logBtn.innerHTML = `<i class="fas fa-chevron-${logCount >= errorLog.length ? 'up' : 'down'} me-1"></i>Xem log (${errorLog.length} entry)`;
-    }
-}
-
-function toggleLog() {
-    const box = document.getElementById('log-box');
-    if (box) box.innerHTML = '';
-    renderLog();
+    document.getElementById('btn-toggle-log').style.display = 'none';
 }
 
 // ── File list ──────────────────────────────────────────────────────────────────
-const MAX_PREVIEW_FILES = 4;
-
 function updateFileList() {
     const wrap = document.getElementById('file-list-wrap');
     if (!selectedFiles.length) { wrap.style.display = 'none'; return; }
     wrap.style.display = 'block';
     document.getElementById('file-count-label').textContent = `${selectedFiles.length} file đã chọn`;
-    renderFileList();
-    document.getElementById('btn-run').disabled = false;
-}
-
-function renderFileList() {
     const list = document.getElementById('file-list');
-    const count = Math.min(selectedFiles.length, MAX_PREVIEW_FILES);
-    let html = '';
-    for (let i = 0; i < count; i++) {
-        const f = selectedFiles[i];
-        html += `<li class="nd-file-item">
+    list.innerHTML = selectedFiles.map((f, i) => `
+        <li class="nd-file-item">
             <i class="fas fa-file-code me-1"></i>
             <span class="nd-file-name">${esc(f.name)}</span>
             <span class="nd-file-size">${formatBytes(f.size)}</span>
             <button class="nd-file-remove" data-idx="${i}" title="Xóa file này"><i class="fas fa-times"></i></button>
-        </li>`;
-    }
-    if (selectedFiles.length > MAX_PREVIEW_FILES) {
-        html += `<li class="nd-file-item nd-file-ellipsis"><i class="fas fa-ellipsis-h me-1"></i><span>${selectedFiles.length - MAX_PREVIEW_FILES} file khác</span></li>`;
-    }
-    list.innerHTML = html;
+        </li>`).join('');
+    document.getElementById('btn-run').disabled = false;
 }
 
 function addFiles(files) {
