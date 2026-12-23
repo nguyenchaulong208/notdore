@@ -29,12 +29,8 @@ export default async function handler(req, res) {
     return;
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL;
-    if (!toEmail) {
-      res.status(500).json({ error: 'Chưa cấu hình CONTACT_TO_EMAIL' });
-      return;
-    }
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'NotDore <onboarding@resend.dev>';
+  const toEmail = process.env.CONTACT_TO_EMAIL || 'nguyenchaulong.data208@gmail.com';
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'NotDore <onboarding@resend.dev>';
 
   const subjectLine = `Liên hệ từ ${name}${subject ? ' — ' + subject : ''}`;
   const safe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
