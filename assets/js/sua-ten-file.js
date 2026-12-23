@@ -143,7 +143,7 @@
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
-      alert('Lỗi tạo ZIP: ' + e.message);
+      window.NotDoreToast.showError('Tạo ZIP thất bại', e.message);
     } finally {
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-download me-1"></i> Tải về (ZIP)';

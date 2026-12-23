@@ -85,12 +85,12 @@
            }),
          }).then((r) => r.json()).then((data) => {
            if (data.success) {
-             alert('Đã gửi báo cáo thành công. Cảm ơn bạn!');
+             window.NotDoreToast.showSuccess('Đã gửi báo cáo', 'Cảm ơn bạn!');
            } else {
-             alert('Gửi báo cáo thất bại: ' + (data.error || 'Lỗi không xác định'));
+             window.NotDoreToast.showError('Gửi báo cáo thất bại', data.error || 'Lỗi không xác định');
            }
          }).catch(() => {
-           alert('Gửi báo cáo thất bại. Vui lòng thử lại sau.');
+           window.NotDoreToast.showError('Gửi báo cáo thất bại', 'Vui lòng thử lại sau.');
          });
        });
      });
@@ -207,12 +207,12 @@
             }),
           }).then((r) => r.json()).then((data) => {
             if (data.success) {
-              alert('Đã gửi báo cáo thành công. Cảm ơn bạn!');
+              window.NotDoreToast.showSuccess('Đã gửi báo cáo', 'Cảm ơn bạn!');
             } else {
-              alert('Gửi báo cáo thất bại: ' + (data.error || 'Lỗi không xác định'));
+              window.NotDoreToast.showError('Gửi báo cáo thất bại', data.error || 'Lỗi không xác định');
             }
           }).catch(() => {
-            alert('Gửi báo cáo thất bại. Vui lòng thử lại sau.');
+            window.NotDoreToast.showError('Gửi báo cáo thất bại', 'Vui lòng thử lại sau.');
           });
         });
       }

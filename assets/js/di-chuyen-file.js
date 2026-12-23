@@ -48,7 +48,7 @@
       $('step2').style.display = 'block';
       $('step3').style.display = 'block';
     } catch (e) {
-      if (e.name !== 'AbortError') alert('Lỗi: ' + e.message);
+      if (e.name !== 'AbortError') window.NotDoreToast.showError('Lỗi', e.message);
     }
   });
 
@@ -112,7 +112,7 @@
       $('dest-info').style.display = 'block';
       updateSelectedCount();
     } catch (e) {
-      if (e.name !== 'AbortError') alert('Lỗi: ' + e.message);
+      if (e.name !== 'AbortError') window.NotDoreToast.showError('Lỗi', e.message);
     }
   });
 

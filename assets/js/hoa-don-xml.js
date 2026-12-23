@@ -671,7 +671,7 @@ async function exportExcel() {
         a.remove();
         URL.revokeObjectURL(url);
     } catch (e) {
-        alert('Không thể xuất Excel: ' + e.message);
+        window.NotDoreToast.showError('Xuất Excel thất bại', e.message);
     }
     btn.disabled = false;
     btn.innerHTML = '<i class="fas fa-file-excel me-2"></i>Xuất Excel';

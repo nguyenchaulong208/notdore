@@ -304,3 +304,179 @@ button, a, input, select, textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Toast Notification ─────────────────────────────────────────────────── */
+.nd-toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 400px;
+  pointer-events: none;
+}
+
+.nd-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-left: 4px solid var(--accent-purple);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  animation: toastSlideIn 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nd-toast.nd-toast--success { border-left-color: var(--accent-green); }
+.nd-toast.nd-toast--error { border-left-color: var(--accent-red); }
+.nd-toast.nd-toast--info { border-left-color: var(--accent-cyan); }
+
+.nd-toast-icon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.nd-toast.nd-toast--success .nd-toast-icon { color: var(--accent-green); }
+.nd-toast.nd-toast--error .nd-toast-icon { color: var(--accent-red); }
+.nd-toast.nd-toast--info .nd-toast-icon { color: var(--accent-cyan); }
+
+.nd-toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.nd-toast-title {
+  font-weight: 600;
+  margin-bottom: 0.125rem;
+}
+
+.nd-toast-message {
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.nd-toast-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.nd-toast-close:hover {
+  color: var(--text-primary);
+}
+
+.nd-toast.removing {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .nd-toast-container {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+  .nd-toast {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ── Mobile responsive ─────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  /* Touch targets: WCAG 24×24 min */
+  .anime-nav a,
+  .anime-nav-link,
+  .btn-primary-nd,
+  .btn-outline-nd,
+  .nd-input,
+  .nd-select,
+  .nd-form-field button,
+  .nd-form-field input[type="submit"],
+  .nd-form-field input[type="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Form inputs larger for touch */
+  .nd-input,
+  .nd-select,
+  .nd-form-field input,
+  .nd-form-field textarea {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  /* Table overflow handling */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Modal adjustments */
+  .modal-dialog {
+    margin: 0.5rem;
+    max-height: calc(100vh - 1rem);
+    overflow-y: auto;
+  }
+
+  .modal-content {
+    border-radius: var(--radius-md);
+  }
+
+  /* Reduce heading sizes */
+  .site-section-heading {
+    font-size: 1.5rem;
+  }
+
+  .site-section-sub {
+    font-size: 0.875rem;
+  }
+
+  /* Card padding reduction */
+  .nd-unit-card {
+    padding: 1rem;
+  }
+}
+
+/* ── Tablet (768px+) ──────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .anime-nav {
+    overflow-x: visible;
+  }
+}
+
+/* ── Focus improvements ───────────────────────────────────────────── */
+/* Visible focus ring for keyboard users */
+*:focus-visible {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 2px;
+}
+
+/* Remove outline for mouse users (keep focus-visible for keyboard) */
+a:focus:not(:focus-visible) {
+  outline: none;
+}

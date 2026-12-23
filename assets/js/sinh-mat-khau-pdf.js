@@ -34,11 +34,11 @@ const $ = (id) => document.getElementById(id);
     const charset = getCharset();
 
     if (!charset) {
-      alert('Vui lòng chọn ít nhất một loại ký tự.');
+      window.NotDoreToast.showError('Thiếu ký tự', 'Vui lòng chọn ít nhất một loại ký tự.');
       return;
     }
     if (length < 4 || length > 128) {
-      alert('Độ dài phải từ 4 đến 128 ký tự.');
+      window.NotDoreToast.showError('Độ dài không hợp lệ', 'Độ dài phải từ 4 đến 128 ký tự.');
       return;
     }
 
