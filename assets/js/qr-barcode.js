@@ -277,7 +277,7 @@
     } catch (e) {
       els.scanStatus.textContent = '';
       stopStream();
-      alert('Không mở được camera: ' + (e && e.message ? e.message : e));
+      window.NotDoreToast.showError('Camera không mở được', e && e.message ? e.message : e);
     } finally {
       els.cameraBtn.disabled = false;
     }
@@ -296,7 +296,7 @@
       await els.scanVideo.play();
       els.scanStatus.textContent = 'Đang quét…';
     } catch (e) {
-      alert('Không mở được camera: ' + (e && e.message ? e.message : e));
+      window.NotDoreToast.showError('Camera không mở được', e && e.message ? e.message : e);
     }
   }
 

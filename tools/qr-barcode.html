@@ -5,6 +5,14 @@
     <link rel="icon" href="../favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đọc mã QR & Barcode — NotDore</title>
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <style>
+      @font-face { font-family: 'Inter'; src: local('Inter'); font-display: swap; }
+    </style>
     <link rel="canonical" href="https://www.notdore.io.vn/tools/qr-barcode">
   <meta name="description" content="Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung dạng text, copy hoặc xuất file TXT">
     <meta property="og:type" content="website">
@@ -25,7 +33,22 @@
   <link rel="stylesheet" href="../assets/css/tools.css">
     <meta name="google-adsense-account" content="ca-pub-9767208027997083">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9767208027997083" crossorigin="anonymous"></script>
-</head>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "NotDore",
+      "url": "https://www.notdore.io.vn/",
+      "description": "Bài viết và công cụ cho công việc kế toán, thuế, nhân sự",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.notdore.io.vn/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script></head>
 <body>
   <div class="anime-container">
     <header class="anime-header">
@@ -226,6 +249,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="../assets/js/toast.js"></script>
   <script src="../assets/js/config.js"></script>
   <script src="../assets/js/qr-barcode.js"></script>
     <script src="../assets/js/online-counter.js"></script>
