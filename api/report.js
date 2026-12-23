@@ -24,12 +24,8 @@ export default async function handler(req, res) {
     return;
   }
 
-  const toEmail = process.env.REPORT_TO_EMAIL;
-    if (!toEmail) {
-      res.status(500).json({ error: 'Chưa cấu hình REPORT_TO_EMAIL' });
-      return;
-    }
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'NotDore <onboarding@resend.dev>';
+  const toEmail = process.env.REPORT_TO_EMAIL || 'nguyenchaulong.data208@gmail.com';
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'NotDore <onboarding@resend.dev>';
 
   const subject = `Báo sai thông tin: ${name} (${code})`;
   const html = `
