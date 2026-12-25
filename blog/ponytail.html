@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ponytail: Senior dev "nói không, viết 1 dòng"</title>
+<meta name="description" content="Ponytail -53% code, -45% tokens, 98% risky logic có test. Không dùng Ponytail: 68%. He says nothing. He writes one line. It works.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://notdore.io.vn/assets/css/tools.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+  <nav class="mb-4"><a href="https://www.notdore.io.vn/blog">← Bài viết</a></nav>
+  <h1>Ponytail: Senior dev "nói không, viết 1 dòng"</h1>
+  <p class="text-muted">DietrichGebert/ponytail · 218.000+ stars · 6 phút</p>
+
+  <h2>He says nothing. He writes one line. It works.</h2>
+  <p>Bạn biết nhân viên senior ấy — tóc ngựa dài, kính tròn, làm lâu hơn cả version control. Bạnshow 50 dòng code, anh ấy nhìn, im lặng, rồi thay bằng 1 dòng.</p>
+  <p><strong>Ponytail đưa nhân viên ấy vào AI agent.</strong></p>
+
+  <h2>Số liệu Ponytail 5 (benchmark Claude Code, Opus 5.5)</h2>
+  <ul>
+    <li><strong>-53%</strong> lines of code</li>
+    <li><strong>-41%</strong> time</li>
+    <li><strong>-26%</strong> cost</li>
+    <li><strong>-45%</strong> tokens</li>
+  </ul>
+  <p>Và: <strong>98% risky logic có test</strong> (không Ponytail: 68%). Blind comparison: Ponytail 5 beat Ponytail 4 tỷ lệ 110:67.</p>
+
+  <h2>The Ladder: 7 bậc trước khi code</h2>
+  <p>Trước khi viết code, Ponytail check ladder:</p>
+  <ol>
+    <li>Cái này có cần tồn tại?</li>
+    <li>Đã có trong codebase?</li>
+    <li>Standard library làm được?</li>
+    <li>Native platform feature?</li>
+    <li>Installed dependency?</li>
+    <li>Một dòng?</li>
+    <li><em>Chỉ lúc này</em> → minimum that works + 1 small test</li>
+  </ol>
+
+  <h2>Commands</h2>
+  <table class="table table-sm">
+    <thead><tr><th>Command</th><th>Công dụng</th></tr></thead>
+    <tbody>
+      <tr><td><code>/ponytail lite|full|ultra</code></td><td>Intensity mode. Ultra = "codebase có lỗi cá nhân"</td></tr>
+      <tr><td><code>/ponytail band</code></td><td>Hiển thị/ẩn band (cost, tokens, agent time, reuse rate)</td></tr>
+      <tr><td><code>/ponytail-review</code></td><td>Review diff như senior dev: bugs, security, load, speed</td></tr>
+      <tr><td><code>/ponytail-audit</code></td><td>Kiểm tra cả repo, rank by priority</td></tr>
+      <tr><td><code>/ponytail-debt</code></td><td>Thu thập shortcut: comments thành ledger</td></tr>
+      <tr><td><code>/ponytail-gain</code></td><td>Scoreboard: less code, less cost, more speed</td></tr>
+      <tr><td><code>/ponytail-task-to-pr</code></td><td>Task → PR với review loop (tối 10 rounds)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Example: date picker</h2>
+  <p><strong>Không Ponytail:</strong> 335 dòng — install library, build calendar từ đầu.</p>
+  <p><strong>Ponytail:</strong> 10 dòng — dùng repo's Input component + browser native <code>&lt;input type="date"&gt;</code>.</p>
+
+  <h2>Board: Local dashboard</h2>
+  <p>Ponytail 5 có <strong>Board</strong> — local page hiển thị: 61 sessions, 20h agent time, $285 cost, 492.5M tokens. Theo dõi reuse rate, test pass, active days.</p>
+
+  <div class="article-cta mt-4">
+    <h3>Repo gốc</h3>
+    <p>
+      Bài này dựa trên README của
+      <a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a>
+      (MIT License). Link GitHub chính thức — kiểm tra trước khi cài đặt.
+    </p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

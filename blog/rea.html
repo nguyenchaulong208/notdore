@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>REA: Reverse Engineer Anything — hiểu app đến mức binary</title>
+<meta name="description" content="REA cho phép coding agent nhìn vào ứng dụng, game hoặc website, tìm ra cách hoạt động ở mức binary, và build lại phiên bản cho dự án của bạn.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://notdore.io.vn/assets/css/tools.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+  <nav class="mb-4"><a href="https://www.notdore.io.vn/blog">← Bài viết</a></nav>
+  <h1>REA: Reverse Engineer Anything — hiểu app đến mức binary</h1>
+  <p class="text-muted">morluto/rea · 508.000+ stars · 6 phút</p>
+
+  <h2>REA là gì?</h2>
+  <p>REA (Reverse Engineer Anything) là một MCP server và CLI cho phép AI coding agent <strong>xem bên trong</strong> một ứng dụng, game hoặc website — không phải đọc source code, mà nhìn vào file nhị phân, Electron app, .NET assembly, firmware, hoặc thậm chí runtime behavior đang chạy.</p>
+  <p>Khi bạn hỏi agent "Ứng dụng này copy văn bản thế nào?", REA sẽ:</p>
+  <ol>
+    <li>Mở file binary trong Hopper/Ghidra/IDA</li>
+    <li>Tìm entry point tại 0x100000368</li>
+    <li>Xác nhận hai instruction: <code>mov w0, #0x0</code> và <code>ret</code></li>
+    <li>Trả về bằng chứng — không phải đoán</li>
+  </ol>
+
+  <h2>Có thể phân tích những gì?</h2>
+  <ul>
+    <li><strong>Native binaries</strong> — PE, ELF, Mach-O</li>
+    <li><strong>JavaScript &amp; Electron apps</strong> — package.json, preload, main process</li>
+    <li><strong>Websites</strong> — network requests, modules</li>
+    <li><strong>.NET assemblies</strong> — IL, dependencies</li>
+    <li><strong>Android apps</strong> — APK, dex code</li>
+    <li><strong>Firmware</strong> — ROM, flash images</li>
+    <li><strong>Runtime &amp; network activity</strong> — Frida, GDB, Rizin</li>
+  </ul>
+
+  <h2>Các showcase nổi bật</h2>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <h3>🦕 Dinosaur game — sửa tốc độ</h3>
+      <p>Tìm rule làm game nhanh dần (start=6, grow=0.001/update, max=13), rồi rebuild với slider tốc độ.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>📋 Notion — trace clipboard</h3>
+      <p>Theo đường copy: page → preload → main process → Electron clipboard, qua channel <code>notion:clipboard:write</code>.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🔐 Aegis — rebuild login codes</h3>
+      <p>Tìm cách app sinh mã 6 số: mixing block number với account key, clock-based OTP.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🎮 DX-Ball — recover sound pan</h3>
+      <p>Phục hồi hàm âm thanh ở 0x00406400, check lại C code với 3.205 original cases.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🏁 CTF — solve flag checker</h3>
+      <p>DownUnderCTF masked squares: 26 masks → 26 equations → solve flag.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🎯 TH04 — bullet rings</h3>
+      <p>PC-98 game: 16-bullet ring spacing, 16 angle units apart, aimed at player.</p>
+    </div>
+  </div>
+
+  <h2>Cách REA hoạt động</h2>
+  <p>Agent nhận target + câu hỏi cụ thể → chọn tools → đọc kết quả → quyết định gì tiếp theo. Mỗi lệnh CLI chạy một command. Agent phải cite evidence và nói rõ phần nào chưa biết.</p>
+  <p>Workflow: <code>ask → inspect → decide → cite → rebuild</code></p>
+
+  <h2>Setup</h2>
+  <pre><code>npm install -g rea-agents
+npx rea-agents setup</code></pre>
+  <p>Setup backup cấu hình cũ, hỏi trước khi install Hopper, rồi bạn có thể start investigation.</p>
+
+  <h2>Khi nào dùng REA?</h2>
+  <ul>
+    <li>Phân tích binary/third-party không có source</li>
+    <li>Tìm cách một tính năng hoạt động (clipboard, audio, networking)</li>
+    <li>Rebuild feature từ app khác vào dự án của bạn</li>
+    <li>CTF, security research, software preservation</li>
+  </ul>
+  <p><strong>Pháp lý:</strong> REA chỉ dùng cho lawful research, education, interoperability. Phải có license của commercial tools (IDA, Hopper). Không cracked, không key sharing.</p>
+
+  <div class="article-cta mt-4">
+    <h3>Repo gốc</h3>
+    <p>
+      Bài này dựa trên README của
+      <a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a>
+      (MIT License). Link GitHub chính thức — kiểm tra trước khi cài đặt.
+    </p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
