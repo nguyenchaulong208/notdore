@@ -156,12 +156,12 @@
       const chips = groups.map((group, i) => ({
         name: group,
         count: external.filter((e) => e.group === group).length,
-        href: `library.html#lib-cat-${i}`,
+        href: `resources.html#lib-cat-${i}`,
       }));
 
       extHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'library.html', 'Mở thư viện', 'side-external-empty');
+        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'resources.html', 'Mở thư viện', 'side-external-empty');
 
       setCount('side-external-count', external.length ? `${external.length} link` : '0 link');
     }
