@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>ECC: Your agent có 72 skills, 329 tools, và 1 hệ thống</title>
+<meta name="description" content="ECC biến coding agent thành engineering system: plan → test → implement → review → verify → remember → improve. 72 agents, 329 skills, 99 legacy shims.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://notdore.io.vn/assets/css/tools.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+  <nav class="mb-4"><a href="https://www.notdore.io.vn/blog">← Bài viết</a></nav>
+  <h1>ECC: Your agent có 72 skills, 329 tools, và 1 hệ thống</h1>
+  <p class="text-muted">affaan-m/ECC · 326.000+ stars · 7 phút</p>
+
+  <h2>Thay vì prompt, cài 1 lần</h2>
+  <p>Hầu hết dev dùng prompt để dạy agent cách làm việc: "viết code, chạy test, review diff". Nhưng mỗi prompt tốn context window, và mỗi session mới là cuộc đời mới.</p>
+  <p>ECC giải quyết bằng cách: <strong>cài 1 lần, dùng mãi mãi</strong>. Agent được "tiêm" vào một engineering system — không phải một vài câu lệnh, mà cả quy trình.</p>
+
+  <h2>Cấu trúc: plan → test → implement → review → verify → remember → improve</h2>
+  <p>ECC biến workflow thành pipeline cố định:</p>
+  <ol>
+    <li><strong>Plan</strong> — agent viết spec, không code</li>
+    <li><strong>Test</strong> — viết test case trước (RED-GREEN-REFACTOR)</li>
+    <li><strong>Implement</strong> — agent code theo spec + test</li>
+    <li><strong>Review</strong> — review từ context mới, không phải cùng session</li>
+    <li><strong>Verify</strong> — chạy test, linter, confirm pass</li>
+    <li><strong>Remember</strong> — lưu pattern vào memory/retrieval</li>
+    <li><strong>Improve</strong> — extract thành skill/reusable workflow</li>
+  </ol>
+
+  <h2>72 agents, 329 skills, 99 shims</h2>
+  <table class="table table-sm">
+    <thead><tr><th>Thành phần</th><th>Số</th><th>Mục đích</th></tr></thead>
+    <tbody>
+      <tr><td>Agents</td><td>72</td><td>Planning, review, build repair, security, architecture, domain</td></tr>
+      <tr><td>Skills</td><td>329</td><td>Reusable playbooks cho các tác vụ cụ thể</td></tr>
+      <tr><td>Command shims</td><td>99</td><td>Legacy command adapters (mcp-server, shell scripts)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Các tính năng chính</h2>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <h3>🔒 AgentShield</h3>
+      <p>Security scanning — phát hiện injection, path traversal, XSS trước khi merge.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🧠 Memory &amp; Learning</h3>
+      <p>Continuous learning — agent ghi nhớ pattern, extract thành skill mới.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🪝 Hooks &amp; Rules</h3>
+      <p>Pre/post hooks — tự động chạy linter, test, security scan khi commit.</p>
+    </div>
+    <div class="col-md-6 mb-3">
+      <h3>🔗 Cross-Platform</h3>
+      <p>Hỗ trợ Claude Code, Codex, Qoder, Cursor, OpenCode, Gemini, Zed, Copilot, Antigravity, Qwen.</p>
+    </div>
+  </div>
+
+  <h2>Setup</h2>
+  <pre><code>/plugin marketplace add affaan-m/ECC
+/plugin install ecc@ecc</code></pre>
+  <p>Hoặc npm: <code>npm install -g ecc-universal</code></p>
+  <p>ECC có GitHub App (free), Pro plan ($19/seat/mo cho private repos), và MIT license cho open-source.</p>
+
+  <h2>Khi nào dùng ECC?</h2>
+  <ul>
+    <li>Team muốn standardize workflow cho agent</li>
+    <li>Cần security scanning (AgentShield)</li>
+    <li>Muốn agent "học" từ session trước</li>
+    <li>Đang dùng Claude Code/Codex và muốn extension</li>
+  </ul>
+
+  <div class="article-cta mt-4">
+    <h3>Repo gốc</h3>
+    <p>
+      Bài này dựa trên README của
+      <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">affaan-m/ECC</a>
+      (MIT License). Link GitHub chính thức — kiểm tra trước khi cài đặt.
+    </p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

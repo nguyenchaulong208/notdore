@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cinetic v3: Agent viết motion design film, giao cả code</title>
+<meta name="description" content="Cinetic v3 — motion design skill cho coding agent. Viết brief → agent script, animate, cut to music → deliver film + source code.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://notdore.io.vn/assets/css/tools.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+  <nav class="mb-4"><a href="https://www.notdore.io.vn/blog">← Bài viết</a></nav>
+  <h1>Cinetic v3: Agent viết motion design film, giao cả code</h1>
+  <p class="text-muted">Leonxlnx/cinetic · 11.000+ stars · 5 phút</p>
+
+  <h2>Cho agent 1 brief → nhận film + code</h2>
+  <p>Cinetic v3 là một motion design skill cho coding agent. Bạn cho agent một brief:</p>
+  <blockquote>
+    <p>Viết 20-second feature film cho translator. Show how the same invitation changes when you write to a friend vs new client.</p>
+  </blockquote>
+  <p>Cinetic Studio giúp agent: viết script, animate artwork, cut to music, check export. Bạn nhận <strong>film VÀ code</strong> để sửa tiếp.</p>
+
+  <h2>Inside v3: 5 creative decisions</h2>
+  <table class="table table-sm">
+    <thead><tr><th>Decision</th><th>Studio cho agent</th></tr></thead>
+    <tbody>
+      <tr><td>What moves first?</td><td>Launch direction + timed script rehearsal</td></tr>
+      <tr><td>What stays through a cut?</td><td>Lettering/motion with baselines, outlines, spacing</td></tr>
+      <tr><td>One shot → another?</td><td>8 compositing effects với runnable examples</td></tr>
+      <tr><td>Score phù hợp?</td><td>Local listening room: match levels, switch tracks</td></tr>
+      <tr><td>Edit chậm ở đâu?</td><td>Pace review, side-by-side playback, export checks</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Try a brief</h2>
+  <div class="mb-3">
+    <p><strong>Product:</strong> "Make a launch film for our page editor. Show text wrap with river."
+    </p>
+  </div>
+  <div class="mb-3">
+    <p><strong>Educational:</strong> "Explain why we don't see solar eclipse every month. Moon's shadow, no sound needed."
+    </p>
+  </div>
+  <div class="mb-3">
+    <p><strong>Creative:</strong> "20-second film for translator. Same invitation, friend vs client tone."
+    </p>
+  </div>
+
+  <h2>Có gì trong box?</h2>
+  <ul>
+    <li><strong>Cinetic Studio</strong> — skill chính, viết script → animate → cut → export</li>
+    <li><strong>Cinetic 2 Remotion kit</strong> — Remotion components, preset effects</li>
+    <li><strong>Local rendering</strong> — Python 3.10+, FFmpeg (libx264), ffprobe</li>
+    <li><strong>Examples</strong> — jump, launch, loop (editable)</li>
+    <li><strong>8 compositing effects</strong> — runnable examples với masks/timing</li>
+  </ul>
+
+  <h2>Setup</h2>
+  <pre><code>npx skills add Leonxlnx/cinetic --skill cinetic-studio</code></pre>
+  <p>Hoặc copy <code>skills/cinetic-studio</code> vào agent's skills directory.</p>
+  <p>Plugins: <code>/plugin marketplace add Leonxlnx/cinetic</code> (Claude Code) hoặc <code>codex plugin add cinetic@cinetic</code> (Codex).</p>
+
+  <h2>Local rendering</h2>
+  <pre><code>python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless</code></pre>
+  <p>Default: 1920×1080, 60fps. Specify khác size/duration trong brief.</p>
+
+  <h2>Khi nào dùng Cinetic?</h2>
+  <ul>
+    <li>Need launch film / feature demo / explainer video</li>
+    <li>Motion design skill cho team</li>
+    <li>Content creation (TikTok, YouTube shorts)</li>
+    <li>Product marketing — brief → film trong minutes</li>
+  </ul>
+
+  <div class="article-cta mt-4">
+    <h3>Repo gốc</h3>
+    <p>
+      Bài này dựa trên README của
+      <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a>
+      (MIT License). Link GitHub chính thức — kiểm tra trước khi cài đặt.
+    </p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
