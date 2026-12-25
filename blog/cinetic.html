@@ -8,69 +8,36 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/font-awesome@6.5.1/css/all.min.css" rel="stylesheet">
 <link href="https://notdore.io.vn/assets/css/tools.css" rel="stylesheet">
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Cinetic v3: Agent viết motion design film, giao cả code",
-      "description": "Cinetic v3 — motion design skill cho coding agent. Viết brief → agent script, animate, cut to music → deliver film + source code.",
-      "author": { "@type": "Organization", "name": "NotDore" },
-      "publisher": { "@type": "Organization", "name": "NotDore" },
-      "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25",
-      "mainEntityOfPage": "https://www.notdore.io.vn/blog/cineti"
-    }
-  </script>
-
-  </head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cinetic v3: Agent viết motion design film, giao cả code",
+  "description": "Cinetic v3 — motion design skill cho coding agent. Viết brief → agent script, animate, cut to music → deliver film + source code.",
+  "author": { "@type": "Organization", "name": "NotDore" },
+  "publisher": { "@type": "Organization", "name": "NotDore" },
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "mainEntityOfPage": "https://www.notdore.io.vn/blog/cinetic"
+}
+</script>
+</head>
 <body>
 <div class="container py-4">
   <nav class="mb-4"><a href="https://www.notdore.io.vn/blog">← Bài viết</a></nav>
   <h1>Cinetic v3: Agent viết motion design film, giao cả code</h1>
   <p class="text-muted">Leonxlnx/cinetic · 11.000+ stars · 5 phút</p>
 
-  <h2>Cho agent 1 brief → nhận film + code</h2>
-  <p>Cinetic v3 là một motion design skill cho coding agent. Bạn cho agent một brief:</p>
-  <blockquote>
-    <p>Viết 20-second feature film cho translator. Show how the same invitation changes when you write to a friend vs new client.</p>
-  </blockquote>
-  <p>Cinetic Studio giúp agent: viết script, animate artwork, cut to music, check export. Bạn nhận <strong>film VÀ code</strong> để sửa tiếp.</p>
+  <p>Bạn có từng cần làm một video 20 giây cho product launch mà không muốn ngồi chỉnh Premiere/DaVinci cả ngày?</p>
 
-  <h2>Inside v3: 5 creative decisions</h2>
-  <table class="table table-sm">
-    <thead><tr><th>Decision</th><th>Studio cho agent</th></tr></thead>
-    <tbody>
-      <tr><td>What moves first?</td><td>Launch direction + timed script rehearsal</td></tr>
-      <tr><td>What stays through a cut?</td><td>Lettering/motion with baselines, outlines, spacing</td></tr>
-      <tr><td>One shot → another?</td><td>8 compositing effects với runnable examples</td></tr>
-      <tr><td>Score phù hợp?</td><td>Local listening room: match levels, switch tracks</td></tr>
-      <tr><td>Edit chậm ở đâu?</td><td>Pace review, side-by-side playback, export checks</td></tr>
-    </tbody>
-  </table>
+  <p>Cinetic v3 cho phép bạn viết brief bằng text, agent sẽ tự động sinh ra video hoàn chỉnh — có animation, music, text overlay. Và quan trọng hơn, bạn nhận được cả source code để sửa tiếp.</p>
 
-  <h2>Try a brief</h2>
-  <div class="mb-3">
-    <p><strong>Product:</strong> "Make a launch film for our page editor. Show text wrap with river."
-    </p>
-  </div>
-  <div class="mb-3">
-    <p><strong>Educational:</strong> "Explain why we don't see solar eclipse every month. Moon's shadow, no sound needed."
-    </p>
-  </div>
-  <div class="mb-3">
-    <p><strong>Creative:</strong> "20-second film for translator. Same invitation, friend vs client tone."
-    </p>
-  </div>
-
-  <h2>Có gì trong box?</h2>
-  <ul>
-    <li><strong>Cinetic Studio</strong> — skill chính, viết script → animate → cut → export</li>
-    <li><strong>Cinetic 2 Remotion kit</strong> — Remotion components, preset effects</li>
-    <li><strong>Local rendering</strong> — Python 3.10+, FFmpeg (libx264), ffprobe</li>
-    <li><strong>Examples</strong> — jump, launch, loop (editable)</li>
-    <li><strong>8 compositing effects</strong> — runnable examples với masks/timing</li>
-  </ul>
+  <h2>3 bước để có film</h2>
+  <ol>
+    <li><strong>Viết brief</strong>: "Make a 15-second explainer for our API dashboard"</li>
+    <li><strong>Chờ agent chạy</strong>: viết script → animate → cut to music</li>
+    <li><strong>Nhận film + code</strong>: sửa tiếp nếu cần, không cần chỉnh manual</li>
+  </ol>
 
   <h2>Setup</h2>
   <pre><code>npx skills add Leonxlnx/cinetic --skill cinetic-studio</code></pre>
@@ -90,11 +57,14 @@
   </ul>
 
   <div class="article-cta mt-4">
-    <h3>Repo gốc</h3>
+    <h3>Repo chính thức</h3>
     <p>
-      Bài này dựa trên README của
-      <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a>
-      (MIT License). Link GitHub chính thức — kiểm tra trước khi cài đặt.
+      <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">
+        <strong>Leonxlnx/cinetic</strong> trên GitHub — MIT License, 11k+ stars
+      </a>
+    </p>
+    <p>
+      Kiểm tra repository để xem hướng dẫn cài đặt, tương thích và chi tiết license mới nhất.
     </p>
   </div>
 </div>
