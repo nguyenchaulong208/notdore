@@ -161,7 +161,7 @@
 
       extHost.innerHTML = chips.length
         ? chips.map(chipHtml).join('')
-        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'resources.html', 'Mở thư viện', 'side-external-empty');
+        : emptyPanel('fa-book-open', 'Chưa có link ngoài.', 'resources.html', 'Mở tài nguyên', 'side-external-empty');
 
       setCount('side-external-count', external.length ? `${external.length} link` : '0 link');
     }

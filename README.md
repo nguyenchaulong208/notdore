@@ -37,7 +37,7 @@ Công cụ mới được thêm trực tiếp vào `assets/js/tools.js` (mảng 
 
 ```
 index.html                     Trang chủ blog: hero bài + grid bài, công cụ phía sau
-resources.html                  Tài nguyên link ngoài theo nhóm
+resources.html                  Tài nguyên file công cụ (backup)
 about.html / privacy.html      Trang tĩnh
 contact.html                   Form liên hệ (gửi qua Resend)
 blog/index.html                Danh sách bài viết
@@ -51,7 +51,6 @@ assets/css/tools.css           Thành phần trang chủ + trang công cụ (.nd
 assets/js/config.js            Cấu hình công khai + nạp /api/config
 assets/js/db.js                Lớp dữ liệu duy nhất (Supabase)
 assets/js/tools.js             Render lưới công cụ, tìm kiếm, panel danh mục
-assets/js/library.js           Render thư viện theo nhóm
 assets/js/<slug>.js            Logic từng công cụ (IIFE)
 api/config.js                  Vercel Function: trả SUPABASE_URL + ANON_KEY
 api/contact.js                 Vercel Function: form liên hệ qua Resend
