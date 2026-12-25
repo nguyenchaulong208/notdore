@@ -3,61 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Superpowers: one question to settle before asking an agent to add retry logic | NotDore</title>
+    <title>Superpowers: One question to settle before asking an agent to add retry logic</title>
     <link rel="icon" href="../favicon.ico" />
     <link rel="canonical" href="https://www.notdore.io.vn/blog/superpowers" />
-    <meta
-      name="description"
-      content="“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable."
-    />
+    <meta name="description" content="Superpowers — structured workflow for coding agents: brainstorm → plan → test → build → review → ship. Don't let your agent guess your intentions." />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="NotDore" />
     <meta property="og:locale" content="en_US" />
-    <meta
-      property="og:title"
-      content="Superpowers: one question to settle before asking an agent to add retry logic"
-    />
-    <meta
-      property="og:description"
-      content="“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable."
-    />
-    <meta
-      property="og:url"
-      content="https://www.notdore.io.vn/blog/superpowers"
-    />
-    <meta
-      property="og:image"
-      content="https://www.notdore.io.vn/assets/images/og-image.png"
-    />
+    <meta property="og:title" content="Superpowers: One question to settle before asking an agent to add retry logic" />
+    <meta property="og:description" content="Superpowers — structured workflow for coding agents: brainstorm → plan → test → build → review → ship." />
+    <meta property="og:url" content="https://www.notdore.io.vn/blog/superpowers" />
+    <meta property="og:image" content="https://www.notdore.io.vn/assets/images/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Superpowers: one question to settle before asking an agent to add retry logic"
-    />
-    <meta
-      name="twitter:description"
-      content="“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable."
-    />
-    <meta
-      name="twitter:image"
-      content="https://www.notdore.io.vn/assets/images/og-image.png"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css"
-    />
+    <meta name="twitter:title" content="Superpowers: One question to settle before asking an agent to add retry logic" />
+    <meta name="twitter:description" content="Superpowers — structured workflow for coding agents: brainstorm → plan → test → build → review → ship." />
+    <meta name="twitter:image" content="https://www.notdore.io.vn/assets/images/og-image.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css" />
     <link rel="stylesheet" href="../assets/css/notdore.css" />
     <link rel="stylesheet" href="../assets/css/article.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Superpowers: one question to settle before asking an agent to add retry logic",
-        "description": "“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable.",
+        "headline": "Superpowers: One question to settle before asking an agent to add retry logic",
+        "description": "Superpowers — structured workflow for coding agents: brainstorm → plan → test → build → review → ship.",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "NotDore" },
         "publisher": { "@type": "Organization", "name": "NotDore" },
@@ -77,12 +47,12 @@
             <span class="brand-fragment brand-fragment--main">Dore</span>
           </div>
         </a>
-        <nav class="anime-nav" aria-label="Điều hướng chính">
-          <a href="../index.html" class="anime-nav-link">Công cụ</a>
-          <a href="../library.html" class="anime-nav-link">Thư viện</a>
-          <a href="./" class="anime-nav-link">Bài viết</a>
-          <a href="../about.html" class="anime-nav-link">Giới thiệu</a>
-          <a href="../contact.html" class="anime-nav-link">Liên hệ</a>
+        <nav class="anime-nav" aria-label="Main navigation">
+          <a href="../index.html" class="anime-nav-link">Tools</a>
+          <a href="../library.html" class="anime-nav-link">Library</a>
+          <a href="./" class="anime-nav-link">Articles</a>
+          <a href="../about.html" class="anime-nav-link">About</a>
+          <a href="../contact.html" class="anime-nav-link">Contact</a>
         </nav>
       </header>
 
@@ -111,68 +81,49 @@
 
             <header class="article-header">
               <p class="article-kicker">AI skill · 12 Dec 2026</p>
-              <h1 class="article-title">Superpowers: one question to settle before asking an agent to add retry logic</h1>
+              <h1 class="article-title">Superpowers: One question to settle before asking an agent to add retry logic</h1>
               <p class="article-meta">English · 4 min read · NotDore</p>
-              <p class="article-summary">“Add retry logic” can mean retry timeouts, 4xx errors, or both. A clear acceptance sentence and a mock-server test keep the agent’s behavior predictable.</p>
+              <p class="article-summary">Superpowers — structured workflow for coding agents: brainstorm → plan → test → build → review → ship.</p>
             </header>
 
-            <div class="article-body"><p>Imagine asking a coding agent to add retry logic to an API client. It writes a loop that retries every failed request—including 400/401/404—and keeps trying until the connection succeeds. The unit tests pass, but the client now duplicates payments and hangs on errors that should fail fast.</p>
+            <div class="article-body">
+              <p>You ask a coding agent to add retry logic to an API client. It writes a loop that retries every failed request—including 400/401/404—and keeps trying until the connection succeeds. The unit tests pass, but the client now duplicates payments and hangs on errors that should fail fast.</p>
 
-<p>This is a hidden-requirement failure. "Add retry logic" does not say which errors are retryable, how many attempts are safe, what backoff to use, or whether the operation is idempotent. Without those decisions, the agent makes a guess, and a wrong guess becomes a production bug.</p>
+              <p>This is a hidden-requirement failure. "Add retry logic" does not say which errors are retryable, how many attempts are safe, what backoff to use, or whether the operation is idempotent.</p>
 
-<h2>What is Superpowers?</h2>
+              <h2>What is Superpowers?</h2>
+              <p>MIT-licensed project (~336k stars) with composable skills plus initial instructions that make the agent use them before it starts coding.</p>
 
-<p>Superpowers is an MIT-licensed project with roughly 336,000 stars as of 12 Dec 2026, designed to give coding agents a structured way to handle complex tasks. It is a set of composable skills plus initial instructions that make the agent use them before it starts coding.</p>
+              <h2>7 mandatory steps</h2>
+              <ol>
+                <li><strong>Brainstorming</strong> — Clarify what you actually want</li>
+                <li><strong>Writing plans</strong> — Break design into small tasks</li>
+                <li><strong>Using git worktrees</strong> — Create isolated workspace</li>
+                <li><strong>Subagent-driven</strong> or <strong>Executing plans</strong> — Dispatch fresh subagent per task</li>
+                <li><strong>TDD</strong> — Enforce RED-GREEN-REFACTOR</li>
+                <li><strong>Requesting code review</strong> — Review branch against plan</li>
+                <li><strong>Finishing a dev branch</strong> — Verify tests, choose merge/PR</li>
+              </ol>
 
-<p>The core workflow is mandatory, not a suggestion:</p>
+              <h2>Setup</h2>
+              <pre><code>npx skills add obra/superpowers --skill superpowers</code></pre>
 
-<ol><li><strong>brainstorming</strong> — clarify what you actually want and why, then play the understanding back for correction.</li><li><strong>writing-plans</strong> — break the approved design into small tasks with exact paths and verification steps.</li><li><strong>using-git-worktrees</strong> — create an isolated workspace and verify a clean test baseline.</li><li><strong>subagent-driven-development</strong> or <strong>executing-plans</strong> — dispatch a fresh subagent per task with review, or implement inline with one final review.</li><li><strong>test-driven-development</strong> — enforce RED-GREEN-REFACTOR: failing test, minimal code, passing test, commit.</li><li><strong>requesting-code-review</strong> — review the branch against the plan and report issues by severity.</li><li><strong>finishing-a-development-branch</strong> — verify tests, choose merge/PR/keep, and clean up.</li></ol>
+              <h2>Try it</h2>
+              <p>Pick a request with at least one ambiguous decision: "Add retry logic to the API client."</p>
+              <ol>
+                <li><strong>Identify the ambiguity</strong> — Decide which errors are retryable (timeouts/5xx vs. 4xx)</li>
+                <li><strong>Write a concrete acceptance sentence</strong> — "Retry only idempotent requests, up to 3 attempts with exponential backoff"</li>
+                <li><strong>Request a plan</strong> — Ask agent to use Superpowers workflow</li>
+                <li><strong>Verify the test</strong> — Use mock server that returns 502 twice then 200</li>
+              </ol>
 
-<p>The skills fire automatically when the situation fits. The philosophy is equally specific: test-driven development, systematic over ad-hoc, complexity reduction, and evidence over claims.</p>
-
-<h2>Why this matters for your workflow</h2>
-
-<p>The biggest risk when using coding agents is the "black box" execution. You provide a high-level prompt, the agent generates code, and you are left trying to debug a logic error that was never explicitly discussed.</p>
-
-<p>When you hit a requirement that has multiple valid interpretations, the work can stall because the agent lacked a specification. Superpowers addresses this by forcing clarification before code and leaving a record of intent. It helps the agent identify the ambiguity before it writes the first line of production code.</p>
-
-<h2>What it helps with</h2>
-
-<p>The workflow is most useful when a task has several decisions that are easy to blur:</p>
-
-<ul><li><strong>Ambiguity Resolution:</strong> It makes the agent ask about edge cases (like the retry example) before starting work.</li><li><strong>Granular Planning:</strong> You can review a plan with exact paths and verification steps before it touches your codebase.</li><li><strong>Small-Step Execution:</strong> Breaking work into tasks reduces the chance of losing context or introducing regressions.</li><li><strong>Evidence Over Claims:</strong> TDD and review require a passing test or a concrete finding, not a confident summary.</li><li><strong>Reviewability:</strong> A small diff is easier to review than a large, unreviewed overhaul.</li></ul>
-
-<h2>When to use (and when to skip)</h2>
-
-<p>Superpowers is not a "magic button" for every task; it introduces overhead that is only justified in specific scenarios.</p>
-
-<p><strong>Use it when:</strong></p>
-
-<ul><li>You are building a multi-step feature that involves business logic.</li><li>You are working in an unfamiliar codebase where the agent needs to explore dependencies first.</li><li>The task is high-stakes and requires a rigorous review of the logic before it is merged.</li></ul>
-
-<p><strong>Skip it when:</strong></p>
-
-<ul><li>You need a one-line configuration change.</li><li>You are fixing a simple typo or a CSS styling issue.</li><li>You have a known, urgent fix where the steps are certain and don't require planning.</li></ul>
-
-<h2>How to try it safely</h2>
-
-<p>To test this workflow without over-complicating your current sprint, pick a request that contains at least one ambiguous decision.</p>
-
-<p><strong>Example Task:</strong> "Add retry logic to the API client."</p>
-
-<p><strong>The Test:</strong></p>
-
-<ol><li><strong>Identify the ambiguity:</strong> Decide which errors are retryable (timeouts and 5xx vs. 4xx), the maximum attempts, the backoff curve, and whether the operation is idempotent.</li><li><strong>Write a concrete acceptance sentence:</strong> Include this in your prompt: "Retry only idempotent requests or requests with an idempotency key, on network timeouts and 5xx responses, up to 3 attempts with exponential backoff; do not retry 4xx validation errors."</li><li><strong>Request a plan:</strong> Ask the agent to use the Superpowers workflow to generate a plan and a test strategy.</li><li><strong>Verify the test:</strong> Use a mock server that returns 502 twice and then 200, confirm three attempts; return 404 and confirm no retry; test a non-idempotent POST without an idempotency key and check that the behavior is explicit.</li><li><strong>Review the diff:</strong> Check that the retry logic is bounded, classified by error type, and does not hide duplicate-write risks.</li></ol>
-
-<p>If the agent surfaces those decisions and writes a test that passes with the mock server, the workflow is working.</p>
-
-<h2>Practical Takeaway</h2>
-
-<p>Don't let your agent guess your intentions. Use a structured workflow to turn vague requirements into a concrete specification before the first line of code is written.</p>
-
-<p>You can explore the project and see how the skills are structured on GitHub: <a href="https://github.com/obra/superpowers">https://github.com/obra/superpowers</a></p>
-
-<div class="article-callout"><strong>Repo gốc:</strong> <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">github.com/obra/superpowers</a> — giấy phép MIT, khoảng 336 nghìn sao lúc viết. Hãy kiểm tra repository để xem hướng dẫn cài đặt, tương thích và chi tiết giấy phép mới nhất.</div></div>
+              <h2>When to use?</h2>
+              <ul>
+                <li>Building a multi-step feature with business logic</li>
+                <li>Working in an unfamiliar codebase where agent needs to explore dependencies first</li>
+                <li>High-stakes task requiring rigorous review before merge</li>
+              </ul>
+            </div>
 
             <footer class="article-footer">
               <span>Written for NotDore · 12 Dec 2026</span>
@@ -183,11 +134,11 @@
       </main>
 
       <footer class="anime-footer">
-        <p>NotDore — công cụ nhỏ, giải quyết việc thật.</p>
+        <p>NotDore — small tools, real problems solved.</p>
         <p class="anime-footer-links">
-          <a href="../about.html">Giới thiệu</a> ·
-          <a href="../privacy.html">Chính sách bảo mật</a> ·
-          <a href="../contact.html">Liên hệ</a>
+          <a href="../about.html">About</a> ·
+          <a href="../privacy.html">Privacy</a> ·
+          <a href="../contact.html">Contact</a>
         </p>
         <p class="anime-footer-copy">NotDore</p>
       </footer>
