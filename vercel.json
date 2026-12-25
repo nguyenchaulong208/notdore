@@ -191,6 +191,61 @@
       "source": "/blog/dont-rush-build-tools.html",
       "destination": "/blog/dont-rush-build-tools",
       "permanent": true
+    },
+    {
+      "source": "/cinetic",
+      "destination": "/blog/cinetic",
+      "permanent": true
+    },
+    {
+      "source": "/ecc",
+      "destination": "/blog/ecc",
+      "permanent": true
+    },
+    {
+      "source": "/ponytail",
+      "destination": "/blog/ponytail",
+      "permanent": true
+    },
+    {
+      "source": "/rea",
+      "destination": "/blog/rea",
+      "permanent": true
+    },
+    {
+      "source": "/gstack",
+      "destination": "/blog/gstack",
+      "permanent": true
+    },
+    {
+      "source": "/addyosmani-agent-skills",
+      "destination": "/blog/addyosmani-agent-skills",
+      "permanent": true
+    },
+    {
+      "source": "/mattpocock-skills",
+      "destination": "/blog/mattpocock-skills",
+      "permanent": true
+    },
+    {
+      "source": "/mattpocock-skills-vi",
+      "destination": "/blog/mattpocock-skills-vi",
+      "permanent": true
+    },
+    {
+      "source": "/superpowers",
+      "destination": "/blog/superpowers",
+      "permanent": true
+    },
+    {
+      "source": "/superpowers-vi",
+      "destination": "/blog/superpowers-vi",
+      "permanent": true
+    },
+    {
+      "source": "/dont-rush-build-tools",
+      "destination": "/blog/dont-rush-build-tools",
+      "permanent": true
     }
   ],
   "headers": [
