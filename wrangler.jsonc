@@ -1,7 +1,0 @@
-{
-  "name": "notdoree",
-  "main": "worker/index.js",
-  "compatibility_date": "2026-12-28",
-  "assets": { "directory": "./", "binding": "ASSETS" },
-  "keep_vars": true
-}
