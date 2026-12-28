@@ -152,6 +152,25 @@ export default {
       return handleReport(request, env);
     }
 
+    // Chặn file nội bộ bị công khai — trả 404
+    const blockedPatterns = [
+      /^\/admin(?:\/|$)/,
+      /^\/api\//,
+      /^\/assets\/data\//,
+      /^\/content\/.*\.json$/,
+      /^\/graphify-out\/.*\.json$/,
+      /^\/graphify-out\/cache\//,
+      /^\/graphify-out\/.*\.txt$/,
+      /^\/graphify-out\/(cost|manifest|graph)\.json$/,
+      /^\/package-lock\.json$/,
+    ];
+
+    for (const pattern of blockedPatterns) {
+      if (pattern.test(pathname)) {
+        return new Response('Not Found', { status: 404 });
+      }
+    }
+
     // Static assets
     return env.ASSETS.fetch(request);
   },
