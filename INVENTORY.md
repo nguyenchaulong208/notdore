@@ -160,16 +160,17 @@
 | `admin/server.mjs` | Admin: service_role key để CRUD |
 | `worker/index.js` | `/api/config` trả SUPABASE_URL + ANON_KEY (Cloudflare Worker) |
 
-## 11. Đã xử lý (T0 + cleanup Vercel)
+## 11. Đã xử lý (T0 + T1)
 
-- ✅ Tạo `INVENTORY.md` — bảng kiểm kê 11 mục
-- ✅ Xóa `vercel.json` (deploy trên Cloudflare Workers)
-- ✅ Xóa `api/` (Vercel Functions) — migrate sang `worker/index.js`
-- ✅ Update `worker/index.js` — 3 endpoint API (config, contact, report)
-- ✅ Update `scripts/dev-server.mjs` — đổi "Vercel" → "Cloudflare Workers"
-- ✅ Update `.assetsignore` — chặn `admin/`, `api/`, `KE-HOACH-CAI-THIEN.md`, `INVENTORY.md`
-- ✅ Chuẩn hóa tiếng Việt trong blog VI (ponytail, rea, dont-rush-build-tools)
-- ✅ Trang admin: không công khai, không chỉnh sửa cho đến khi chủ trang yêu cầu
+- ✅ **T0**: Tạo `INVENTORY.md` — bảng kiểm kê 11 mục
+- ✅ **T0**: Xóa `vercel.json` (deploy trên Cloudflare Workers)
+- ✅ **T0**: Xóa `api/` (Vercel Functions) — migrate sang `worker/index.js`
+- ✅ **T0**: Update `worker/index.js` — 3 endpoint API (config, contact, report)
+- ✅ **T0**: Update `scripts/dev-server.mjs` — đổi "Vercel" → "Cloudflare Workers"
+- ✅ **T0**: Chuẩn hóa tiếng Việt trong blog VI (ponytail, rea, dont-rush-build-tools)
+- ✅ **T1**: Update `.assetsignore` — chặn `admin/`, `api/`, `*.json`, `*.txt` (trừ ads.txt, robots.txt, LICENSE.txt)
+- ✅ **T1**: Add blocking patterns trong `worker/index.js` — trả 404 cho file nội bộ
+- ✅ **T1**: Trang admin: không công khai, không chỉnh sửa cho đến khi chủ trang yêu cầu
 
 - TODO(chủ trang): Xác nhận các mục cần làm tiếp theo từ `KE-HOACH-CAI-THIEN.md`.
 
