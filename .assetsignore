@@ -1,7 +1,25 @@
+# Chặn file khỏi Cloudflare Workers deploy
 .git
 .env*
 .dev.vars
 node_modules
-worker
-api
 wrangler.jsonc
+
+# Không công khai
+admin/
+api/
+db/
+scripts/
+KE-HOACH-CAI-THIEN.md
+INVENTORY.md
+
+# File dữ liệu nội bộ (chặn .json, .txt — giữ lại ads.txt, robots.txt, LICENSE.txt)
+assets/data/
+content/*.json
+graphify-out/*.json
+graphify-out/cache/
+graphify-out/*.txt
+graphify-out/cost.json
+graphify-out/manifest.json
+graphify-out/graph.json
+package-lock.json

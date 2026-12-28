@@ -2,7 +2,7 @@
  * dev-server.mjs — server tĩnh tối giản, không phụ thuộc package ngoài.
  * Chạy: npm run dev   (mặc định http://localhost:5173)
  *
- * Chỉ dùng để phát triển local; production deploy tĩnh trên Vercel.
+ * Chỉ dùng để phát triển local; production deploy trên Cloudflare Workers.
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -11,7 +11,7 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 const ROOT = resolve(import.meta.dirname, "..");
 const PORT = Number(process.env.PORT) || 5173;
 
-// Giữ đồng bộ với api/config.js.
+// Giữ đồng bộ với worker/index.js.
 const SUPABASE_URL_KEYS = [
   "SUPABASE_URL",
   "SUPABASE_PROJECT_URL",
@@ -67,7 +67,7 @@ const server = createServer(async (req, res) => {
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith("/")) pathname += "index.html";
 
-    // Giả lập /api/config của Vercel để test Supabase ở local.
+    // Giả lập /api/config từ Cloudflare Worker để test Supabase ở local.
     if (pathname === "/api/config") {
       const supabaseUrl = firstEnv(SUPABASE_URL_KEYS).replace(/\/+$/, "");
       const supabaseAnonKey = firstEnv(SUPABASE_ANON_KEYS);
