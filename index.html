@@ -196,7 +196,139 @@
                                 </header>
 
                                 <div class="nd-tools-grid" id="tools-grid">
-                                    <p class="nd-empty"><i class="fas fa-spinner fa-spin me-2" aria-hidden="true"></i>Đang tải công cụ…</p>
+                                    <!-- Công cụ nội bộ — hiển thị ngay cả khi tắt JS -->
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/admin-divisions.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-landmark" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Địa giới hành chính</h2>
+                                        <p class="nd-tool-desc">Tra cứu thông tin hành chính Việt Nam — tỉnh, huyện, xã; xem cơ quan BHXH, thuế, hải quan</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">địa dư</span> <span class="nd-tool-tag">hành chính</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/read-bhxh-xml.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-file-code" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Đọc XML BHXH</h2>
+                                        <p class="nd-tool-desc">Đọc và trình bày file XML BHXH D02-TS, TK1-TS trực tiếp trên trình duyệt — xem thông tin dễ đọc, tìm kiếm, in hoặc lưu PDF</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">bhxh</span> <span class="nd-tool-tag">xml</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/calculate-bhxh-allocation.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-calculator" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Tính phân bổ BHXH</h2>
+                                        <p class="nd-tool-desc">Tính mức đóng BHXH, BHYT, BHTN phân bổ theo NSDLD (21,5%) và NLD (10,5%)</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">bhxh</span> <span class="nd-tool-tag">bhyt</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/excel-formulas.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-file-excel" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Công thức Excel</h2>
+                                        <p class="nd-tool-desc">Kho công thức Excel thực tế cho công việc — tra cứu theo tình huống, danh mục, từ khóa</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">excel</span> <span class="nd-tool-tag">công thức</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/rename-files.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-file-signature" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Sửa tên file</h2>
+                                        <p class="nd-tool-desc">Đổi tên nhiều file cùng lúc — theo mẫu hoặc sửa từng file, tải về ZIP</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">rename</span> <span class="nd-tool-tag">file</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/move-files.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-folder-tree" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Di chuyển file</h2>
+                                        <p class="nd-tool-desc">Load folder, chọn file cần di chuyển, di chuyển hàng loạt cùng lúc</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">move</span> <span class="nd-tool-tag">folder</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/pdf-password.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-key" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Mật khẩu PDF</h2>
+                                        <p class="nd-tool-desc">Tạo mật khẩu ngẫu nhiên cho file PDF — chọn độ dài, copy hoặc xuất file txt</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">password</span> <span class="nd-tool-tag">pdf</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/read-markdown.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Đọc Markdown</h2>
+                                        <p class="nd-tool-desc">Xem, định dạng và in file Markdown — chọn file, dán nội dung, hoặc tạo mẫu; xuất HTML, PDF qua in</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">markdown</span> <span class="nd-tool-tag">md</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/invoice-lookup.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-file-invoice" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Tra cứu hóa đơn</h2>
+                                        <p class="nd-tool-desc">Danh sách link tra cứu hóa đơn điện tử, biên lai — tìm kiếm nhanh theo tên, loại</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">hóa đơn</span> <span class="nd-tool-tag">invoice</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/hoa-don-xml.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-file-invoice" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">Tổng hợp hóa đơn XML</h2>
+                                        <p class="nd-tool-desc">Đọc nhiều file XML hóa đơn điện tử cùng lúc — trích xuất dữ liệu, xem trước và xuất Excel ngay trên trình duyệt</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">hóa đơn</span> <span class="nd-tool-tag">xml</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
+                                    <a class="nd-tool-card nd-tool-card--int" href="tools/qr-barcode.html">
+                                        <span class="nd-tool-top">
+                                            <span class="nd-tool-icon"><i class="fas fa-qrcode" aria-hidden="true"></i></span>
+                                            <span class="nd-tool-badge">Nội bộ</span>
+                                        </span>
+                                        <h2 class="nd-tool-name">QR & Barcode</h2>
+                                        <p class="nd-tool-desc">Đọc mã QR, barcode từ ảnh hoặc camera — hiển thị nội dung text, copy hoặc xuất TXT</p>
+                                        <span class="nd-tool-foot">
+                                            <span class="nd-tool-meta"><span class="nd-tool-tag">qr</span> <span class="nd-tool-tag">barcode</span></span>
+                                            <span class="nd-tool-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                                        </span>
+                                    </a>
                                 </div>
                                 <div class="nd-tools-foot">
                                     <button id="tools-toggle" class="nd-tools-toggle" type="button" aria-controls="tools-grid" aria-expanded="false" hidden>Xem tất cả công cụ</button>
