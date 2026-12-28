@@ -6,7 +6,7 @@
  */
 window.NOTDORE_CONFIG = {
   supabaseUrl: "https://thmvaufluaxfoflyndrcq.supabase.co",
-  supabaseAnonKey: "", // ← lấy từ /api/config
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRobXZhdWZ1YXhmb2ZseW5kcmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwNjY2NzMsImV4cCI6MjA5OTY0MjY3M30.aHbFvIVjSzTItZWfbwkAGgIkTqoX9sOc-gl4gCFu2hg", // ← lấy từ /api/config
 };
 
 /**
