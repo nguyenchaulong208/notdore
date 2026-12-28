@@ -1,41 +1,46 @@
 /**
  * config.js — cấu hình công khai của site.
  *
- * Có 2 cách cấu hình Supabase:
- *   1. Dán trực tiếp supabaseUrl + supabaseAnonKey bên dưới.
- *   2. Để trống và khai báo biến môi trường trên Vercel; /api/config sẽ trả về.
- *
- * Anon/publishable key là khóa công khai (chỉ đọc theo RLS) — KHÔNG dùng service_role.
- * Nếu cả hai trống => site sẽ không tải được dữ liệu (cần cấu hình Supabase).
+ * Supabase credentials — lấy từ Dashboard > Project Settings > API:
+ *   - Project URL: https://<ref>.supabase.co
+ *   - anon public key: eyJ... (khóa chỉ đọc, KHÔNG dùng service_role)
  */
 window.NOTDORE_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://thmvaufluaxfoflyndrcq.supabase.co",
+  supabaseAnonKey: "", // ← điền key từ Supabase Dashboard
 };
 
 /**
- * Nạp cấu hình từ /api/config (Vercel Environment Variables).
+ * Nếu config có đủ URL + key => trả về ngay (không gọi /api/config).
  * db.js chờ promise này trước khi quyết định dùng Supabase.
  */
 window.NOTDORE_CONFIG_READY = (async () => {
   const cfg = window.NOTDORE_CONFIG;
+
+  // Nếu đã có đủ credentials => dùng luôn
   if (cfg.supabaseUrl && cfg.supabaseAnonKey) return cfg;
 
-  try {
-    const res = await fetch('/api/config', {
-      cache: 'no-store',
-      headers: { accept: 'application/json' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data.supabaseUrl) cfg.supabaseUrl = data.supabaseUrl;
-    if (data.supabaseAnonKey) cfg.supabaseAnonKey = data.supabaseAnonKey;
-    if (data.configured === false) {
-      console.info('[config] /api/config chưa có cấu hình:', (data.missing || []).join(', '));
+  // Fallback: thử đọc từ /api/config (Cloudflare Worker)
+  if (cfg.supabaseUrl && !cfg.supabaseAnonKey) {
+    // URL đã có, chỉ thiếu key — thử fetch từ worker endpoint
+    try {
+      const res = await fetch('/api/config', {
+        cache: 'no-store',
+        headers: { accept: 'application/json' },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.supabaseAnonKey) cfg.supabaseAnonKey = data.supabaseAnonKey;
+      }
+    } catch (err) {
+      console.warn('[config] Không đọc được /api/config:', err.message || err);
     }
-  } catch (err) {
-    // Local static server / file:// không có /api/config — bỏ qua, để db.js báo lỗi rõ ràng.
-    console.info('[config] Không đọc được /api/config:', err.message || err);
-    }
+  }
+
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    console.error('[config] Thiếu Supabase credentials — trang sẽ không tải được dữ liệu.');
+    console.error('[config] Cần: 1) dán anon key vào config.js, hoặc 2) config Cloudflare Worker env vars.');
+  }
+
   return cfg;
 })();
