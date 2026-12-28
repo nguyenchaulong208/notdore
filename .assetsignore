@@ -3,5 +3,12 @@
 .dev.vars
 node_modules
 worker
-api
 wrangler.jsonc
+# Không công khai — chặn khỏi deploy
+admin/
+api/
+db/
+scripts/
+*.example.txt
+KE-HOACH-CAI-THIEN.md
+INVENTORY.md

@@ -10,7 +10,7 @@
 |------|----------|---------|
 | `index.html` | Trang chủ blog + công cụ + liên hệ | Hero bài viết, grid bài mới, công cụ từ Supabase |
 | `about.html` | Giới thiệu NotDore | |
-| `contact.html` | Form liên hệ (gửi Resend qua `/api/contact`) | |
+| `contact.html` | Form liên hệ (gửi Resend qua `/api/contact`) | Handler trong Cloudflare Worker | |
 | `privacy.html` | Chính sách bảo mật | |
 | `resources.html` | Tài nguyên — tải file công cụ (backup) | 11 card tool, JS nội tuyến sinh HTML |
 | `library.html` | ~~Thư viện link ngoài~~ | **Đã xóa** (2026-12-25) — chuyển thành `resources.html` |
@@ -48,7 +48,7 @@
 | `tools/read-markdown.html` | Đọc Markdown | 10 KB | Client-side |
 | `tools/rename-files.html` | Sửa tên file | 12 KB | Client-side |
 
-## 4. Trang Admin (không công khai)
+## 4. Trang Admin (không công khai — nội bộ, không sửa cho đến khi chủ trang yêu cầu)
 
 | File | Mục đích |
 |------|----------|
@@ -58,13 +58,17 @@
 | `admin/server.mjs` | Server Node (PostgREST + SQL) |
 | `admin/supabase.example.txt` | Mẫu config Supabase (chứa key) |
 
-## 5. File API (Vercel Functions)
+> **Lưu ý:** Trang admin không công khai. Không chỉnh sửa cho đến khi chủ trang yêu cầu.
+
+## 5. File API (Cloudflare Worker)
+
+> Đã migrate từ Vercel Functions → Cloudflare Worker (`worker/index.js`).
 
 | File | Endpoint | Mục đích |
 |------|----------|----------|
-| `api/config.js` | `/api/config` | Trả `SUPABASE_URL` + `SUPABASE_ANON_KEY` |
-| `api/contact.js` | `/api/contact` | Gửi form liên hệ qua Resend |
-| `api/report.js` | `/api/report` | Báo lỗi qua Resend |
+| `worker/index.js` | `/api/config` | Trả `SUPABASE_URL` + `SUPABASE_ANON_KEY` |
+| `worker/index.js` | `/api/contact` | Gửi form liên hệ qua Resend |
+| `worker/index.js` | `/api/report` | Báo lỗi qua Resend |
 
 ## 6. File JS (frontend)
 
@@ -125,11 +129,11 @@
 
 | File | Mục đích |
 |------|----------|
-| `.assetsignore` | Chặn file khỏi deploy — `.git`, `.env*`, `.dev.vars`, `node_modules`, `worker`, `api`, `wrangler.jsonc` |
+| `.assetsignore` | Chặn file khỏi deploy — `.git`, `.env*`, `.dev.vars`, `node_modules`, `worker`, `wrangler.jsonc`, `admin/`, `api/`, `KE-HOACH-CAI-THIEN.md`, `INVENTORY.md` |
 | `.gitignore` | Git ignore |
-| `.vercelignore` | Vercel ignore |
+| `.vercelignore` | ~~Vercel ignore~~ | **Đã xóa** (deploy trên Cloudflare) |
 | `wrangler.jsonc` | Cloudflare Workers config |
-| `vercel.json` | Vercel config |
+| `vercel.json` | ~~Vercel config~~ | **Đã xóa** (deploy trên Cloudflare) |
 | `package.json` | npm dependencies |
 | `robots.txt` | Robots directive |
 | `sitemap.xml` | Sitemap (4 KB) |
@@ -154,11 +158,19 @@
 | `assets/js/api/db.js` | Module API Supabase |
 | `assets/js/api/dia-gioi-api.js` | API địa giới |
 | `admin/server.mjs` | Admin: service_role key để CRUD |
-| `api/config.js` | Trả SUPABASE_URL + ANON_KEY từ env |
+| `worker/index.js` | `/api/config` trả SUPABASE_URL + ANON_KEY (Cloudflare Worker) |
 
-## 11. Chưa sửa
+## 11. Đã xử lý (T0 + cleanup Vercel)
 
-- Chỉ kiểm kê, chưa sửa file nào.
+- ✅ Tạo `INVENTORY.md` — bảng kiểm kê 11 mục
+- ✅ Xóa `vercel.json` (deploy trên Cloudflare Workers)
+- ✅ Xóa `api/` (Vercel Functions) — migrate sang `worker/index.js`
+- ✅ Update `worker/index.js` — 3 endpoint API (config, contact, report)
+- ✅ Update `scripts/dev-server.mjs` — đổi "Vercel" → "Cloudflare Workers"
+- ✅ Update `.assetsignore` — chặn `admin/`, `api/`, `KE-HOACH-CAI-THIEN.md`, `INVENTORY.md`
+- ✅ Chuẩn hóa tiếng Việt trong blog VI (ponytail, rea, dont-rush-build-tools)
+- ✅ Trang admin: không công khai, không chỉnh sửa cho đến khi chủ trang yêu cầu
+
 - TODO(chủ trang): Xác nhận các mục cần làm tiếp theo từ `KE-HOACH-CAI-THIEN.md`.
 
 ---
