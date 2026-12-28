@@ -1,41 +1,37 @@
 /**
  * config.js — cấu hình công khai của site.
  *
- * Có 2 cách cấu hình Supabase:
- *   1. Dán trực tiếp supabaseUrl + supabaseAnonKey bên dưới.
- *   2. Để trống và khai báo biến môi trường trên Vercel; /api/config sẽ trả về.
- *
- * Anon/publishable key là khóa công khai (chỉ đọc theo RLS) — KHÔNG dùng service_role.
- * Nếu cả hai trống => site sẽ không tải được dữ liệu (cần cấu hình Supabase).
+ * Supabase project URL: công khai (không phải secret).
+ * Anon key: đọc từ /api/config (Cloudflare Worker env vars).
  */
 window.NOTDORE_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://thmvaufluaxfoflyndrcq.supabase.co",
+  supabaseAnonKey: "", // ← lấy từ /api/config
 };
 
 /**
- * Nạp cấu hình từ /api/config (Vercel Environment Variables).
  * db.js chờ promise này trước khi quyết định dùng Supabase.
  */
 window.NOTDORE_CONFIG_READY = (async () => {
   const cfg = window.NOTDORE_CONFIG;
-  if (cfg.supabaseUrl && cfg.supabaseAnonKey) return cfg;
 
+  // Lấy anon key từ Cloudflare Worker /api/config
   try {
     const res = await fetch('/api/config', {
       cache: 'no-store',
       headers: { accept: 'application/json' },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data.supabaseUrl) cfg.supabaseUrl = data.supabaseUrl;
-    if (data.supabaseAnonKey) cfg.supabaseAnonKey = data.supabaseAnonKey;
-    if (data.configured === false) {
-      console.info('[config] /api/config chưa có cấu hình:', (data.missing || []).join(', '));
+    if (res.ok) {
+      const data = await res.json();
+      if (data.supabaseAnonKey) cfg.supabaseAnonKey = data.supabaseAnonKey;
     }
   } catch (err) {
-    // Local static server / file:// không có /api/config — bỏ qua, để db.js báo lỗi rõ ràng.
-    console.info('[config] Không đọc được /api/config:', err.message || err);
-    }
+    console.error('[config] Không đọc được /api/config:', err.message || err);
+  }
+
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    console.error('[config] Thiếu Supabase credentials — trang sẽ không tải được dữ liệu.');
+  }
+
   return cfg;
 })();
