@@ -1,0 +1,7 @@
+.git
+.env*
+.dev.vars
+node_modules
+worker
+api
+wrangler.jsonc
